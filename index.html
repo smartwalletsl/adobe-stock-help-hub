@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#0b0c0e" />
-  <title>Adobe Stock Contributor Help Hub</title>
+  <title>Adobe Stock Contributor Help Hub — Smart Wallet SL</title>
   <script>
     (function () {
       if ("serviceWorker" in navigator) {
@@ -227,15 +227,10 @@
       gap: 18px;
     }
 
-    .bento-top-row {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 18px;
-    }
-
+    .bento-top-row,
     .bento-bottom-row {
       display: grid;
-      grid-template-columns: 1fr 1.6fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
       gap: 18px;
     }
 
@@ -418,6 +413,36 @@
       gap: 10px;
       flex-wrap: wrap;
     }
+
+    .yt-player-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #090a0d;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      text-align: center;
+    }
+
+    .video-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 230px;
+      overflow-y: auto;
+    }
+
+    .video-item-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
   </style>
 </head>
 <body>
@@ -429,39 +454,114 @@
       <a href="#" class="brand">Adobe Stock Contributor Help Hub</a>
 
       <nav class="nav-links">
-        <a href="#phone-app-card">App</a>
+        <a href="#video-preview-card">Channel Videos</a>
         <a href="#main-panel-card">Extension</a>
-        <a href="#slot-1-card">Rules</a>
+        <a href="#phone-app-card">App</a>
         <a href="#chatbot-card">AI Bot</a>
       </nav>
 
       <div class="nav-actions">
-        <a class="btn-ghost" href="#phone-app-card">Smart Wallet SL App</a>
+        <a
+          class="btn-ghost"
+          href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Smart Wallet SL Channel ↗</a>
         <a class="btn-pill-dark" href="#main-panel-card">Get Extension</a>
       </div>
     </header>
 
     <main>
       <section class="hero">
-        <span class="badge-pill">STOCKIFY-AI Chrome Extension &amp; Live AI Assistant</span>
+        <span class="badge-pill">Smart Wallet SL • @smartwalletsl0</span>
         <h1 class="hero-title">Adobe Stock Contributor Help Hub</h1>
-        <p class="hero-subtitle">Chat naturally like ChatGPT or Gemini, generate Adobe Stock titles &amp; 49 keywords on demand, or download STOCKIFY-AI.</p>
+        <p class="hero-subtitle">Watch Smart Wallet SL Adobe Stock videos right here or open the channel, chat with the AI assistant, or download STOCKIFY-AI.</p>
 
         <div class="hero-cta-row">
           <a
             class="btn-pill-light"
+            href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Open @smartwalletsl0 Channel ↗
+          </a>
+          <a class="btn-pill-dark" href="#chatbot-card">Open AI Bot</a>
+          <a
+            class="btn-pill-dark"
             href="https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Download STOCKIFY-AI Extension <span aria-hidden="true">&rsaquo;</span>
+            Download STOCKIFY-AI
           </a>
-          <a class="btn-pill-dark" href="#chatbot-card">Open AI Bot</a>
         </div>
       </section>
 
       <section class="bento-section" id="cards-grid">
         <div class="bento-top-row">
+          <div class="bento-card" id="video-preview-card">
+            <div class="card-header-only">
+              <span class="card-title-only">Adobe Stock Channel Videos</span>
+              <a
+                class="card-btn"
+                href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Channel ↗</a>
+            </div>
+            <div class="card-body-box">
+              <div class="yt-player-box" id="yt-player-frame-wrap">
+                <span class="muted-note" id="yt-player-placeholder">
+                  පහළ video එකක් click කළ ගමන් මෙතැන play වෙයි — නැත්නම් "YouTube ↗" link එකෙන් channel/video එකට යන්න.
+                </span>
+              </div>
+              <div class="video-list" id="stock-video-list"></div>
+            </div>
+          </div>
+
+          <div class="bento-card" id="main-panel-card">
+            <div class="card-header-only">
+              <span class="card-title-only">Free Keywords &amp; Titles — STOCKIFY-AI Extension</span>
+              <span class="status-pill">Google Drive Direct</span>
+            </div>
+            <div class="card-body-box">
+              <div class="rule-item" style="padding: 16px;">
+                <strong>Keyword, Title සහ Metadata බලාගන්න ඕනේ නම් STOCKIFY-AI Extension එක Download කරගන්න</strong>
+                <span style="display: block; margin-top: 6px; line-height: 1.6;">
+                  STOCKIFY-AI Chrome Extension එක (.ZIP) හරහා free keywords, titles, සහ අවශ්‍ය metadata පහසුවෙන් ලබාගන්න පුළුවන්.
+                </span>
+              </div>
+
+              <div class="rule-item">
+                <strong>1. STOCKIFY-AI.zip Download කර Extract කරන්න</strong>
+                <span>Google Drive වෙතින් <code>STOCKIFY-AI.zip</code> file එක download කර folder එකකට extract කරන්න.</span>
+              </div>
+
+              <div class="rule-item">
+                <strong>2. Chrome / Edge Extensions වලට Load කරන්න</strong>
+                <span><code>chrome://extensions</code> open කර <strong>Developer mode</strong> ON කර <strong>Load unpacked</strong> හරහා extract කළ folder එක තෝරන්න.</span>
+              </div>
+
+              <div class="action-row" style="margin-top: 4px;">
+                <a
+                  class="btn-pill-light"
+                  id="drive-ext-btn"
+                  href="https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  Download STOCKIFY-AI (.ZIP) &rsaquo;
+                </a>
+                <a class="btn-pill-dark" href="#chatbot-card">Use AI Bot</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mid-label">AI Bot &amp; Smart Wallet SL App</div>
+
+        <div class="bento-bottom-row">
           <div class="bento-card" id="phone-app-card">
             <div class="card-header-only">
               <span class="card-title-only">Smart Wallet SL Phone App</span>
@@ -474,7 +574,7 @@
             </div>
             <div class="card-body-box">
               <p class="muted-note">
-                Play Store අවශ්‍ය නැතුව phone වලින් වැඩ කරන audience එකට Smart Wallet SL app file එක (.APK) මෙතනින් ලබා දෙන්න පුළුවන්.
+                Phone වලින් වැඩ කරන audience එකට Smart Wallet SL app file එක (.APK) මෙතනින් download කරගන්න පුළුවන්.
               </p>
               <div class="rule-item">
                 <strong>Android Direct File (.APK)</strong>
@@ -485,75 +585,8 @@
                 <span style="word-break: break-all; font-size: 12px;">968ed822ef51e6a17d0de3bd33123c6668118e940a455d68a02ea626c9107b24</span>
               </div>
               <div class="rule-item">
-                <strong>Browser Add to Home Screen</strong>
-                <span>Phone browser එකේ Menu → "Add to Home Screen" තේරූ විට app shortcut එකක් ලෙස භාවිත කළ හැක.</span>
-              </div>
-            </div>
-          </div>
-
-          <div class="bento-card" id="main-panel-card">
-            <div class="card-header-only">
-              <span class="card-title-only">Free Keywords &amp; Titles — STOCKIFY-AI Extension</span>
-              <span class="status-pill">Google Drive Direct</span>
-            </div>
-            <div class="card-body-box">
-              <div class="rule-item" style="padding: 18px;">
-                <strong>Keyword, Title සහ Metadata බලාගන්න ඕනේ නම් STOCKIFY-AI Extension එක Download කරගන්න</strong>
-                <span style="display: block; margin-top: 8px; line-height: 1.6;">
-                  අපි හදපු STOCKIFY-AI Chrome Extension එක (.ZIP) හරහා free keywords, titles, සහ අවශ්‍ය metadata පහසුවෙන් ලබාගන්න පුළුවන්.
-                </span>
-              </div>
-
-              <div class="rule-item">
-                <strong>1. STOCKIFY-AI.zip Download කර Extract කරන්න</strong>
-                <span>පහළ button එක click කර Google Drive වෙතින් <code>STOCKIFY-AI.zip</code> file එක download කර folder එකකට extract කරන්න.</span>
-              </div>
-
-              <div class="rule-item">
-                <strong>2. Chrome / Edge Extensions වලට Load කරන්න</strong>
-                <span><code>chrome://extensions</code> open කර <strong>Developer mode</strong> ON කර <strong>Load unpacked</strong> හරහා extract කළ folder එක තෝරන්න.</span>
-              </div>
-
-              <div class="action-row" style="margin-top: 8px;">
-                <a
-                  class="btn-pill-light"
-                  id="drive-ext-btn"
-                  href="https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Download STOCKIFY-AI (.ZIP) <span aria-hidden="true">&rsaquo;</span>
-                </a>
-                <a class="btn-pill-dark" href="#chatbot-card">Use AI Bot</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="mid-label">AI Bot &amp; Adobe Stock Rules</div>
-
-        <div class="bento-bottom-row">
-          <div class="bento-card" id="slot-1-card">
-            <div class="card-header-only">
-              <span class="card-title-only">Adobe Stock Rules</span>
-              <span class="status-pill">SEO Guide</span>
-            </div>
-            <div class="card-body-box">
-              <div class="rule-item">
-                <strong>1. 49 Single-Word Keywords</strong>
-                <span>උපරිම single English words 49ක් දක්වා comma (,) වලින් වෙන් කර යොදන්න. Phrases හෝ duplicate words වළක්වා ගන්න.</span>
-              </div>
-              <div class="rule-item">
-                <strong>2. Clear &amp; Accurate Title</strong>
-                <span>Asset එකේ සැබෑ subject එක, style එක, සහ use-case එක පැහැදිලිව පෙනෙන සේ title එක ලියන්න.</span>
-              </div>
-              <div class="rule-item">
-                <strong>3. AI Content &amp; Quality Check</strong>
-                <span>AI-generated assets නම් නිසි ලෙස label/disclose කරන්න; artifacts, blur, හෝ trademarks නොමැති බව තහවුරු කරන්න.</span>
-              </div>
-              <div class="rule-item">
-                <strong>4. Bring Your Own API Key (BYOK)</strong>
-                <span>ඔබේ API key එක save වන්නේ ඔබේ browser එකේ <code>localStorage</code> තුළ පමණි; requests කැපෙන්නේ ඔබේම quota එකෙනි.</span>
+                <strong>Adobe Stock 49 Keywords Rule</strong>
+                <span>උපරිම single English words 49ක් දක්වා comma (,) වලින් වෙන් කර යොදන්න.</span>
               </div>
             </div>
           </div>
@@ -576,7 +609,7 @@
                   </select>
                 </div>
                 <div>
-                  <label class="field-label" for="asset-type-select">Stock Context / Focus</label>
+                  <label class="field-label" for="asset-type-select">Focus Mode</label>
                   <select class="select-dark" id="asset-type-select">
                     <option value="General Assistant & Adobe Stock">General Assistant &amp; Stock</option>
                     <option value="Illustration / Vector">Illustration / Vector</option>
@@ -626,7 +659,7 @@
 
               <div class="chat-box" id="ai-chat-box">
                 <div class="chat-msg bot">
-                  ආයුබෝවන්! මම ඔබේ AI Bot. ChatGPT හෝ Gemini වගේ ඕනෑම දෙයක් කතා කරන්න, ප්‍රශ්න අහන්න, නැත්නම් Adobe Stock Title &amp; 49 Keywords ඉල්ලන්න. API key එක Save කරලා start කරන්න!
+                  ආයුබෝවන්! මම ඔබේ AI Bot. ChatGPT හෝ Gemini වගේ ඕනෑම ප්‍රශ්නයක් අහන්න, නැත්නම් Adobe Stock Title &amp; 49 Keywords ඉල්ලන්න. API key එක Save කරලා start කරන්න!
                 </div>
               </div>
 
@@ -649,8 +682,9 @@
 
   <script>
     (function () {
+      const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v1_";
+      const STORAGE_PREFIX = "stock_hub_bot_v2_";
       const DEFAULT_MODELS = {
         gemini: "gemini-3.5-flash-lite",
         openai: "gpt-4o-mini",
@@ -658,13 +692,92 @@
         openrouter: "openrouter/free",
         custom: "gpt-4o-mini"
       };
-      const chatHistory = [];
+
+      const CHANNEL_VIDEOS = [
+        {
+          id: "mr2wFFXPWSA",
+          title: "Adobe Stock Contributor Benefits (Sinhala)"
+        },
+        {
+          id: "BCFoEtlk-oQ",
+          title: "AI Icon Sheets Tips for Adobe Stock"
+        },
+        {
+          id: "bUpCrZDR-Ak",
+          title: "Google Flow AI Assets & Adobe Stock Guide"
+        },
+        {
+          id: "XA-nKhCpV1Y",
+          title: "First Adobe Stock Withdrawal Proof"
+        },
+        {
+          id: "5reXv88v9Jc",
+          title: "Adobe Stock Beginner Course — Tax Form"
+        },
+        {
+          id: "Xb_kCaYweOA",
+          title: "Adobe Stock Contributor Monthly Update"
+        }
+      ];
+
+      const videoListWrap = document.getElementById("stock-video-list");
+      const playerWrap = document.getElementById("yt-player-frame-wrap");
+
+      const playVideoInSite = function (video) {
+        if (!playerWrap || !video || !video.id) return;
+        const embedUrl =
+          "https://www.youtube.com/embed/" +
+          encodeURIComponent(video.id) +
+          "?autoplay=1&rel=0";
+
+        playerWrap.innerHTML =
+          '<iframe ' +
+          'src="' + embedUrl + '" ' +
+          'title="' + video.title.replace(/"/g, "&quot;") + '" ' +
+          'style="width:100%;height:100%;border:0;" ' +
+          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+          'allowfullscreen' +
+          '></iframe>';
+      };
+
+      if (videoListWrap) {
+        CHANNEL_VIDEOS.forEach(function (vid) {
+          const row = document.createElement("div");
+          row.className = "video-item-row";
+
+          const playBtn = document.createElement("button");
+          playBtn.type = "button";
+          playBtn.className = "btn-pill-dark";
+          playBtn.style.flex = "1 1 200px";
+          playBtn.style.justifyContent = "flex-start";
+          playBtn.style.textAlign = "left";
+          playBtn.style.borderRadius = "12px";
+          playBtn.textContent = "▶ Play Here: " + vid.title;
+          playBtn.addEventListener("click", function () {
+            playVideoInSite(vid);
+          });
+
+          const ytLink = document.createElement("a");
+          ytLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(vid.id);
+          ytLink.target = "_blank";
+          ytLink.rel = "noopener noreferrer";
+          ytLink.className = "btn-ghost";
+          ytLink.style.border = "1px solid rgba(255,255,255,0.12)";
+          ytLink.style.borderRadius = "12px";
+          ytLink.textContent = "YouTube ↗";
+
+          row.appendChild(playBtn);
+          row.appendChild(ytLink);
+          videoListWrap.appendChild(row);
+        });
+      }
 
       document.getElementById("drive-ext-btn")?.addEventListener("click", function (e) {
         e.preventDefault();
         window.open(DRIVE_EXT_URL, "_blank", "noopener,noreferrer");
       });
 
+      const chatHistory = [];
       const providerSelect = document.getElementById("ai-provider-select");
       const customBaseUrlWrap = document.getElementById("custom-base-url-wrap");
       const customBaseUrlInput = document.getElementById("custom-base-url-input");
@@ -826,10 +939,9 @@
 
       const getSystemPrompt = function (focusMode) {
         return (
-          "You are a helpful, intelligent AI assistant similar to ChatGPT and Gemini, with strong expertise in digital creativity, design workflows, and Adobe Stock SEO. " +
+          "You are a helpful AI assistant similar to ChatGPT and Gemini for Smart Wallet SL (" + CHANNEL_URL + "), specializing in digital creativity and Adobe Stock SEO. " +
           "Selected focus: " + focusMode + ". " +
-          "Respond naturally in the user's language (Sinhala, Singlish, or English) to greetings, general questions, ideas, and conversations. " +
-          "Whenever the user asks for an Adobe Stock title or keywords (or says 'stock:' / 'title' / 'keywords'), provide:\n" +
+          "Respond naturally in the user's language. Whenever the user asks for an Adobe Stock title or keywords, provide:\n" +
           "TITLE: <clear, accurate English title under 150 characters>\n" +
           "KEYWORDS: <49 unique single-word English keywords separated by commas>"
         );
