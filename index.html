@@ -568,7 +568,7 @@
                 <div>
                   <label class="field-label" for="ai-provider-select">AI Provider</label>
                   <select class="select-dark" id="ai-provider-select">
-                    <option value="gemini">Google Gemini</option>
+                    <option value="gemini">Google Gemini (Interactions API)</option>
                     <option value="openai">OpenAI</option>
                     <option value="groq">Groq</option>
                     <option value="openrouter">OpenRouter</option>
@@ -625,7 +625,7 @@
 
               <div class="chat-box" id="ai-chat-box">
                 <div class="chat-msg bot">
-                  ආයුබෝවන්! Default model ලෙස <code>gemini-3.5-flash-lite</code> සකසා ඇත. ඔබේ API key එක Save කරලා asset විස්තරය (උදා: "3D liquid chrome abstract wave background") type කරන්න.
+                  ආයුබෝවන්! Gemini සඳහා <code>gemini-3.5-flash-lite</code> සහ <strong>Interactions API</strong> සකසා ඇත. ඔබේ API key එක Save කරලා asset විස්තරය type කරන්න.
                 </div>
               </div>
 
@@ -649,7 +649,7 @@
   <script>
     (function () {
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_byok_v2_";
+      const STORAGE_PREFIX = "stock_hub_byok_v3_";
       const DEFAULT_MODELS = {
         gemini: "gemini-3.5-flash-lite",
         openai: "gpt-4o-mini",
@@ -684,9 +684,17 @@
         }
       };
 
+      const sanitizeModel = function (provider, rawModel) {
+        const cleaned = (rawModel || "").trim().replace(/^models\//, "");
+        if (provider === "gemini" && (!cleaned || cleaned === "gemini-2.5-flash" || cleaned === "gemini-1.5-flash")) {
+          return DEFAULT_MODELS.gemini;
+        }
+        return cleaned || DEFAULT_MODELS[provider] || "";
+      };
+
       const getProviderModel = function (provider) {
         const saved = (localStorage.getItem(STORAGE_PREFIX + "model_" + provider) || "").trim();
-        return saved || DEFAULT_MODELS[provider] || "";
+        return sanitizeModel(provider, saved);
       };
 
       const syncProviderUI = function () {
@@ -698,15 +706,15 @@
         if (keyInput) {
           keyInput.value = getProviderKey(provider);
         }
+        const activeModel = getProviderModel(provider);
         if (modelNameInput) {
-          modelNameInput.value = getProviderModel(provider);
+          modelNameInput.value = activeModel;
           modelNameInput.placeholder = DEFAULT_MODELS[provider] || "model-name";
         }
         if (customBaseUrlInput) {
           customBaseUrlInput.value = localStorage.getItem(STORAGE_PREFIX + "custom_url") || "";
         }
         const saved = getProviderKey(provider);
-        const activeModel = getProviderModel(provider);
         if (keyPill) {
           keyPill.textContent = saved ? (provider.toUpperCase() + " • " + activeModel) : "API Key Required";
         }
@@ -727,7 +735,7 @@
       document.getElementById("save-key-btn")?.addEventListener("click", function () {
         const provider = providerSelect?.value || "gemini";
         const val = (keyInput?.value || "").trim();
-        const modelVal = (modelNameInput?.value || "").trim() || DEFAULT_MODELS[provider] || "";
+        const modelVal = sanitizeModel(provider, modelNameInput?.value || "");
         if (modelVal) {
           localStorage.setItem(STORAGE_PREFIX + "model_" + provider, modelVal);
         }
@@ -827,48 +835,16 @@
         );
       };
 
-      const callGeminiGenerateContent = async function (apiKey, modelName, assetType, promptText) {
-        const cleanModel = (modelName || DEFAULT_MODELS.gemini).replace(/^models\//, "");
-        const contents = chatHistory.slice(-6).map(function (m) {
-          return {
-            role: m.role === "assistant" ? "model" : "user",
-            parts: [{ text: m.content }]
-          };
-        });
-        contents.push({
-          role: "user",
-          parts: [{ text: "[Asset Type: " + assetType + "] " + promptText }]
-        });
-
-        const url =
-          "https://generativelanguage.googleapis.com/v1beta/models/" +
-          encodeURIComponent(cleanModel) +
-          ":generateContent?key=" +
-          encodeURIComponent(apiKey);
-
-        const res = await fetch(url, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            systemInstruction: { parts: [{ text: getSystemPrompt(assetType) }] },
-            contents: contents
-          })
-        });
-
-        const data = await res.json();
-        if (!res.ok) {
-          throw new Error((data && data.error && data.error.message) || ("HTTP " + res.status));
-        }
-
-        const parts = data?.candidates?.[0]?.content?.parts || [];
-        return parts.map(function (p) { return p.text || ""; }).join("").trim();
-      };
-
       const callGeminiInteractionsApi = async function (apiKey, modelName, assetType, promptText) {
-        const cleanModel = (modelName || DEFAULT_MODELS.gemini).replace(/^models\//, "");
+        const cleanModel = sanitizeModel("gemini", modelName);
         const url = "https://generativelanguage.googleapis.com/v1beta/interactions";
-        const combinedInput =
+        const historyBlock = chatHistory.slice(-4).map(function (m) {
+          return (m.role === "assistant" ? "Assistant" : "User") + ": " + m.content;
+        }).join("\n");
+
+        const inputPayload =
           getSystemPrompt(assetType) +
+          (historyBlock ? "\n\nRecent conversation:\n" + historyBlock : "") +
           "\n\n[Asset Type: " + assetType + "] " + promptText;
 
         const res = await fetch(url, {
@@ -879,7 +855,7 @@
           },
           body: JSON.stringify({
             model: cleanModel,
-            input: combinedInput
+            input: inputPayload
           })
         });
 
@@ -893,25 +869,22 @@
         }
         const outputs = Array.isArray(data.outputs) ? data.outputs : [];
         const textOut = outputs
-          .map(function (o) { return o.text || (o.content && o.content.map ? o.content.map(function (c) { return c.text || ""; }).join("") : ""); })
+          .map(function (o) {
+            if (typeof o.text === "string") return o.text;
+            if (Array.isArray(o.content)) {
+              return o.content.map(function (c) { return c.text || ""; }).join("");
+            }
+            return "";
+          })
           .join("")
           .trim();
-        return textOut || "No response text returned.";
-      };
 
-      const callGemini = async function (apiKey, modelName, assetType, promptText) {
-        try {
-          const text = await callGeminiGenerateContent(apiKey, modelName, assetType, promptText);
-          if (text) return text;
-        } catch (primaryErr) {
-          return await callGeminiInteractionsApi(apiKey, modelName, assetType, promptText);
-        }
-        return await callGeminiInteractionsApi(apiKey, modelName, assetType, promptText);
+        return textOut || "No response text returned.";
       };
 
       const callOpenAICompatible = async function (provider, apiKey, modelName, assetType, promptText) {
         let endpoint = "https://api.openai.com/v1/chat/completions";
-        let model = modelName || DEFAULT_MODELS[provider] || "gpt-4o-mini";
+        let model = sanitizeModel(provider, modelName);
 
         if (provider === "groq") {
           endpoint = "https://api.groq.com/openai/v1/chat/completions";
@@ -969,7 +942,7 @@
 
         const provider = providerSelect?.value || "gemini";
         const assetType = document.getElementById("asset-type-select")?.value || "Illustration / Vector";
-        const modelName = ((modelNameInput?.value || getProviderModel(provider)) || "").trim();
+        const modelName = sanitizeModel(provider, modelNameInput?.value || getProviderModel(provider));
         const activeKey = ((keyInput?.value || getProviderKey(provider)) || "").trim();
 
         if (!activeKey) {
@@ -991,7 +964,7 @@
         try {
           const reply =
             provider === "gemini"
-              ? await callGemini(activeKey, modelName, assetType, promptText)
+              ? await callGeminiInteractionsApi(activeKey, modelName, assetType, promptText)
               : await callOpenAICompatible(provider, activeKey, modelName, assetType, promptText);
 
           if (thinkingSpan && thinkingSpan.parentElement) {
