@@ -7,6 +7,44 @@
   <title>Adobe Stock Contributor Help Hub</title>
   <link rel="manifest" href="manifest.json" />
   <link rel="stylesheet" href="styles.css" />
+  <style>
+    .upload-dropzone {
+      border: 1px dashed rgba(255, 255, 255, 0.28);
+      border-radius: 14px;
+      padding: 16px;
+      background: rgba(255, 255, 255, 0.03);
+      text-align: center;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .upload-dropzone.dragover {
+      border-color: #ffffff;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .asset-preview-box {
+      margin-top: 12px;
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      display: none;
+    }
+    .asset-preview-box.active {
+      display: block;
+    }
+    .asset-preview-box img,
+    .asset-preview-box video {
+      max-width: 100%;
+      max-height: 210px;
+      border-radius: 8px;
+      display: block;
+      margin: 0 auto 8px auto;
+    }
+    .asset-meta-line {
+      font-size: 12px;
+      opacity: 0.85;
+      line-height: 1.5;
+    }
+  </style>
 </head>
 <body>
   <div class="ambient-left"></div>
@@ -20,7 +58,7 @@
 
       <div class="nav-actions">
         <a class="btn-ghost" id="secondary-nav-btn" href="#phone-app-card">Smart Wallet SL App</a>
-        <a class="btn-pill-dark" id="primary-nav-btn" href="#main-panel-card">Keyword Studio</a>
+        <a class="btn-pill-dark" id="primary-nav-btn" href="#main-panel-card">Asset Studio</a>
       </div>
     </header>
 
@@ -32,7 +70,7 @@
 
         <div class="hero-cta-row">
           <a class="btn-pill-light" id="hero-cta-btn" href="#main-panel-card">
-            Open Keyword Studio <span aria-hidden="true">&rsaquo;</span>
+            Open Asset Studio <span aria-hidden="true">&rsaquo;</span>
           </a>
           <button class="btn-pill-dark" id="pwa-guide-btn" type="button">Phone App Install Guide</button>
         </div>
@@ -74,22 +112,42 @@
 
           <div class="bento-card" id="main-panel-card">
             <div class="card-header-only">
-              <span class="card-title-only">49 Single-Word Keyword & CSV Studio (Zero API Key)</span>
+              <span class="card-title-only">Upload Asset → Title, Description, Category & 49 SEO Words</span>
               <span class="status-pill" id="kw-count-pill">0 / 49 single words</span>
             </div>
             <div class="card-body-box">
+              <div class="upload-dropzone" id="asset-dropzone">
+                <label class="field-label" for="asset-file-input" style="display:block; margin-bottom:8px;">
+                  Upload Image, Video, Illustration / Vector, or Web File
+                </label>
+                <input
+                  class="input-dark"
+                  id="asset-file-input"
+                  type="file"
+                  accept="image/*,video/*,.svg,.html,.htm,.css,.js,.json,.eps,.ai,.pdf,.zip"
+                />
+                <div class="muted-note" style="margin-top:8px;">
+                  File එක select කළ වහාම file එක analyze කර Title, Description, Category සහ 49 Single-Word SEO Keywords generate වේ.
+                </div>
+
+                <div class="asset-preview-box" id="asset-preview-box">
+                  <div id="asset-visual-preview"></div>
+                  <div class="asset-meta-line" id="asset-detected-info">No asset uploaded yet.</div>
+                </div>
+              </div>
+
               <div class="form-grid-2">
                 <div>
-                  <label class="field-label" for="topic-input">Asset Topic / Subject</label>
-                  <input class="input-dark" id="topic-input" type="text" placeholder="e.g. abstract gradient wave" />
+                  <label class="field-label" for="topic-input">Detected / Editable Subject</label>
+                  <input class="input-dark" id="topic-input" type="text" placeholder="Auto-filled from uploaded asset..." />
                 </div>
                 <div>
-                  <label class="field-label" for="category-select">Adobe Stock Category</label>
+                  <label class="field-label" for="category-select">Category</label>
                   <select class="select-dark" id="category-select">
                     <option value="Graphic Resources">Graphic Resources</option>
                     <option value="Backgrounds">Backgrounds</option>
-                    <option value="Business">Business</option>
                     <option value="Illustrations">Illustrations</option>
+                    <option value="Business">Business</option>
                     <option value="Technology">Technology</option>
                     <option value="Lifestyle">Lifestyle</option>
                   </select>
@@ -98,12 +156,12 @@
 
               <div>
                 <label class="field-label" for="filename-input">File Name (for CSV)</label>
-                <input class="input-dark" id="filename-input" type="text" placeholder="e.g. gradient_wave_01.eps" />
+                <input class="input-dark" id="filename-input" type="text" placeholder="Auto-filled from uploaded file..." />
               </div>
 
               <div class="action-row">
-                <button class="btn-pill-light" id="generate-btn" type="button">Generate Title + 49 Words</button>
-                <button class="btn-pill-dark" id="copy-kw-btn" type="button">Copy Keywords</button>
+                <button class="btn-pill-light" id="generate-btn" type="button">Regenerate from Asset</button>
+                <button class="btn-pill-dark" id="copy-kw-btn" type="button">Copy 49 Keywords</button>
                 <button class="btn-pill-dark" id="download-csv-btn" type="button">Download CSV</button>
               </div>
 
@@ -113,7 +171,12 @@
               </div>
 
               <div>
-                <label class="field-label" for="keywords-output">49 Single-Word Keywords (Comma Separated)</label>
+                <label class="field-label" for="description-output">Asset Description</label>
+                <textarea class="textarea-dark" id="description-output" rows="2" readonly></textarea>
+              </div>
+
+              <div>
+                <label class="field-label" for="keywords-output">49 Single-Word SEO Keywords (Comma Separated)</label>
                 <textarea class="textarea-dark" id="keywords-output" rows="4" readonly></textarea>
               </div>
             </div>
@@ -246,68 +309,356 @@
         "Phone එකේ Download App File button එකෙන් .APK file එක download කර install කරන්න; නැත්නම් browser menu එකෙන් Add to Home Screen තෝරන්න.";
     });
 
+    const STOP_WORDS = new Set([
+      "the", "and", "for", "with", "from", "into", "your", "this", "that", "file", "img",
+      "image", "vid", "video", "final", "copy", "new", "v1", "v2", "v3", "hd", "4k", "2k"
+    ]);
+
     const BASE_SINGLE_WORDS = [
       "abstract", "modern", "design", "background", "creative", "style", "art", "graphic",
       "texture", "pattern", "color", "colorful", "bright", "minimal", "minimalist", "clean",
       "smooth", "soft", "glow", "light", "dark", "gradient", "wave", "flow", "fluid", "curve",
       "shape", "geometric", "line", "icon", "symbol", "badge", "template", "layout", "banner",
-      "card", "frame", "space", "copy", "concept", "idea", "trend", "digital", "visual", "element",
+      "card", "frame", "space", "concept", "idea", "trend", "digital", "visual", "element",
       "backdrop", "surface", "motion", "energy", "vibrant", "elegant", "dynamic", "futuristic",
-      "trendy", "composition", "detail", "clarity", "depth", "contrast", "harmony", "aesthetic"
+      "trendy", "composition", "detail", "clarity", "depth", "contrast", "harmony", "aesthetic",
+      "illustration", "vector", "media", "content", "project", "presentation", "web", "ui"
     ];
 
-    function buildSingleWords(topicText, categoryText) {
+    let currentAssetTraits = {
+      assetKind: "Graphic Asset",
+      extension: "eps",
+      width: 0,
+      height: 0,
+      duration: 0,
+      orientation: "landscape",
+      tone: "balanced",
+      extraTokens: []
+    };
+
+    function tokenizeCleanWords(text) {
+      return String(text || "")
+        .toLowerCase()
+        .replace(/\.[^.\s]+$/, " ")
+        .replace(/[_-]+/g, " ")
+        .replace(/[^a-z\s]/g, " ")
+        .split(/\s+/)
+        .map((w) => w.trim())
+        .filter((w) => w.length >= 2 && w.length <= 18 && !STOP_WORDS.has(w));
+    }
+
+    function detectCategoryFromFile(fileName, assetKind, traits) {
+      const lowerName = String(fileName || "").toLowerCase();
+      if (assetKind === "Illustration / Vector") return "Illustrations";
+      if (lowerName.includes("business") || lowerName.includes("office") || lowerName.includes("corporate") || lowerName.includes("finance")) {
+        return "Business";
+      }
+      if (lowerName.includes("tech") || lowerName.includes("cyber") || lowerName.includes("code") || lowerName.includes("web") || lowerName.includes("digital")) {
+        return "Technology";
+      }
+      if (lowerName.includes("life") || lowerName.includes("people") || lowerName.includes("pet") || lowerName.includes("home")) {
+        return "Lifestyle";
+      }
+      if (lowerName.includes("bg") || lowerName.includes("background") || lowerName.includes("gradient") || lowerName.includes("texture") || lowerName.includes("wallpaper")) {
+        return "Backgrounds";
+      }
+      if (traits.assetKind === "Video") return "Graphic Resources";
+      return "Graphic Resources";
+    }
+
+    function build49SingleWords(subjectText, categoryText, traits) {
       const words = [];
       const seen = new Set();
 
-      const rawTokens = `${topicText} ${categoryText}`
-        .toLowerCase()
-        .replace(/[^a-z0-9\s]/g, " ")
-        .split(/\s+/)
-        .filter((w) => w.length >= 2 && !/\d/.test(w));
+      const candidatePool = [
+        ...tokenizeCleanWords(subjectText),
+        ...tokenizeCleanWords(categoryText),
+        ...tokenizeCleanWords(traits.assetKind),
+        ...(traits.extraTokens || []),
+        traits.orientation,
+        traits.tone,
+        traits.extension,
+        ...BASE_SINGLE_WORDS
+      ];
 
-      [...rawTokens, ...BASE_SINGLE_WORDS].forEach((word) => {
-        const clean = word.trim();
-        if (clean && !seen.has(clean) && words.length < 49) {
+      candidatePool.forEach((raw) => {
+        const clean = String(raw || "").toLowerCase().replace(/[^a-z]/g, "");
+        if (clean.length >= 2 && !seen.has(clean) && words.length < 49) {
           seen.add(clean);
           words.push(clean);
         }
       });
 
-      let counter = 1;
+      let idx = 1;
       while (words.length < 49) {
-        const fallback = `tag${counter}`;
-        if (!seen.has(fallback)) {
-          seen.add(fallback);
-          words.push(fallback);
+        const extra = `asset${idx}`;
+        if (!seen.has(extra)) {
+          seen.add(extra);
+          words.push(extra);
         }
-        counter += 1;
+        idx += 1;
       }
 
-      return words;
+      return words.slice(0, 49);
     }
+
+    function generateMetadataFromCurrentState() {
+      const fileNameInput = document.getElementById("filename-input").value.trim();
+      const rawSubject = document.getElementById("topic-input").value.trim();
+      const category = document.getElementById("category-select").value;
+
+      const subjectTokens = tokenizeCleanWords(rawSubject);
+      const displaySubject =
+        subjectTokens.length > 0
+          ? subjectTokens.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" ")
+          : `${currentAssetTraits.assetKind} Design`;
+
+      const kindLabel = currentAssetTraits.assetKind;
+      const dimText =
+        currentAssetTraits.width && currentAssetTraits.height
+          ? `${currentAssetTraits.width}x${currentAssetTraits.height}`
+          : currentAssetTraits.extension
+          ? currentAssetTraits.extension.toUpperCase()
+          : "Digital";
+
+      const seoTitle = `${displaySubject} - ${kindLabel} for ${category}`.slice(0, 195);
+
+      const description = `${displaySubject} (${kindLabel}, ${dimText}, ${currentAssetTraits.orientation}, ${currentAssetTraits.tone} tone) created for ${category.toLowerCase()}, branding, web design, social media, and creative digital projects.`.slice(0, 320);
+
+      const singleWords = build49SingleWords(displaySubject, category, currentAssetTraits);
+
+      document.getElementById("title-output").value = seoTitle;
+      document.getElementById("description-output").value = description;
+      document.getElementById("keywords-output").value = singleWords.join(", ");
+      document.getElementById("kw-count-pill").textContent = `${singleWords.length} / 49 single words`;
+
+      if (!fileNameInput) {
+        const slug = subjectTokens.length > 0 ? subjectTokens.join("_") : "stock_asset";
+        document.getElementById("filename-input").value = `${slug}.${currentAssetTraits.extension || "jpg"}`;
+      }
+    }
+
+    function analyzeColorToneFromCanvas(ctx, w, h) {
+      try {
+        const step = Math.max(1, Math.floor(Math.sqrt((w * h) / 4000)));
+        const data = ctx.getImageData(0, 0, w, h).data;
+        let lumaSum = 0;
+        let satSum = 0;
+        let count = 0;
+
+        for (let y = 0; y < h; y += step) {
+          for (let x = 0; x < w; x += step) {
+            const i = (y * w + x) * 4;
+            const r = data[i] / 255;
+            const g = data[i + 1] / 255;
+            const b = data[i + 2] / 255;
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            const luma = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+            const sat = max === 0 ? 0 : (max - min) / max;
+            lumaSum += luma;
+            satSum += sat;
+            count += 1;
+          }
+        }
+
+        const avgLuma = count ? lumaSum / count : 0.5;
+        const avgSat = count ? satSum / count : 0.3;
+
+        const tokens = [];
+        if (avgLuma < 0.32) tokens.push("dark", "moody", "shadow");
+        else if (avgLuma > 0.72) tokens.push("bright", "light", "airy");
+        else tokens.push("balanced", "medium", "tone");
+
+        if (avgSat > 0.52) tokens.push("vivid", "colorful", "vibrant");
+        else if (avgSat < 0.16) tokens.push("monochrome", "neutral", "subtle");
+
+        return {
+          tone: avgLuma < 0.32 ? "dark" : avgLuma > 0.72 ? "bright" : "balanced",
+          tokens
+        };
+      } catch (_) {
+        return { tone: "balanced", tokens: ["visual", "color"] };
+      }
+    }
+
+    async function handleUploadedAsset(file) {
+      if (!file) return;
+
+      const ext = (file.name.split(".").pop() || "file").toLowerCase();
+      const isVideo = file.type.startsWith("video/") || ["mp4", "mov", "webm", "avi", "mkv"].includes(ext);
+      const isVectorOrWeb = ["svg", "html", "htm", "css", "js", "json", "eps", "ai", "pdf", "zip"].includes(ext);
+      const isImage = file.type.startsWith("image/") || ["jpg", "jpeg", "png", "webp", "gif", "bmp"].includes(ext);
+
+      const assetKind = isVideo
+        ? "Video"
+        : isVectorOrWeb
+        ? "Illustration / Vector"
+        : isImage
+        ? "Image"
+        : "Digital Asset";
+
+      document.getElementById("filename-input").value = file.name;
+
+      const nameWords = tokenizeCleanWords(file.name);
+      const subjectFromName = nameWords.length > 0 ? nameWords.join(" ") : `${assetKind} ${ext}`;
+      document.getElementById("topic-input").value = subjectFromName;
+
+      currentAssetTraits = {
+        assetKind,
+        extension: ext,
+        width: 0,
+        height: 0,
+        duration: 0,
+        orientation: "landscape",
+        tone: "balanced",
+        extraTokens: [...nameWords, ext, isVideo ? "footage" : isVectorOrWeb ? "vector" : "photo"]
+      };
+
+      const previewBox = document.getElementById("asset-preview-box");
+      const visualPreview = document.getElementById("asset-visual-preview");
+      const infoEl = document.getElementById("asset-detected-info");
+      previewBox.classList.add("active");
+      visualPreview.innerHTML = "";
+
+      const sizeKb = (file.size / 1024).toFixed(1);
+
+      if (isImage) {
+        const objectUrl = URL.createObjectURL(file);
+        const img = new Image();
+        img.onload = () => {
+          const w = img.naturalWidth || img.width || 800;
+          const h = img.naturalHeight || img.height || 600;
+          const orientation = w > h ? "landscape" : h > w ? "portrait" : "square";
+
+          const canvas = document.createElement("canvas");
+          canvas.width = Math.min(w, 240);
+          canvas.height = Math.min(h, 240);
+          const ctx = canvas.getContext("2d");
+          let colorInfo = { tone: "balanced", tokens: [] };
+          if (ctx) {
+            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+            colorInfo = analyzeColorToneFromCanvas(ctx, canvas.width, canvas.height);
+          }
+
+          currentAssetTraits.width = w;
+          currentAssetTraits.height = h;
+          currentAssetTraits.orientation = orientation;
+          currentAssetTraits.tone = colorInfo.tone;
+          currentAssetTraits.extraTokens = [
+            ...currentAssetTraits.extraTokens,
+            orientation,
+            ...colorInfo.tokens
+          ];
+
+          document.getElementById("category-select").value = detectCategoryFromFile(file.name, assetKind, currentAssetTraits);
+          infoEl.textContent = `Type: ${assetKind} (.${ext}) • Size: ${sizeKb} KB • Resolution: ${w}x${h} (${orientation}, ${colorInfo.tone})`;
+          generateMetadataFromCurrentState();
+          URL.revokeObjectURL(objectUrl);
+        };
+        img.src = objectUrl;
+
+        const previewImg = document.createElement("img");
+        previewImg.src = URL.createObjectURL(file);
+        previewImg.alt = file.name;
+        visualPreview.appendChild(previewImg);
+      } else if (isVideo) {
+        const vidUrl = URL.createObjectURL(file);
+        const videoEl = document.createElement("video");
+        videoEl.src = vidUrl;
+        videoEl.controls = true;
+        videoEl.muted = true;
+        videoEl.playsInline = true;
+        videoEl.onloadedmetadata = () => {
+          const w = videoEl.videoWidth || 1920;
+          const h = videoEl.videoHeight || 1080;
+          const dur = Math.round(videoEl.duration || 0);
+          const orientation = w > h ? "landscape" : h > w ? "portrait" : "square";
+
+          currentAssetTraits.width = w;
+          currentAssetTraits.height = h;
+          currentAssetTraits.duration = dur;
+          currentAssetTraits.orientation = orientation;
+          currentAssetTraits.extraTokens = [
+            ...currentAssetTraits.extraTokens,
+            orientation,
+            "video",
+            "motion",
+            "clip",
+            "animation"
+          ];
+
+          document.getElementById("category-select").value = detectCategoryFromFile(file.name, assetKind, currentAssetTraits);
+          infoEl.textContent = `Type: ${assetKind} (.${ext}) • Size: ${sizeKb} KB • ${w}x${h} (${orientation}) • Duration: ${dur}s`;
+          generateMetadataFromCurrentState();
+        };
+        visualPreview.appendChild(videoEl);
+      } else {
+        let codeTokens = [];
+        if (["svg", "html", "htm", "css", "js", "json"].includes(ext) && file.size < 512000) {
+          try {
+            const textContent = await file.text();
+            codeTokens = tokenizeCleanWords(textContent).slice(0, 15);
+          } catch (_) {}
+        }
+
+        currentAssetTraits.extraTokens = [
+          ...currentAssetTraits.extraTokens,
+          "illustration",
+          "vector",
+          "graphic",
+          "template",
+          "web",
+          ...codeTokens
+        ];
+
+        document.getElementById("category-select").value = detectCategoryFromFile(file.name, assetKind, currentAssetTraits);
+        infoEl.textContent = `Type: ${assetKind} (.${ext}) • Size: ${sizeKb} KB • Analyzed file & structure`;
+        generateMetadataFromCurrentState();
+      }
+
+      document.getElementById("category-select").value = detectCategoryFromFile(file.name, assetKind, currentAssetTraits);
+      infoEl.textContent = `Type: ${assetKind} (.${ext}) • Size: ${sizeKb} KB`;
+      generateMetadataFromCurrentState();
+    }
+
+    const fileInputEl = document.getElementById("asset-file-input");
+    const dropzoneEl = document.getElementById("asset-dropzone");
+
+    fileInputEl.addEventListener("change", (e) => {
+      const f = e.target.files && e.target.files[0];
+      if (f) handleUploadedAsset(f);
+    });
+
+    ["dragenter", "dragover"].forEach((evtName) => {
+      dropzoneEl.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropzoneEl.classList.add("dragover");
+      });
+    });
+
+    ["dragleave", "drop"].forEach((evtName) => {
+      dropzoneEl.addEventListener(evtName, (e) => {
+        e.preventDefault();
+        dropzoneEl.classList.remove("dragover");
+      });
+    });
+
+    dropzoneEl.addEventListener("drop", (e) => {
+      const f = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+      if (f) {
+        fileInputEl.files = e.dataTransfer.files;
+        handleUploadedAsset(f);
+      }
+    });
+
+    document.getElementById("topic-input").addEventListener("input", generateMetadataFromCurrentState);
+    document.getElementById("category-select").addEventListener("change", generateMetadataFromCurrentState);
+    document.getElementById("generate-btn").addEventListener("click", generateMetadataFromCurrentState);
 
     function escapeCsv(val) {
       return `"${String(val || "").replace(/"/g, '""')}"`;
     }
-
-    function runKeywordGenerator() {
-      const topicRaw = document.getElementById("topic-input").value.trim() || "abstract gradient design";
-      const category = document.getElementById("category-select").value;
-      const cleanTitleWords = topicRaw
-        .split(/\s+/)
-        .filter(Boolean)
-        .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
-
-      const seoTitle = `${cleanTitleWords.join(" ")} Background and ${category} Concept`.slice(0, 195);
-      const singleWords = buildSingleWords(topicRaw, category);
-
-      document.getElementById("title-output").value = seoTitle;
-      document.getElementById("keywords-output").value = singleWords.join(", ");
-      document.getElementById("kw-count-pill").textContent = `${singleWords.length} / 49 single words`;
-    }
-
-    document.getElementById("generate-btn").addEventListener("click", runKeywordGenerator);
 
     document.getElementById("copy-kw-btn").addEventListener("click", () => {
       const kwText = document.getElementById("keywords-output").value;
@@ -318,16 +669,17 @@
 
     document.getElementById("download-csv-btn").addEventListener("click", () => {
       if (!document.getElementById("keywords-output").value) {
-        runKeywordGenerator();
+        generateMetadataFromCurrentState();
       }
-      const filename = document.getElementById("filename-input").value.trim() || "asset_01.eps";
+      const filename = document.getElementById("filename-input").value.trim() || "stock_asset.jpg";
       const title = document.getElementById("title-output").value;
+      const description = document.getElementById("description-output").value;
       const keywords = document.getElementById("keywords-output").value;
       const category = document.getElementById("category-select").value;
 
       const csvContent = [
-        ["Filename", "Title", "Keywords", "Category"].map(escapeCsv).join(","),
-        [filename, title, keywords, category].map(escapeCsv).join(",")
+        ["Filename", "Title", "Description", "Keywords", "Category"].map(escapeCsv).join(","),
+        [filename, title, description, keywords, category].map(escapeCsv).join(",")
       ].join("\n");
 
       const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
@@ -382,7 +734,7 @@
       });
     }
 
-    runKeywordGenerator();
+    generateMetadataFromCurrentState();
     document.getElementById("run-research-btn").click();
   </script>
 </body>
