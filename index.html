@@ -273,13 +273,6 @@
       border-color: transparent;
     }
 
-    .card-btn-sm {
-      padding: 6px 12px;
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 12px;
-    }
-
     .card-body-box {
       display: flex;
       flex-direction: column;
@@ -288,7 +281,7 @@
 
     .muted-note {
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     .rule-item {
@@ -298,7 +291,7 @@
       padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 4px;
+      gap: 6px;
     }
 
     .rule-item strong {
@@ -325,7 +318,8 @@
       margin-bottom: 6px;
     }
 
-    .select-dark {
+    .select-dark,
+    .input-dark {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
@@ -333,6 +327,70 @@
       color: var(--text);
       border: 1px solid var(--border);
       font-size: 13px;
+      font-family: inherit;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    @media (max-width: 520px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .key-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .key-row .input-dark {
+      flex: 1 1 170px;
+    }
+
+    .chat-box {
+      height: 200px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      padding: 10px;
+      border-radius: 14px;
+      background: rgba(10, 12, 16, 0.72);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .chat-msg {
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-msg.bot {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      align-self: flex-start;
+      max-width: 92%;
+    }
+
+    .chat-msg.user {
+      background: var(--accent);
+      color: var(--accent-text);
+      align-self: flex-end;
+      font-weight: 600;
+      max-width: 88%;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
     }
 
     .action-row {
@@ -354,7 +412,7 @@
         <a href="#phone-app-card">App</a>
         <a href="#main-panel-card">Extension</a>
         <a href="#slot-1-card">Rules</a>
-        <a href="#slot-2-card">Research</a>
+        <a href="#slot-2-card">AI Chatbot</a>
       </nav>
 
       <div class="nav-actions">
@@ -365,9 +423,9 @@
 
     <main>
       <section class="hero">
-        <span class="badge-pill">STOCKIFY-AI Chrome Extension &amp; Hub</span>
+        <span class="badge-pill">STOCKIFY-AI Chrome Extension &amp; Multi-Key AI Hub</span>
         <h1 class="hero-title">Adobe Stock Contributor Help Hub</h1>
-        <p class="hero-subtitle">Free keywords, titles, and metadata via STOCKIFY-AI Chrome Extension — plus rules and research.</p>
+        <p class="hero-subtitle">Free keywords, titles, and metadata via STOCKIFY-AI Chrome Extension — plus rules and AI deep research chatbot supporting any user API key.</p>
 
         <div class="hero-cta-row">
           <a
@@ -447,7 +505,7 @@
                 >
                   Download STOCKIFY-AI (.ZIP) <span aria-hidden="true">&rsaquo;</span>
                 </a>
-                <a class="btn-pill-dark" href="#slot-2-card">Research &amp; Details</a>
+                <a class="btn-pill-dark" href="#slot-2-card">Chat with AI Bot</a>
               </div>
             </div>
           </div>
@@ -479,42 +537,103 @@
 
           <div class="bento-card" id="slot-2-card">
             <div class="card-header-only">
-              <span class="card-title-only">Extension &amp; Deep Research</span>
-              <a
-                class="card-btn-sm"
-                href="https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Get .ZIP</a>
+              <span class="card-title-only">Universal AI Chatbot (Any API Key)</span>
+              <span class="status-pill" id="key-status-pill">No Key Saved</span>
             </div>
             <div class="card-body-box">
-              <div>
-                <label class="field-label" for="research-niche-select">Deep Research Niche (No API Key)</label>
-                <select class="select-dark" id="research-niche-select">
-                  <option value="backgrounds">Backgrounds &amp; Textures</option>
-                  <option value="vectors">Vectors &amp; Icons</option>
-                  <option value="business">Business &amp; Concepts</option>
-                  <option value="seasonal">Seasonal &amp; Holidays</option>
-                </select>
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="ai-provider-select">AI Provider</label>
+                  <select class="select-dark" id="ai-provider-select">
+                    <option value="gemini">Gemini</option>
+                    <option value="openai">OpenAI</option>
+                    <option value="groq">Groq</option>
+                    <option value="openrouter">OpenRouter</option>
+                    <option value="custom">Custom OpenAI-Compatible</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="research-niche-select">Focus Niche</label>
+                  <select class="select-dark" id="research-niche-select">
+                    <option value="backgrounds">Backgrounds &amp; Textures</option>
+                    <option value="vectors">Vectors &amp; Icons</option>
+                    <option value="business">Business &amp; Concepts</option>
+                    <option value="seasonal">Seasonal &amp; Holidays</option>
+                  </select>
+                </div>
               </div>
-              <button class="btn-pill-dark" id="run-research-btn" type="button">Run Deep Research</button>
-              <div class="rule-item" id="research-result-box"></div>
+
+              <div id="custom-endpoint-wrap" style="display: none;">
+                <div class="grid-2">
+                  <div>
+                    <label class="field-label" for="custom-base-url-input">Base URL (/chat/completions)</label>
+                    <input
+                      class="input-dark"
+                      id="custom-base-url-input"
+                      type="text"
+                      placeholder="https://api.example.com/v1/chat/completions"
+                    />
+                  </div>
+                  <div>
+                    <label class="field-label" for="custom-model-input">Model Name</label>
+                    <input
+                      class="input-dark"
+                      id="custom-model-input"
+                      type="text"
+                      placeholder="gpt-4o-mini / llama-3.3-70b-versatile"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="user-api-key-input">User API Key (Gemini / OpenAI / Groq / OpenRouter)</label>
+                <div class="key-row">
+                  <input
+                    class="input-dark"
+                    id="user-api-key-input"
+                    type="password"
+                    placeholder="Paste any AI API key..."
+                    autocomplete="off"
+                  />
+                  <button class="btn-pill-light" id="save-key-btn" type="button">Save</button>
+                  <button class="btn-pill-dark" id="clear-key-btn" type="button">Clear</button>
+                </div>
+                <span class="muted-note" id="key-feedback-note"></span>
+              </div>
+
+              <div class="chat-box" id="ai-chat-box">
+                <div class="chat-msg bot">
+                  ආයුබෝවන්! Gemini, OpenAI, Groq, OpenRouter හෝ Custom OpenAI-compatible ඕනෑම API key එකක් save කරලා chat කරන්න පුළුවන්.
+                </div>
+              </div>
+
+              <form class="chat-form" id="ai-chat-form">
+                <input
+                  class="input-dark"
+                  id="ai-chat-input"
+                  type="text"
+                  placeholder="Ask deep research question..."
+                  required
+                />
+                <button class="btn-pill-light" id="ai-send-btn" type="submit">Send</button>
+              </form>
             </div>
           </div>
 
           <div class="bento-card" id="slot-3-card">
             <div class="card-header-only">
-              <span class="card-title-only">Quick Workflow</span>
-              <span class="status-pill">Tips</span>
+              <span class="card-title-only">Multi-Key Flexibility</span>
+              <span class="status-pill">BYOK</span>
             </div>
             <div class="card-body-box">
               <div class="rule-item">
-                <strong>Fast Metadata Flow</strong>
-                <span>STOCKIFY-AI extension එකෙන් keywords සහ title අරගෙන CSV/upload sheet එකට paste කරන්න.</span>
+                <strong>Any Chatbot API Key</strong>
+                <span>User ළඟ තියෙන key එක Gemini වුණත්, OpenAI / Groq / OpenRouter වුණත්, තමන්ගේ provider තෝරලා key එක දාන්න පුළුවන්.</span>
               </div>
               <div class="rule-item">
-                <strong>Browser Refresh</strong>
-                <span>Page එක update කළ පසු browser එකේ <code>Ctrl + F5</code> ඔබා fresh version එක බලන්න.</span>
+                <strong>Browser-Only Storage</strong>
+                <span>Keys සහ settings user ගේ browser එකේ <code>localStorage</code> තුළ පමණක් රැඳෙන අතර, එක් එක් user ගේ quota එකෙන් requests ක්‍රියාත්මක වේ.</span>
               </div>
             </div>
           </div>
@@ -526,6 +645,8 @@
   <script>
     (function () {
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
+      const STORAGE_PREFIX = "stock_hub_byok_";
+      const chatHistory = [];
 
       document.getElementById("drive-ext-btn")?.addEventListener("click", function (e) {
         e.preventDefault();
@@ -539,38 +660,231 @@
         }
       });
 
-      const topics = {
-        backgrounds: {
-          summary: "Gradient waves, liquid textures, and clean copy-space backdrops perform reliably.",
-          angles: ["mesh gradient", "abstract wave", "soft blur", "minimal backdrop"]
-        },
-        vectors: {
-          summary: "Monoline icons, geometric patterns, and scalable UI elements stay in steady demand.",
-          angles: ["line icon", "seamless pattern", "badge set", "modern geometric"]
-        },
-        business: {
-          summary: "Abstract growth visuals, team concepts, and presentation layouts remain evergreen.",
-          angles: ["strategy concept", "digital workflow", "modern banner", "clean layout"]
-        },
-        seasonal: {
-          summary: "Prepare holiday and event assets early so review queues clear ahead of peak demand.",
-          angles: ["festive light", "celebration card", "seasonal pattern", "gift concept"]
+      const providerSelect = document.getElementById("ai-provider-select");
+      const customWrap = document.getElementById("custom-endpoint-wrap");
+      const customBaseUrlInput = document.getElementById("custom-base-url-input");
+      const customModelInput = document.getElementById("custom-model-input");
+      const keyInput = document.getElementById("user-api-key-input");
+      const keyPill = document.getElementById("key-status-pill");
+      const keyNote = document.getElementById("key-feedback-note");
+
+      const getProviderKey = function (provider) {
+        return (localStorage.getItem(STORAGE_PREFIX + "key_" + provider) || "").trim();
+      };
+
+      const setProviderKey = function (provider, key) {
+        if (key) {
+          localStorage.setItem(STORAGE_PREFIX + "key_" + provider, key);
+        } else {
+          localStorage.removeItem(STORAGE_PREFIX + "key_" + provider);
         }
       };
 
-      const renderResearch = function () {
-        const key = document.getElementById("research-niche-select")?.value || "backgrounds";
-        const info = topics[key];
-        const box = document.getElementById("research-result-box");
-        if (!info || !box) return;
-        box.innerHTML =
-          "<strong>" + key.toUpperCase() + " Research</strong>" +
-          "<span>" + info.summary + "</span>" +
-          "<span>Angles: " + info.angles.join(" • ") + "</span>";
+      const syncProviderUI = function () {
+        const provider = providerSelect?.value || "gemini";
+        localStorage.setItem(STORAGE_PREFIX + "last_provider", provider);
+        if (customWrap) {
+          customWrap.style.display = provider === "custom" ? "block" : "none";
+        }
+        if (keyInput) {
+          keyInput.value = getProviderKey(provider);
+        }
+        if (customBaseUrlInput) {
+          customBaseUrlInput.value = localStorage.getItem(STORAGE_PREFIX + "custom_url") || "";
+        }
+        if (customModelInput) {
+          customModelInput.value = localStorage.getItem(STORAGE_PREFIX + "custom_model") || "";
+        }
+        const saved = getProviderKey(provider);
+        if (keyPill) {
+          keyPill.textContent = saved ? (provider.toUpperCase() + " Key Active") : "No Key Saved";
+        }
+        if (keyNote) {
+          keyNote.textContent = saved
+            ? ("Saved locally for " + provider.toUpperCase() + ".")
+            : ("Enter a " + provider.toUpperCase() + " API key to chat using your quota.");
+        }
       };
 
-      document.getElementById("run-research-btn")?.addEventListener("click", renderResearch);
-      renderResearch();
+      const lastProvider = localStorage.getItem(STORAGE_PREFIX + "last_provider");
+      if (lastProvider && providerSelect) {
+        providerSelect.value = lastProvider;
+      }
+      providerSelect?.addEventListener("change", syncProviderUI);
+      syncProviderUI();
+
+      document.getElementById("save-key-btn")?.addEventListener("click", function () {
+        const provider = providerSelect?.value || "gemini";
+        const val = (keyInput?.value || "").trim();
+        if (!val) {
+          if (keyNote) keyNote.textContent = "Please enter an API key first.";
+          return;
+        }
+        setProviderKey(provider, val);
+        if (provider === "custom") {
+          localStorage.setItem(STORAGE_PREFIX + "custom_url", (customBaseUrlInput?.value || "").trim());
+          localStorage.setItem(STORAGE_PREFIX + "custom_model", (customModelInput?.value || "").trim());
+        }
+        syncProviderUI();
+      });
+
+      document.getElementById("clear-key-btn")?.addEventListener("click", function () {
+        const provider = providerSelect?.value || "gemini";
+        setProviderKey(provider, "");
+        if (keyInput) keyInput.value = "";
+        syncProviderUI();
+      });
+
+      const appendMessage = function (role, text) {
+        const box = document.getElementById("ai-chat-box");
+        if (!box) return null;
+        const msg = document.createElement("div");
+        msg.className = "chat-msg " + role;
+        msg.textContent = text;
+        box.appendChild(msg);
+        box.scrollTop = box.scrollHeight;
+        return msg;
+      };
+
+      const getSystemPrompt = function (niche) {
+        return (
+          "You are an expert Adobe Stock microstock SEO & deep research assistant. " +
+          "Current niche focus: " + niche + ". " +
+          "Help with buyer demand, titles, and up to 49 unique single-word English keywords when requested. Respond clearly in Sinhala or English matching the user's language."
+        );
+      };
+
+      const callGemini = async function (apiKey, niche, promptText) {
+        const contents = chatHistory.slice(-6).map(function (m) {
+          return {
+            role: m.role === "assistant" ? "model" : "user",
+            parts: [{ text: m.content }]
+          };
+        });
+        contents.push({
+          role: "user",
+          parts: [{ text: "[Niche: " + niche + "] " + promptText }]
+        });
+
+        const url =
+          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+          encodeURIComponent(apiKey);
+
+        const res = await fetch(url, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: getSystemPrompt(niche) }] },
+            contents: contents
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error((data && data.error && data.error.message) || ("HTTP " + res.status));
+        }
+
+        const parts = data?.candidates?.[0]?.content?.parts || [];
+        return parts.map(function (p) { return p.text || ""; }).join("").trim() || "No response text returned.";
+      };
+
+      const callOpenAICompatible = async function (provider, apiKey, niche, promptText) {
+        let endpoint = "https://api.openai.com/v1/chat/completions";
+        let model = "gpt-4o-mini";
+
+        if (provider === "groq") {
+          endpoint = "https://api.groq.com/openai/v1/chat/completions";
+          model = "llama-3.3-70b-versatile";
+        } else if (provider === "openrouter") {
+          endpoint = "https://openrouter.ai/api/v1/chat/completions";
+          model = "openrouter/free";
+        } else if (provider === "custom") {
+          endpoint = ((customBaseUrlInput?.value || localStorage.getItem(STORAGE_PREFIX + "custom_url")) || "").trim();
+          model = ((customModelInput?.value || localStorage.getItem(STORAGE_PREFIX + "custom_model")) || "").trim();
+          if (!endpoint || !model) {
+            throw new Error("Custom Base URL සහ Model Name දෙකම ඇතුළත් කරන්න.");
+          }
+        }
+
+        const messages = [
+          { role: "system", content: getSystemPrompt(niche) },
+          ...chatHistory.slice(-6).map(function (m) {
+            return { role: m.role, content: m.content };
+          }),
+          { role: "user", content: "[Niche: " + niche + "] " + promptText }
+        ];
+
+        const headers = {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + apiKey
+        };
+
+        if (provider === "openrouter") {
+          headers["HTTP-Referer"] = window.location.origin;
+        }
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify({
+            model: model,
+            messages: messages
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error((data && data.error && data.error.message) || ("HTTP " + res.status));
+        }
+
+        return (data?.choices?.[0]?.message?.content || "").trim() || "No response text returned.";
+      };
+
+      const chatForm = document.getElementById("ai-chat-form");
+      const chatInput = document.getElementById("ai-chat-input");
+      const sendBtn = document.getElementById("ai-send-btn");
+
+      chatForm?.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const promptText = (chatInput?.value || "").trim();
+        if (!promptText) return;
+
+        const provider = providerSelect?.value || "gemini";
+        const niche = document.getElementById("research-niche-select")?.value || "backgrounds";
+        const activeKey = ((keyInput?.value || getProviderKey(provider)) || "").trim();
+
+        appendMessage("user", promptText);
+        if (chatInput) chatInput.value = "";
+
+        const thinkingEl = appendMessage("bot", "Thinking...");
+        if (sendBtn) sendBtn.disabled = true;
+
+        if (!activeKey) {
+          if (thinkingEl) {
+            thinkingEl.textContent =
+              "කරුණාකර " + provider.toUpperCase() + " API key එක ඇතුළත් කර Save කරන්න — එවිට ඔබේම key එකෙන් AI response එක ලැබේ.";
+          }
+          if (sendBtn) sendBtn.disabled = false;
+          return;
+        }
+
+        try {
+          const reply =
+            provider === "gemini"
+              ? await callGemini(activeKey, niche, promptText)
+              : await callOpenAICompatible(provider, activeKey, niche, promptText);
+
+          if (thinkingEl) thinkingEl.textContent = reply;
+          chatHistory.push({ role: "user", content: promptText });
+          chatHistory.push({ role: "assistant", content: reply });
+        } catch (err) {
+          if (thinkingEl) {
+            thinkingEl.textContent = "Error (" + provider.toUpperCase() + "): " + err.message;
+          }
+        } finally {
+          if (sendBtn) sendBtn.disabled = false;
+        }
+      });
     })();
   </script>
 </body>
