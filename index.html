@@ -670,6 +670,12 @@
     .social-chip:hover {
       border-color: rgba(59, 130, 246, 0.55);
     }
+
+    .donation-chip {
+      background: var(--accent);
+      color: var(--accent-text);
+      border-color: transparent;
+    }
   </style>
 </head>
 <body>
@@ -953,11 +959,38 @@
         <div class="muted-note" id="footer-subnote">Adobe Stock Contributor Help Hub • @smartwalletsl0</div>
       </div>
 
-      <div class="social-links" aria-label="Social Media Links">
-        <a class="social-chip" href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV" target="_blank" rel="noopener noreferrer">YouTube</a>
-        <a class="social-chip" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
-        <a class="social-chip" href="https://github.com/smartwalletsl" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a class="social-chip" href="https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing" target="_blank" rel="noopener noreferrer">Drive</a>
+      <div class="social-links" aria-label="Social Media and Donation Links">
+        <a
+          class="social-chip"
+          href="https://www.facebook.com/share/18QdYnP2S7"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Facebook 👇</a>
+        <a
+          class="social-chip"
+          href="https://www.patreon.com/ChamiduSandaruwan?utm_medium=unknown&utm_source=join_link&utm_campaign=creatorshare_creator&utm_content=copyLink"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Patreon 👇</a>
+        <a
+          class="social-chip"
+          href="https://www.linkedin.com/in/chamidu-sandaruwan-89787725b"
+          target="_blank"
+          rel="noopener noreferrer"
+        >LinkedIn 👇</a>
+        <a
+          class="social-chip"
+          href="https://www.reddit.com/user/Significant_Tough833/?utm_source=share&utm_medium=web3x&utm_name=web3xcss&utm_term=1&utm_content=share_button"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Reddit 👇</a>
+        <a
+          class="social-chip donation-chip"
+          id="footer-donation-link"
+          href="https://www.paypal.com/donate/?hosted_button_id=GLFAWRPLZSP98"
+          target="_blank"
+          rel="noopener noreferrer"
+        >Donations ❤💸</a>
       </div>
     </footer>
   </div>
@@ -966,7 +999,7 @@
     (function () {
       const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v5_";
+      const STORAGE_PREFIX = "stock_hub_bot_v6_";
 
       const RULES_FEED_URL = "./rules-feed.json";
       const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
