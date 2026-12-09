@@ -49,6 +49,7 @@
                 href="https://github.com/smartwalletsl/adobe-stock-help-hub/releases/download/v1.0.0/Stock.Help.Hub.apk"
                 target="_blank"
                 rel="noopener noreferrer"
+                style="pointer-events: auto; cursor: pointer; position: relative; z-index: 10;"
               >Download App File</a>
             </div>
             <div class="card-body-box">
@@ -201,6 +202,10 @@
     const resolvedApkUrl = cfg.mobileAppDownloadUrl || FALLBACK_APK_URL;
     apkLinkEl.href = resolvedApkUrl;
     apkLinkEl.removeAttribute("download");
+    apkLinkEl.addEventListener("click", (e) => {
+      e.preventDefault();
+      window.open(resolvedApkUrl, "_blank", "noopener,noreferrer");
+    });
 
     const extLinkEl = document.getElementById("extension-download-link");
     if (cfg.chromeExtensionDownloadUrl) {
