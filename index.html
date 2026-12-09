@@ -49,7 +49,7 @@
                 href="https://github.com/smartwalletsl/adobe-stock-help-hub/releases/download/v1.0.0/Stock.Help.Hub.apk"
                 target="_blank"
                 rel="noopener noreferrer"
-                style="pointer-events: auto; cursor: pointer; position: relative; z-index: 10;"
+                onclick="window.open('https://github.com/smartwalletsl/adobe-stock-help-hub/releases/download/v1.0.0/Stock.Help.Hub.apk', '_blank', 'noopener,noreferrer'); return false;"
               >Download App File</a>
             </div>
             <div class="card-body-box">
@@ -58,7 +58,11 @@
               </p>
               <div class="rule-item">
                 <strong>Android Direct File (.APK)</strong>
-                <span>config.js එකේ mobileAppDownloadUrl වෙත ඔබේ direct file link එක දැමූ විට audience එකට කෙළින්ම download කරගත හැක.</span>
+                <span id="app-meta-detail">Release v1.0.0 • File: Stock.Help.Hub.apk</span>
+              </div>
+              <div class="rule-item">
+                <strong>SHA-256 Verification</strong>
+                <span id="app-sha-detail" style="word-break: break-all; font-size: 12px;">968ed822ef51e6a17d0de3bd33123c6668118e940a455d68a02ea626c9107b24</span>
               </div>
               <div class="rule-item">
                 <strong>Browser Add to Home Screen</strong>
@@ -202,10 +206,22 @@
     const resolvedApkUrl = cfg.mobileAppDownloadUrl || FALLBACK_APK_URL;
     apkLinkEl.href = resolvedApkUrl;
     apkLinkEl.removeAttribute("download");
-    apkLinkEl.addEventListener("click", (e) => {
+    apkLinkEl.onclick = function (e) {
       e.preventDefault();
       window.open(resolvedApkUrl, "_blank", "noopener,noreferrer");
-    });
+      return false;
+    };
+
+    if (cfg.appInfo) {
+      const metaEl = document.getElementById("app-meta-detail");
+      const shaEl = document.getElementById("app-sha-detail");
+      if (metaEl && (cfg.appInfo.version || cfg.appInfo.fileName)) {
+        metaEl.textContent = `Release ${cfg.appInfo.version || "v1.0.0"} • File: ${cfg.appInfo.fileName || "Stock.Help.Hub.apk"}`;
+      }
+      if (shaEl && cfg.appInfo.sha256) {
+        shaEl.textContent = cfg.appInfo.sha256;
+      }
+    }
 
     const extLinkEl = document.getElementById("extension-download-link");
     if (cfg.chromeExtensionDownloadUrl) {
@@ -225,7 +241,9 @@
 
     document.getElementById("pwa-guide-btn").addEventListener("click", () => {
       const box = document.getElementById("install-note");
-      box.textContent = "Phone එකේ Download App File button එකෙන් .APK file එක download කර install කරන්න; නැත්නම් browser menu එකෙන් Add to Home Screen තෝරන්න.";
+      box.textContent =
+        (cfg.appInfo && cfg.appInfo.installNote) ||
+        "Phone එකේ Download App File button එකෙන් .APK file එක download කර install කරන්න; නැත්නම් browser menu එකෙන් Add to Home Screen තෝරන්න.";
     });
 
     const BASE_SINGLE_WORDS = [
