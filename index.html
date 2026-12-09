@@ -43,7 +43,13 @@
           <div class="bento-card" id="phone-app-card">
             <div class="card-header-only">
               <span class="card-title-only">Smart Wallet SL Phone App</span>
-              <a class="card-btn" id="mobile-app-download-link" href="https://example.com/smart-wallet-sl.apk" download>Download App File</a>
+              <a
+                class="card-btn"
+                id="mobile-app-download-link"
+                href="https://github.com/smartwalletsl/adobe-stock-help-hub/releases/download/v1.0.0/Stock.Help.Hub.apk"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Download App File</a>
             </div>
             <div class="card-body-box">
               <p class="muted-note">
@@ -123,7 +129,7 @@
           <div class="bento-card" id="slot-2-card">
             <div class="card-header-only">
               <span class="card-title-only">Extension & Deep Research</span>
-              <a class="card-btn-sm" id="extension-download-link" href="https://example.com/smart-wallet-extension.zip" download>Download Extension</a>
+              <a class="card-btn-sm" id="extension-download-link" href="https://github.com/smartwalletsl/adobe-stock-help-hub" target="_blank" rel="noopener noreferrer">Download Extension</a>
             </div>
             <div class="card-body-box">
               <div>
@@ -157,27 +163,60 @@
 
   <script src="config.js"></script>
   <script>
-    document.title = SITE_CONFIG.brandName;
-    document.getElementById("brand-name").textContent = SITE_CONFIG.brandName;
-    document.getElementById("hero-badge").textContent = SITE_CONFIG.hero.badgeLabel;
-    document.getElementById("hero-title").textContent = SITE_CONFIG.hero.title;
-    document.getElementById("hero-subtitle").textContent = SITE_CONFIG.hero.subtitle;
-    document.getElementById("hero-cta-btn").innerHTML = `${SITE_CONFIG.hero.ctaLabel} <span aria-hidden="true">&rsaquo;</span>`;
-    document.getElementById("hero-cta-btn").href = SITE_CONFIG.hero.ctaHref;
-    document.getElementById("primary-nav-btn").textContent = SITE_CONFIG.buttons.primaryNav.label;
-    document.getElementById("primary-nav-btn").href = SITE_CONFIG.buttons.primaryNav.href;
-    document.getElementById("secondary-nav-btn").textContent = SITE_CONFIG.buttons.secondaryNav.label;
-    document.getElementById("secondary-nav-btn").href = SITE_CONFIG.buttons.secondaryNav.url;
-    document.getElementById("mobile-app-download-link").href = SITE_CONFIG.mobileAppDownloadUrl;
-    document.getElementById("extension-download-link").href = SITE_CONFIG.chromeExtensionDownloadUrl;
+    const FALLBACK_APK_URL = "https://github.com/smartwalletsl/adobe-stock-help-hub/releases/download/v1.0.0/Stock.Help.Hub.apk";
+    const cfg = typeof SITE_CONFIG !== "undefined" ? SITE_CONFIG : {};
+
+    if (cfg.brandName) {
+      document.title = cfg.brandName;
+      document.getElementById("brand-name").textContent = cfg.brandName;
+    }
+
+    if (cfg.hero) {
+      if (cfg.hero.badgeLabel) document.getElementById("hero-badge").textContent = cfg.hero.badgeLabel;
+      if (cfg.hero.title) document.getElementById("hero-title").textContent = cfg.hero.title;
+      if (cfg.hero.subtitle) document.getElementById("hero-subtitle").textContent = cfg.hero.subtitle;
+      if (cfg.hero.ctaLabel || cfg.hero.ctaHref) {
+        const ctaBtn = document.getElementById("hero-cta-btn");
+        if (cfg.hero.ctaLabel) {
+          ctaBtn.innerHTML = `${cfg.hero.ctaLabel} <span aria-hidden="true">&rsaquo;</span>`;
+        }
+        if (cfg.hero.ctaHref) ctaBtn.href = cfg.hero.ctaHref;
+      }
+    }
+
+    if (cfg.buttons) {
+      if (cfg.buttons.primaryNav) {
+        const pNav = document.getElementById("primary-nav-btn");
+        if (cfg.buttons.primaryNav.label) pNav.textContent = cfg.buttons.primaryNav.label;
+        if (cfg.buttons.primaryNav.href) pNav.href = cfg.buttons.primaryNav.href;
+      }
+      if (cfg.buttons.secondaryNav) {
+        const sNav = document.getElementById("secondary-nav-btn");
+        if (cfg.buttons.secondaryNav.label) sNav.textContent = cfg.buttons.secondaryNav.label;
+        if (cfg.buttons.secondaryNav.url) sNav.href = cfg.buttons.secondaryNav.url;
+      }
+    }
+
+    const apkLinkEl = document.getElementById("mobile-app-download-link");
+    const resolvedApkUrl = cfg.mobileAppDownloadUrl || FALLBACK_APK_URL;
+    apkLinkEl.href = resolvedApkUrl;
+    apkLinkEl.removeAttribute("download");
+
+    const extLinkEl = document.getElementById("extension-download-link");
+    if (cfg.chromeExtensionDownloadUrl) {
+      extLinkEl.href = cfg.chromeExtensionDownloadUrl;
+      extLinkEl.removeAttribute("download");
+    }
 
     const navContainer = document.getElementById("nav-links");
-    SITE_CONFIG.navLinks.forEach((item) => {
-      const a = document.createElement("a");
-      a.href = item.href;
-      a.textContent = item.label;
-      navContainer.appendChild(a);
-    });
+    if (Array.isArray(cfg.navLinks)) {
+      cfg.navLinks.forEach((item) => {
+        const a = document.createElement("a");
+        a.href = item.href;
+        a.textContent = item.label;
+        navContainer.appendChild(a);
+      });
+    }
 
     document.getElementById("pwa-guide-btn").addEventListener("click", () => {
       const box = document.getElementById("install-note");
@@ -278,16 +317,18 @@
     });
 
     const rulesList = document.getElementById("rules-list");
-    SITE_CONFIG.rules.forEach((rule) => {
-      const div = document.createElement("div");
-      div.className = "rule-item";
-      div.innerHTML = `<strong>${rule.title}</strong><span>${rule.detail}</span>`;
-      rulesList.appendChild(div);
-    });
+    if (Array.isArray(cfg.rules)) {
+      cfg.rules.forEach((rule) => {
+        const div = document.createElement("div");
+        div.className = "rule-item";
+        div.innerHTML = `<strong>${rule.title}</strong><span>${rule.detail}</span>`;
+        rulesList.appendChild(div);
+      });
+    }
 
     document.getElementById("run-research-btn").addEventListener("click", () => {
       const key = document.getElementById("research-niche-select").value;
-      const info = SITE_CONFIG.deepResearchTopics[key];
+      const info = cfg.deepResearchTopics && cfg.deepResearchTopics[key];
       const box = document.getElementById("research-result-box");
       if (!info) return;
       box.innerHTML = `
@@ -298,17 +339,19 @@
     });
 
     const ytList = document.getElementById("youtube-list");
-    SITE_CONFIG.youtubeVideos.forEach((vid) => {
-      const item = document.createElement("div");
-      item.className = "rule-item";
-      item.innerHTML = `
-        <strong>${vid.title}</strong>
-        <div class="video-frame-wrap" style="margin-top:8px;">
-          <iframe src="https://www.youtube.com/embed/${vid.youtubeId}" title="${vid.title}" allowfullscreen loading="lazy"></iframe>
-        </div>
-      `;
-      ytList.appendChild(item);
-    });
+    if (Array.isArray(cfg.youtubeVideos)) {
+      cfg.youtubeVideos.forEach((vid) => {
+        const item = document.createElement("div");
+        item.className = "rule-item";
+        item.innerHTML = `
+          <strong>${vid.title}</strong>
+          <div class="video-frame-wrap" style="margin-top:8px;">
+            <iframe src="https://www.youtube.com/embed/${vid.youtubeId}" title="${vid.title}" allowfullscreen loading="lazy"></iframe>
+          </div>
+        `;
+        ytList.appendChild(item);
+      });
+    }
 
     if ("serviceWorker" in navigator) {
       window.addEventListener("load", () => {
