@@ -32,7 +32,7 @@
 
         <div class="hero-cta-row">
           <a class="btn-pill-light" id="hero-cta-btn" href="#main-panel-card">
-            Upload Asset & Generate <span aria-hidden="true">&rsaquo;</span>
+            Upload Asset &amp; Generate <span aria-hidden="true">&rsaquo;</span>
           </a>
           <button class="btn-pill-dark" id="pwa-guide-btn" type="button">Phone App Install Guide</button>
         </div>
@@ -74,7 +74,7 @@
 
           <div class="bento-card" id="main-panel-card">
             <div class="card-header-only">
-              <span class="card-title-only">Upload Asset → Title, Description, Category & 49 Keywords</span>
+              <span class="card-title-only">Upload Asset → Title, Description, Category &amp; 49 Keywords</span>
               <span class="status-pill" id="kw-count-pill">Upload a File</span>
             </div>
             <div class="card-body-box">
@@ -85,6 +85,7 @@
                   class="input-dark"
                   id="asset-file-input"
                   type="file"
+                  accept="image/*,video/*,.svg,.html,.htm,.css,.js,.json,.eps,.ai,.pdf,.zip"
                 />
                 <div id="asset-preview-wrap" style="display: none;">
                   <div id="asset-visual-preview"></div>
@@ -152,22 +153,22 @@
 
           <div class="bento-card" id="slot-2-card">
             <div class="card-header-only">
-              <span class="card-title-only">Extension & Deep Research</span>
+              <span class="card-title-only">Extension &amp; Deep Research</span>
               <a class="card-btn-sm" id="extension-download-link" href="https://github.com/smartwalletsl/adobe-stock-help-hub" target="_blank" rel="noopener noreferrer">Download Extension</a>
             </div>
             <div class="card-body-box">
               <div>
                 <label class="field-label" for="research-niche-select">Deep Research Niche (No API Key)</label>
                 <select class="select-dark" id="research-niche-select">
-                  <option value="backgrounds">Backgrounds & Textures</option>
-                  <option value="vectors">Vectors & Icons</option>
-                  <option value="business">Business & Concepts</option>
-                  <option value="seasonal">Seasonal & Holidays</option>
+                  <option value="backgrounds">Backgrounds &amp; Textures</option>
+                  <option value="vectors">Vectors &amp; Icons</option>
+                  <option value="business">Business &amp; Concepts</option>
+                  <option value="seasonal">Seasonal &amp; Holidays</option>
                 </select>
               </div>
               <button class="btn-pill-dark" id="run-research-btn" type="button">Run Deep Research</button>
               <div class="rule-item" id="research-result-box">
-                <strong>Select a niche & click Run Deep Research</strong>
+                <strong>Select a niche &amp; click Run Deep Research</strong>
                 <span>Instant buyer demand notes and keyword angles without API limits.</span>
               </div>
             </div>
@@ -286,6 +287,7 @@
         "illustration", "vector", "media", "content", "project", "presentation", "web", "ui"
       ];
 
+      let activePreviewUrl = null;
       let traits = {
         kind: "Graphic Asset",
         ext: "jpg",
@@ -296,6 +298,13 @@
         tone: "balanced",
         tokens: []
       };
+
+      function clearPreviousPreviewUrl() {
+        if (activePreviewUrl) {
+          URL.revokeObjectURL(activePreviewUrl);
+          activePreviewUrl = null;
+        }
+      }
 
       function extractSingleWords(text) {
         return String(text || "")
@@ -435,6 +444,8 @@
       function handleUploadedAsset(file) {
         if (!file) return;
 
+        clearPreviousPreviewUrl();
+
         const ext = (file.name.split(".").pop() || "file").toLowerCase();
         const isVideo = /^video\//.test(file.type) || /^(mp4|mov|webm|avi|mkv)$/.test(ext);
         const isVectorOrWeb = /^(svg|html|htm|css|js|json|eps|ai|pdf|zip)$/.test(ext);
@@ -488,6 +499,7 @@
 
         if (isImage) {
           const url = URL.createObjectURL(file);
+          activePreviewUrl = url;
           const img = new Image();
           img.onload = () => {
             const w = img.naturalWidth || img.width || 800;
@@ -514,19 +526,19 @@
               infoSpan.textContent = `Uploaded: ${kind} (.${ext}) • ${w}x${h} (${orientation}, ${colorRes.tone}) • ${kb} KB`;
             }
             renderAllOutputs();
-            URL.revokeObjectURL(url);
           };
           img.src = url;
 
           if (visualPreview) {
             const prevImg = document.createElement("img");
-            prevImg.src = URL.createObjectURL(file);
+            prevImg.src = url;
             prevImg.alt = file.name;
             prevImg.style.cssText = "max-width:100%; max-height:180px; border-radius:8px; display:block; margin-top:8px;";
             visualPreview.appendChild(prevImg);
           }
         } else if (isVideo) {
           const vidUrl = URL.createObjectURL(file);
+          activePreviewUrl = vidUrl;
           const vid = document.createElement("video");
           vid.src = vidUrl;
           vid.controls = true;
@@ -561,10 +573,41 @@
         }
       }
 
-      document.getElementById("asset-file-input")?.addEventListener("change", (e) => {
+      const uploadBoxEl = document.getElementById("asset-upload-box");
+      const fileInputEl = document.getElementById("asset-file-input");
+
+      fileInputEl?.addEventListener("change", (e) => {
         const chosen = e.target.files && e.target.files[0];
         if (chosen) handleUploadedAsset(chosen);
       });
+
+      if (uploadBoxEl && fileInputEl) {
+        ["dragenter", "dragover"].forEach((evt) => {
+          uploadBoxEl.addEventListener(evt, (e) => {
+            e.preventDefault();
+            uploadBoxEl.style.borderColor = "rgba(255, 255, 255, 0.75)";
+          });
+        });
+
+        ["dragleave", "drop"].forEach((evt) => {
+          uploadBoxEl.addEventListener(evt, (e) => {
+            e.preventDefault();
+            uploadBoxEl.style.borderColor = "";
+          });
+        });
+
+        uploadBoxEl.addEventListener("drop", (e) => {
+          const droppedFile = e.dataTransfer && e.dataTransfer.files && e.dataTransfer.files[0];
+          if (droppedFile) {
+            try {
+              const dt = new DataTransfer();
+              dt.items.add(droppedFile);
+              fileInputEl.files = dt.files;
+            } catch (_) {}
+            handleUploadedAsset(droppedFile);
+          }
+        });
+      }
 
       document.getElementById("topic-input")?.addEventListener("input", renderAllOutputs);
       document.getElementById("category-select")?.addEventListener("change", renderAllOutputs);
