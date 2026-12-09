@@ -1,15 +1,15 @@
 const SITE_CONFIG = {
   brandName: "Adobe Stock Contributor Help Hub",
   hero: {
-    badgeLabel: "Adobe Stock Contributor Help Hub",
+    badgeLabel: "Chrome Extension & Contributor Hub",
     title: "Adobe Stock Contributor Help Hub",
-    subtitle: "49 single-word keywords, CSV metadata studio, and contributor resources.",
-    ctaLabel: "Open Keyword Studio",
+    subtitle: "Free keywords, titles, and metadata via our Chrome Extension — plus rules, research, and resources.",
+    ctaLabel: "Download Extension",
     ctaHref: "#main-panel-card"
   },
   buttons: {
     primaryNav: {
-      label: "Keyword Studio",
+      label: "Get Extension",
       href: "#main-panel-card"
     },
     secondaryNav: {
@@ -27,7 +27,7 @@ const SITE_CONFIG = {
   chromeExtensionDownloadUrl: "https://github.com/smartwalletsl/adobe-stock-help-hub",
   navLinks: [
     { label: "App", href: "#phone-app-card" },
-    { label: "Keywords", href: "#main-panel-card" },
+    { label: "Extension", href: "#main-panel-card" },
     { label: "Rules", href: "#slot-1-card" },
     { label: "Research", href: "#slot-2-card" },
     { label: "YouTube", href: "#slot-3-card" }
@@ -69,8 +69,4 @@ const SITE_CONFIG = {
     },
     seasonal: {
       summary: "Prepare holiday and event assets early so review queues clear ahead of peak demand.",
-      angles: ["festive light", "celebration card", "seasonal pattern", "gift concept"]
-    }
-  },
-  youtubeVideos: []
-};
+      angles: ["festive light", "celebration card", "seasonal pattern", "gift
