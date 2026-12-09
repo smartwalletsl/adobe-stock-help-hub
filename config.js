@@ -1,10 +1,10 @@
 const SITE_CONFIG = {
   brandName: "Adobe Stock Contributor Help Hub",
   hero: {
-    badgeLabel: "Chrome Extension & Contributor Hub",
+    badgeLabel: "STOCKIFY-AI Chrome Extension & Hub",
     title: "Adobe Stock Contributor Help Hub",
-    subtitle: "Free keywords, titles, and metadata via our Chrome Extension — plus rules, research, and resources.",
-    ctaLabel: "Download Extension",
+    subtitle: "Free keywords, titles, and metadata via STOCKIFY-AI Chrome Extension — plus rules, research, and resources.",
+    ctaLabel: "Download STOCKIFY-AI Extension",
     ctaHref: "#main-panel-card"
   },
   buttons: {
@@ -24,7 +24,7 @@ const SITE_CONFIG = {
     installNote: "APK download වූ පසු Files / Downloads වලින් open කර install කරන්න. Unknown apps prompt ආවොත් Allow දෙන්න; නැත්නම් browser menu එකෙන් Add to Home Screen තෝරන්න."
   },
   mobileAppDownloadUrl: "https://github.com/smartwalletsl/adobe-stock-help-hub/releases/download/v1.0.0/Stock.Help.Hub.apk",
-  chromeExtensionDownloadUrl: "https://github.com/smartwalletsl/adobe-stock-help-hub",
+  chromeExtensionDownloadUrl: "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing",
   navLinks: [
     { label: "App", href: "#phone-app-card" },
     { label: "Extension", href: "#main-panel-card" },
@@ -69,4 +69,8 @@ const SITE_CONFIG = {
     },
     seasonal: {
       summary: "Prepare holiday and event assets early so review queues clear ahead of peak demand.",
-      angles: ["festive light", "celebration card", "seasonal pattern", "gift
+      angles: ["festive light", "celebration card", "seasonal pattern", "gift concept"]
+    }
+  },
+  youtubeVideos: []
+};
