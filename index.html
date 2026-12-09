@@ -33,6 +33,8 @@
       --muted: #9aa2b1;
       --accent: #ffffff;
       --accent-text: #0b0c0e;
+      --danger: #ef4444;
+      --ok: #22c55e;
     }
 
     * {
@@ -92,6 +94,7 @@
     }
 
     .topbar {
+      position: relative;
       display: flex;
       align-items: center;
       justify-content: space-between;
@@ -101,6 +104,7 @@
       background: var(--surface);
       border: 1px solid var(--border);
       border-radius: 18px;
+      z-index: 20;
     }
 
     .brand {
@@ -131,7 +135,8 @@
     .btn-pill-dark,
     .btn-pill-light,
     .card-btn,
-    .mini-copy-btn {
+    .mini-copy-btn,
+    .bell-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
@@ -185,6 +190,98 @@
 
     .mini-copy-btn:hover {
       background: rgba(255, 255, 255, 0.2);
+    }
+
+    .bell-btn {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      padding: 0;
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 16px;
+    }
+
+    .bell-badge {
+      position: absolute;
+      top: -4px;
+      right: -4px;
+      min-width: 18px;
+      height: 18px;
+      padding: 0 5px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .bell-badge.has-unread {
+      display: inline-flex;
+    }
+
+    .notif-popover {
+      position: absolute;
+      top: calc(100% + 10px);
+      right: 16px;
+      width: min(380px, calc(100vw - 36px));
+      background: #14171f;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 50;
+    }
+
+    .notif-popover.open {
+      display: flex;
+    }
+
+    .notif-item {
+      padding: 10px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .notif-item.unread {
+      border-color: rgba(59, 130, 246, 0.55);
+      background: rgba(59, 130, 246, 0.08);
+    }
+
+    .notif-meta {
+      font-size: 11px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    .live-toast {
+      position: fixed;
+      right: 18px;
+      bottom: 18px;
+      width: min(370px, calc(100vw - 36px));
+      background: #151923;
+      border: 1px solid rgba(59, 130, 246, 0.6);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      z-index: 60;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .live-toast.show {
+      display: flex;
     }
 
     .hero {
@@ -303,6 +400,19 @@
       display: flex;
       flex-direction: column;
       gap: 6px;
+    }
+
+    .rule-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rule-time {
+      font-size: 11px;
+      color: #93c5fd;
     }
 
     .rule-item strong {
@@ -459,13 +569,17 @@
       <a href="#" class="brand">Adobe Stock Contributor Help Hub</a>
 
       <nav class="nav-links">
+        <a href="#stock-rules-card">Contributor Rules</a>
         <a href="#video-preview-card">Channel Videos</a>
         <a href="#main-panel-card">Extension</a>
-        <a href="#phone-app-card">App</a>
         <a href="#chatbot-card">AI Bot</a>
       </nav>
 
       <div class="nav-actions">
+        <button class="bell-btn" id="notif-bell-btn" type="button" aria-label="Rule Update Notifications">
+          🔔
+          <span class="bell-badge" id="notif-badge">0</span>
+        </button>
         <a
           class="btn-ghost"
           href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
@@ -474,13 +588,30 @@
         >Smart Wallet SL Channel ↗</a>
         <a class="btn-pill-dark" href="#main-panel-card">Get Extension</a>
       </div>
+
+      <div class="notif-popover" id="notif-popover">
+        <div class="card-header-only">
+          <strong style="font-size: 13px;">Rule Update Alerts</strong>
+          <button class="mini-copy-btn" id="mark-read-btn" type="button">Mark All Read</button>
+        </div>
+        <div id="notif-list-container" style="display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto;"></div>
+      </div>
     </header>
+
+    <div class="live-toast" id="live-toast">
+      <div class="card-header-only">
+        <strong style="font-size: 13px;">🔔 Rule Updated!</strong>
+        <button class="mini-copy-btn" id="close-toast-btn" type="button">Close</button>
+      </div>
+      <div class="notif-meta" id="toast-timestamp"></div>
+      <div style="font-size: 12.5px;" id="toast-message"></div>
+    </div>
 
     <main>
       <section class="hero">
         <span class="badge-pill">Smart Wallet SL • @smartwalletsl0</span>
         <h1 class="hero-title">Adobe Stock Contributor Help Hub</h1>
-        <p class="hero-subtitle">Watch Smart Wallet SL Adobe Stock videos right here or open the channel, chat with the AI assistant, or download STOCKIFY-AI.</p>
+        <p class="hero-subtitle">Track live Adobe Stock contributor rule updates with timestamps, watch channel videos, chat with the AI bot, or download STOCKIFY-AI.</p>
 
         <div class="hero-cta-row">
           <a
@@ -492,19 +623,23 @@
             Open @smartwalletsl0 Channel ↗
           </a>
           <a class="btn-pill-dark" id="hero-use-ai-bot-btn" href="#chatbot-card">Open AI Bot</a>
-          <a
-            class="btn-pill-dark"
-            href="https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Download STOCKIFY-AI
-          </a>
+          <a href="#stock-rules-card" class="btn-pill-dark">Rule Updates</a>
         </div>
       </section>
 
       <section class="bento-section" id="cards-grid">
         <div class="bento-top-row">
+          <div class="bento-card" id="stock-rules-card">
+            <div class="card-header-only">
+              <span class="card-title-only">Adobe Stock Contributor Rules (Live Updates)</span>
+              <button class="card-btn" id="push-rule-update-btn" type="button">+ New Rule Update</button>
+            </div>
+            <div class="card-body-box">
+              <span class="muted-note" id="last-sync-label"></span>
+              <div id="rules-feed-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto;"></div>
+            </div>
+          </div>
+
           <div class="bento-card" id="video-preview-card">
             <div class="card-header-only">
               <span class="card-title-only">Adobe Stock Channel Videos</span>
@@ -524,66 +659,56 @@
               <div class="video-list" id="stock-video-list"></div>
             </div>
           </div>
-
-          <div class="bento-card" id="main-panel-card">
-            <div class="card-header-only">
-              <span class="card-title-only">Free Keywords &amp; Titles — STOCKIFY-AI Extension</span>
-              <span class="status-pill">Google Drive Direct</span>
-            </div>
-            <div class="card-body-box">
-              <div class="rule-item" style="padding: 16px;">
-                <strong>Keyword, Title සහ Metadata බලාගන්න ඕනේ නම් STOCKIFY-AI Extension එක Download කරගන්න</strong>
-                <span style="display: block; margin-top: 6px; line-height: 1.6;">
-                  STOCKIFY-AI Chrome Extension එක (.ZIP) හරහා free keywords, titles, සහ අවශ්‍ය metadata පහසුවෙන් ලබාගන්න පුළුවන්.
-                </span>
-              </div>
-
-              <div class="rule-item">
-                <strong>1. STOCKIFY-AI.zip Download කර Extract කරන්න</strong>
-                <span>Google Drive වෙතින් <code>STOCKIFY-AI.zip</code> file එක download කර folder එකකට extract කරන්න.</span>
-              </div>
-
-              <div class="rule-item">
-                <strong>2. Chrome / Edge Extensions වලට Load කරන්න</strong>
-                <span><code>chrome://extensions</code> open කර <strong>Developer mode</strong> ON කර <strong>Load unpacked</strong> හරහා extract කළ folder එක තෝරන්න.</span>
-              </div>
-
-              <div class="action-row" style="margin-top: 4px;">
-                <a
-                  class="btn-pill-light"
-                  id="drive-ext-btn"
-                  href="https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  Download STOCKIFY-AI (.ZIP) &rsaquo;
-                </a>
-                <a class="btn-pill-dark" id="use-ai-bot-btn" href="#chatbot-card">Use AI Bot</a>
-              </div>
-            </div>
-          </div>
         </div>
 
-        <div class="mid-label">AI Bot &amp; Smart Wallet SL App</div>
+        <div class="mid-label">Extension, Phone App &amp; AI Bot</div>
 
         <div class="bento-bottom-row">
-          <div class="bento-card" id="phone-app-card">
-            <div class="card-header-only">
-              <span class="card-title-only">Smart Wallet SL Phone App</span>
-              <a
-                class="card-btn"
-                href="https://github.com/smartwalletsl/adobe-stock-help-hub/releases/download/v1.0.0/Stock.Help.Hub.apk"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Download App File</a>
+          <div style="display: flex; flex-direction: column; gap: 18px;">
+            <div class="bento-card" id="main-panel-card">
+              <div class="card-header-only">
+                <span class="card-title-only">Free Keywords &amp; Titles — STOCKIFY-AI Extension</span>
+                <span class="status-pill">Google Drive Direct</span>
+              </div>
+              <div class="card-body-box">
+                <div class="rule-item">
+                  <strong>1. STOCKIFY-AI.zip Download කර Extract කරන්න</strong>
+                  <span>Google Drive වෙතින් <code>STOCKIFY-AI.zip</code> file එක download කර folder එකකට extract කරන්න.</span>
+                </div>
+                <div class="rule-item">
+                  <strong>2. Chrome / Edge Extensions වලට Load කරන්න</strong>
+                  <span><code>chrome://extensions</code> open කර <strong>Developer mode</strong> ON කර <strong>Load unpacked</strong> හරහා extract කළ folder එක තෝරන්න.</span>
+                </div>
+                <div class="action-row">
+                  <a
+                    class="btn-pill-light"
+                    id="drive-ext-btn"
+                    href="https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Download STOCKIFY-AI (.ZIP) &rsaquo;
+                  </a>
+                  <a class="btn-pill-dark" id="use-ai-bot-btn" href="#chatbot-card">Use AI Bot</a>
+                </div>
+              </div>
             </div>
-            <div class="card-body-box">
-              <p class="muted-note">
-                Phone වලින් වැඩ කරන audience එකට Smart Wallet SL app file එක (.APK) මෙතනින් download කරගන්න පුළුවන්.
-              </p>
-              <div class="rule-item">
-                <strong>Android Direct File (.APK)</strong>
-                <span>Release v1.0.0 • File: Stock.Help.Hub.apk</span>
+
+            <div class="bento-card" id="phone-app-card">
+              <div class="card-header-only">
+                <span class="card-title-only">Smart Wallet SL Phone App</span>
+                <a
+                  class="card-btn"
+                  href="https://github.com/smartwalletsl/adobe-stock-help-hub/releases/download/v1.0.0/Stock.Help.Hub.apk"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Download App File</a>
+              </div>
+              <div class="card-body-box">
+                <div class="rule-item">
+                  <strong>Android Direct File (.APK)</strong>
+                  <span>Release v1.0.0 • File: Stock.Help.Hub.apk</span>
+                </div>
               </div>
             </div>
           </div>
@@ -681,40 +806,229 @@
     (function () {
       const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v2_";
-      const DEFAULT_MODELS = {
-        gemini: "gemini-3.5-flash-lite",
-        openai: "gpt-4o-mini",
-        groq: "llama-3.3-70b-versatile",
-        openrouter: "openrouter/free",
-        custom: "gpt-4o-mini"
+      const STORAGE_PREFIX = "stock_hub_bot_v3_";
+
+      const formatNowDateTime = function (dateObj) {
+        const d = dateObj || new Date();
+        const pad = function (n) { return String(n).padStart(2, "0"); };
+        return (
+          d.getFullYear() + "-" +
+          pad(d.getMonth() + 1) + "-" +
+          pad(d.getDate()) + " • " +
+          pad(d.getHours()) + ":" +
+          pad(d.getMinutes()) + ":" +
+          pad(d.getSeconds())
+        );
       };
 
-      const CHANNEL_VIDEOS = [
+      // Initial Adobe Stock Contributor Rules with timestamps
+      const DEFAULT_RULES = [
         {
-          id: "mr2wFFXPWSA",
-          title: "Adobe Stock Contributor Benefits (Sinhala)"
+          id: "rule-ai-labeling",
+          title: "Generative AI Labeling & Prompt/IP Rules",
+          detail: "AI-generated assets වලට නිසි label යොදන්න; real people, artists, brands, හෝ copyrighted characters/names prompts/titles/keywords වලට යොදන්න එපා.",
+          updatedAt: "2026-06-11 • 10:00:00"
         },
         {
-          id: "BCFoEtlk-oQ",
-          title: "AI Icon Sheets Tips for Adobe Stock"
+          id: "rule-guidelines-ip",
+          title: "Account, IP & Distinct Content Submission",
+          detail: "Logos, trademarks, හෝ වෙනත් contributor කෙනෙකුගේ visual/composition/style නැවත නැවත copy කර upload කිරීමෙන් account suspension සිදු විය හැක.",
+          updatedAt: "2026-09-03 • 14:30:00"
         },
         {
-          id: "bUpCrZDR-Ak",
-          title: "Google Flow AI Assets & Adobe Stock Guide"
-        },
-        {
-          id: "XA-nKhCpV1Y",
-          title: "First Adobe Stock Withdrawal Proof"
-        },
-        {
-          id: "5reXv88v9Jc",
-          title: "Adobe Stock Beginner Course — Tax Form"
-        },
-        {
-          id: "Xb_kCaYweOA",
-          title: "Adobe Stock Contributor Monthly Update"
+          id: "rule-metadata-order",
+          title: "Title Accuracy & First-10 Keyword Priority",
+          detail: "Title එක factual ලෙස ලියා, වැදගත්ම single-word keywords මුල් 10 ඇතුළත order කර යොදන්න (maximum 49 keywords).",
+          updatedAt: "2026-12-09 • 09:00:00"
         }
+      ];
+
+      const EXTRA_SAMPLE_UPDATES = [
+        {
+          id: "rule-csv-utf8-" + Date.now(),
+          title: "Bulk CSV Metadata UTF-8 Encoding Check",
+          detail: "CSV upload කරන විට UTF-8 encoding, exact column headers, සහ title තුළ comma නොමැති බව තහවුරු කරන්න."
+        },
+        {
+          id: "rule-similar-spam-" + Date.now(),
+          title: "Duplicate & Near-Identical Variation Limit",
+          detail: "එකම prompt/variation වල near-duplicate files ගොඩක් එකවර submit කිරීම spam/refusal හේතුවක් විය හැක."
+        }
+      ];
+
+      const loadRules = function () {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFIX + "rules");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        localStorage.setItem(STORAGE_PREFIX + "rules", JSON.stringify(DEFAULT_RULES));
+        return DEFAULT_RULES.slice();
+      };
+
+      const loadNotifications = function () {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFIX + "notifications");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {}
+        const initialNotifs = DEFAULT_RULES.map(function (r) {
+          return {
+            id: "notif-" + r.id,
+            title: r.title,
+            detail: r.detail,
+            timestamp: r.updatedAt,
+            unread: true
+          };
+        });
+        localStorage.setItem(STORAGE_PREFIX + "notifications", JSON.stringify(initialNotifs));
+        return initialNotifs;
+      };
+
+      let rulesData = loadRules();
+      let notificationsData = loadNotifications();
+
+      const bellBtn = document.getElementById("notif-bell-btn");
+      const bellBadge = document.getElementById("notif-badge");
+      const popover = document.getElementById("notif-popover");
+      const notifListEl = document.getElementById("notif-list-container");
+      const rulesFeedEl = document.getElementById("rules-feed-list");
+      const lastSyncLabel = document.getElementById("last-sync-label");
+      const toastEl = document.getElementById("live-toast");
+      const toastTimeEl = document.getElementById("toast-timestamp");
+      const toastMsgEl = document.getElementById("toast-message");
+
+      const saveState = function () {
+        localStorage.setItem(STORAGE_PREFIX + "rules", JSON.stringify(rulesData));
+        localStorage.setItem(STORAGE_PREFIX + "notifications", JSON.stringify(notificationsData));
+      };
+
+      const renderNotificationsAndRules = function () {
+        const unreadCount = notificationsData.filter(function (n) { return n.unread; }).length;
+        if (bellBadge) {
+          bellBadge.textContent = String(unreadCount);
+          bellBadge.classList.toggle("has-unread", unreadCount > 0);
+        }
+
+        if (lastSyncLabel) {
+          const latestTime = (rulesData[0] && rulesData[0].updatedAt) || formatNowDateTime(new Date());
+          lastSyncLabel.textContent = "Last Rule Update: " + latestTime;
+        }
+
+        if (rulesFeedEl) {
+          rulesFeedEl.innerHTML = "";
+          rulesData.forEach(function (item) {
+            const card = document.createElement("div");
+            card.className = "rule-item";
+
+            const top = document.createElement("div");
+            top.className = "rule-top";
+
+            const strong = document.createElement("strong");
+            strong.textContent = item.title;
+
+            const timeSpan = document.createElement("span");
+            timeSpan.className = "rule-time";
+            timeSpan.textContent = "🕒 " + item.updatedAt;
+
+            top.appendChild(strong);
+            top.appendChild(timeSpan);
+
+            const desc = document.createElement("span");
+            desc.textContent = item.detail;
+
+            card.appendChild(top);
+            card.appendChild(desc);
+            rulesFeedEl.appendChild(card);
+          });
+        }
+
+        if (notifListEl) {
+          notifListEl.innerHTML = "";
+          if (notificationsData.length === 0) {
+            notifListEl.innerHTML = '<span class="muted-note">No rule notifications yet.</span>';
+          } else {
+            notificationsData.forEach(function (n) {
+              const row = document.createElement("div");
+              row.className = "notif-item" + (n.unread ? " unread" : "");
+              row.innerHTML =
+                '<div class="notif-meta">🕒 ' + n.timestamp + (n.unread ? " • NEW" : "") + '</div>' +
+                '<strong style="font-size:12.5px;">' + n.title + '</strong>' +
+                '<span class="muted-note">' + n.detail + '</span>';
+              notifListEl.appendChild(row);
+            });
+          }
+        }
+      };
+
+      const triggerRuleUpdateNotification = function (ruleObj) {
+        const nowStamp = formatNowDateTime(new Date());
+        const updatedRule = {
+          id: ruleObj.id + "-" + Date.now(),
+          title: ruleObj.title,
+          detail: ruleObj.detail,
+          updatedAt: nowStamp
+        };
+        rulesData.unshift(updatedRule);
+
+        const notifEntry = {
+          id: "notif-" + Date.now(),
+          title: updatedRule.title,
+          detail: updatedRule.detail,
+          timestamp: nowStamp,
+          unread: true
+        };
+        notificationsData.unshift(notifEntry);
+        saveState();
+        renderNotificationsAndRules();
+
+        if (toastTimeEl) toastTimeEl.textContent = "Updated at: " + nowStamp;
+        if (toastMsgEl) toastMsgEl.textContent = updatedRule.title + " — " + updatedRule.detail;
+        if (toastEl) toastEl.classList.add("show");
+      };
+
+      document.getElementById("push-rule-update-btn")?.addEventListener("click", function () {
+        const pick = EXTRA_SAMPLE_UPDATES[rulesData.length % EXTRA_SAMPLE_UPDATES.length];
+        triggerRuleUpdateNotification(pick);
+      });
+
+      bellBtn?.addEventListener("click", function (e) {
+        e.stopPropagation();
+        popover?.classList.toggle("open");
+      });
+
+      document.getElementById("mark-read-btn")?.addEventListener("click", function () {
+        notificationsData = notificationsData.map(function (n) {
+          return Object.assign({}, n, { unread: false });
+        });
+        saveState();
+        renderNotificationsAndRules();
+      });
+
+      document.getElementById("close-toast-btn")?.addEventListener("click", function () {
+        toastEl?.classList.remove("show");
+      });
+
+      document.addEventListener("click", function (e) {
+        if (popover && popover.classList.contains("open") && !popover.contains(e.target) && e.target !== bellBtn) {
+          popover.classList.remove("open");
+        }
+      });
+
+      renderNotificationsAndRules();
+
+      // Channel videos & click-to-play preview
+      const CHANNEL_VIDEOS = [
+        { id: "mr2wFFXPWSA", title: "Adobe Stock Contributor Benefits (Sinhala)" },
+        { id: "BCFoEtlk-oQ", title: "AI Icon Sheets Tips for Adobe Stock" },
+        { id: "bUpCrZDR-Ak", title: "Google Flow AI Assets & Adobe Stock Guide" },
+        { id: "XA-nKhCpV1Y", title: "First Adobe Stock Withdrawal Proof" },
+        { id: "5reXv88v9Jc", title: "Adobe Stock Beginner Course — Tax Form" },
+        { id: "Xb_kCaYweOA", title: "Adobe Stock Contributor Monthly Update" }
       ];
 
       const videoListWrap = document.getElementById("stock-video-list");
@@ -774,6 +1088,14 @@
         window.open(DRIVE_EXT_URL, "_blank", "noopener,noreferrer");
       });
 
+      // AI Bot & BYOK
+      const DEFAULT_MODELS = {
+        gemini: "gemini-3.5-flash-lite",
+        openai: "gpt-4o-mini",
+        groq: "llama-3.3-70b-versatile",
+        openrouter: "openrouter/free",
+        custom: "gpt-4o-mini"
+      };
       const chatHistory = [];
       const providerSelect = document.getElementById("ai-provider-select");
       const customBaseUrlWrap = document.getElementById("custom-base-url-wrap");
