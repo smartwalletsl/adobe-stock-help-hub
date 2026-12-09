@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0b0c0e" />
+  <title>Adobe Stock Contributor Help Hub</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-left"></div>
+  <div class="ambient-right"></div>
+
+  <div class="page-shell">
+    <header class="topbar">
+      <a href="#" class="brand" id="brand-name">Adobe Stock Contributor Help Hub</a>
+
+      <nav class="nav-links" id="nav-links"></nav>
+
+      <div class="nav-actions">
+        <a class="btn-ghost" id="secondary-nav-btn" href="#phone-app-card">Smart Wallet SL App</a>
+        <a class="btn-pill-dark" id="primary-nav-btn" href="#main-panel-card">Keyword Studio</a>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero">
+        <button class="badge-pill" id="hero-badge" type="button">Adobe Stock Contributor Help Hub</button>
+        <h1 class="hero-title" id="hero-title">Adobe Stock Contributor Help Hub</h1>
+        <p class="hero-subtitle" id="hero-subtitle"></p>
+
+        <div class="hero-cta-row">
+          <a class="btn-pill-light" id="hero-cta-btn" href="#main-panel-card">
+            Open Keyword Studio <span aria-hidden="true">&rsaquo;</span>
+          </a>
+          <button class="btn-pill-dark" id="pwa-guide-btn" type="button">Phone App Install Guide</button>
+        </div>
+      </section>
+
+      <section class="bento-section" id="cards-grid">
+        <div class="bento-top-row">
+          <div class="bento-card" id="phone-app-card">
+            <div class="card-header-only">
+              <span class="card-title-only">Smart Wallet SL Phone App</span>
+              <a class="card-btn" id="mobile-app-download-link" href="https://example.com/smart-wallet-sl.apk" download>Download App File</a>
+            </div>
+            <div class="card-body-box">
+              <p class="muted-note">
+                Play Store අවශ්‍ය නැතුව phone වලින් වැඩ කරන audience එකට Smart Wallet SL app file එක (.APK) මෙතනින් ලබා දෙන්න පුළුවන්.
+              </p>
+              <div class="rule-item">
+                <strong>Android Direct File (.APK)</strong>
+                <span>config.js එකේ mobileAppDownloadUrl වෙත ඔබේ direct file link එක දැමූ විට audience එකට කෙළින්ම download කරගත හැක.</span>
+              </div>
+              <div class="rule-item">
+                <strong>Browser Add to Home Screen</strong>
+                <span>Phone browser එකේ Menu → "Add to Home Screen" තේරූ විට app shortcut එකක් ලෙස භාවිත කළ හැක.</span>
+              </div>
+              <div id="install-note" class="muted-note"></div>
+            </div>
+          </div>
+
+          <div class="bento-card" id="main-panel-card">
+            <div class="card-header-only">
+              <span class="card-title-only">49 Single-Word Keyword & CSV Studio (Zero API Key)</span>
+              <span class="status-pill" id="kw-count-pill">0 / 49 single words</span>
+            </div>
+            <div class="card-body-box">
+              <div class="form-grid-2">
+                <div>
+                  <label class="field-label" for="topic-input">Asset Topic / Subject</label>
+                  <input class="input-dark" id="topic-input" type="text" placeholder="e.g. abstract gradient wave" />
+                </div>
+                <div>
+                  <label class="field-label" for="category-select">Adobe Stock Category</label>
+                  <select class="select-dark" id="category-select">
+                    <option value="Graphic Resources">Graphic Resources</option>
+                    <option value="Backgrounds">Backgrounds</option>
+                    <option value="Business">Business</option>
+                    <option value="Illustrations">Illustrations</option>
+                    <option value="Technology">Technology</option>
+                    <option value="Lifestyle">Lifestyle</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <label class="field-label" for="filename-input">File Name (for CSV)</label>
+                <input class="input-dark" id="filename-input" type="text" placeholder="e.g. gradient_wave_01.eps" />
+              </div>
+
+              <div class="action-row">
+                <button class="btn-pill-light" id="generate-btn" type="button">Generate Title + 49 Words</button>
+                <button class="btn-pill-dark" id="copy-kw-btn" type="button">Copy Keywords</button>
+                <button class="btn-pill-dark" id="download-csv-btn" type="button">Download CSV</button>
+              </div>
+
+              <div>
+                <label class="field-label" for="title-output">SEO Title</label>
+                <input class="input-dark" id="title-output" type="text" readonly />
+              </div>
+
+              <div>
+                <label class="field-label" for="keywords-output">49 Single-Word Keywords (Comma Separated)</label>
+                <textarea class="textarea-dark" id="keywords-output" rows="4" readonly></textarea>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="mid-label" id="mid-label">Contributor Sections</div>
+
+        <div class="bento-bottom-row">
+          <div class="bento-card" id="slot-1-card">
+            <div class="card-header-only">
+              <span class="card-title-only">Adobe Stock Rules</span>
+              <span class="status-pill">Config Managed</span>
+            </div>
+            <div class="card-body-box" id="rules-list"></div>
+          </div>
+
+          <div class="bento-card" id="slot-2-card">
+            <div class="card-header-only">
+              <span class="card-title-only">Extension & Deep Research</span>
+              <a class="card-btn-sm" id="extension-download-link" href="https://example.com/smart-wallet-extension.zip" download>Download Extension</a>
+            </div>
+            <div class="card-body-box">
+              <div>
+                <label class="field-label" for="research-niche-select">Deep Research Niche (No API Key)</label>
+                <select class="select-dark" id="research-niche-select">
+                  <option value="backgrounds">Backgrounds & Textures</option>
+                  <option value="vectors">Vectors & Icons</option>
+                  <option value="business">Business & Concepts</option>
+                  <option value="seasonal">Seasonal & Holidays</option>
+                </select>
+              </div>
+              <button class="btn-pill-dark" id="run-research-btn" type="button">Run Deep Research</button>
+              <div class="rule-item" id="research-result-box">
+                <strong>Select a niche & click Run Deep Research</strong>
+                <span>Instant buyer demand notes and keyword angles without API limits.</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="bento-card" id="slot-3-card">
+            <div class="card-header-only">
+              <span class="card-title-only">YouTube Videos</span>
+              <span class="status-pill">Channel Hub</span>
+            </div>
+            <div class="card-body-box" id="youtube-list"></div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="config.js"></script>
+  <script>
+    document.title = SITE_CONFIG.brandName;
+    document.getElementById("brand-name").textContent = SITE_CONFIG.brandName;
+    document.getElementById("hero-badge").textContent = SITE_CONFIG.hero.badgeLabel;
+    document.getElementById("hero-title").textContent = SITE_CONFIG.hero.title;
+    document.getElementById("hero-subtitle").textContent = SITE_CONFIG.hero.subtitle;
+    document.getElementById("hero-cta-btn").innerHTML = `${SITE_CONFIG.hero.ctaLabel} <span aria-hidden="true">&rsaquo;</span>`;
+    document.getElementById("hero-cta-btn").href = SITE_CONFIG.hero.ctaHref;
+    document.getElementById("primary-nav-btn").textContent = SITE_CONFIG.buttons.primaryNav.label;
+    document.getElementById("primary-nav-btn").href = SITE_CONFIG.buttons.primaryNav.href;
+    document.getElementById("secondary-nav-btn").textContent = SITE_CONFIG.buttons.secondaryNav.label;
+    document.getElementById("secondary-nav-btn").href = SITE_CONFIG.buttons.secondaryNav.url;
+    document.getElementById("mobile-app-download-link").href = SITE_CONFIG.mobileAppDownloadUrl;
+    document.getElementById("extension-download-link").href = SITE_CONFIG.chromeExtensionDownloadUrl;
+
+    const navContainer = document.getElementById("nav-links");
+    SITE_CONFIG.navLinks.forEach((item) => {
+      const a = document.createElement("a");
+      a.href = item.href;
+      a.textContent = item.label;
+      navContainer.appendChild(a);
+    });
+
+    document.getElementById("pwa-guide-btn").addEventListener("click", () => {
+      const box = document.getElementById("install-note");
+      box.textContent = "Phone එකේ Download App File button එකෙන් .APK file එක download කර install කරන්න; නැත්නම් browser menu එකෙන් Add to Home Screen තෝරන්න.";
+    });
+
+    const BASE_SINGLE_WORDS = [
+      "abstract", "modern", "design", "background", "creative", "style", "art", "graphic",
+      "texture", "pattern", "color", "colorful", "bright", "minimal", "minimalist", "clean",
+      "smooth", "soft", "glow", "light", "dark", "gradient", "wave", "flow", "fluid", "curve",
+      "shape", "geometric", "line", "icon", "symbol", "badge", "template", "layout", "banner",
+      "card", "frame", "space", "copy", "concept", "idea", "trend", "digital", "visual", "element",
+      "backdrop", "surface", "motion", "energy", "vibrant", "elegant", "dynamic", "futuristic",
+      "trendy", "composition", "detail", "clarity", "depth", "contrast", "harmony", "aesthetic"
+    ];
+
+    function buildSingleWords(topicText, categoryText) {
+      const words = [];
+      const seen = new Set();
+
+      const rawTokens = `${topicText} ${categoryText}`
+        .toLowerCase()
+        .replace(/[^a-z0-9\s]/g, " ")
+        .split(/\s+/)
+        .filter((w) => w.length >= 2 && !/\d/.test(w));
+
+      [...rawTokens, ...BASE_SINGLE_WORDS].forEach((word) => {
+        const clean = word.trim();
+        if (clean && !seen.has(clean) && words.length < 49) {
+          seen.add(clean);
+          words.push(clean);
+        }
+      });
+
+      let counter = 1;
+      while (words.length < 49) {
+        const fallback = `tag${counter}`;
+        if (!seen.has(fallback)) {
+          seen.add(fallback);
+          words.push(fallback);
+        }
+        counter += 1;
+      }
+
+      return words;
+    }
+
+    function escapeCsv(val) {
+      return `"${String(val || "").replace(/"/g, '""')}"`;
+    }
+
+    function runKeywordGenerator() {
+      const topicRaw = document.getElementById("topic-input").value.trim() || "abstract gradient design";
+      const category = document.getElementById("category-select").value;
+      const cleanTitleWords = topicRaw
+        .split(/\s+/)
+        .filter(Boolean)
+        .map((w) => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+
+      const seoTitle = `${cleanTitleWords.join(" ")} Background and ${category} Concept`.slice(0, 195);
+      const singleWords = buildSingleWords(topicRaw, category);
+
+      document.getElementById("title-output").value = seoTitle;
+      document.getElementById("keywords-output").value = singleWords.join(", ");
+      document.getElementById("kw-count-pill").textContent = `${singleWords.length} / 49 single words`;
+    }
+
+    document.getElementById("generate-btn").addEventListener("click", runKeywordGenerator);
+
+    document.getElementById("copy-kw-btn").addEventListener("click", () => {
+      const kwText = document.getElementById("keywords-output").value;
+      if (!kwText) return;
+      navigator.clipboard?.writeText(kwText);
+      document.getElementById("kw-count-pill").textContent = "Copied 49 words!";
+    });
+
+    document.getElementById("download-csv-btn").addEventListener("click", () => {
+      if (!document.getElementById("keywords-output").value) {
+        runKeywordGenerator();
+      }
+      const filename = document.getElementById("filename-input").value.trim() || "asset_01.eps";
+      const title = document.getElementById("title-output").value;
+      const keywords = document.getElementById("keywords-output").value;
+      const category = document.getElementById("category-select").value;
+
+      const csvContent = [
+        ["Filename", "Title", "Keywords", "Category"].map(escapeCsv).join(","),
+        [filename, title, keywords, category].map(escapeCsv).join(",")
+      ].join("\n");
+
+      const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "adobe_stock_metadata.csv";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    const rulesList = document.getElementById("rules-list");
+    SITE_CONFIG.rules.forEach((rule) => {
+      const div = document.createElement("div");
+      div.className = "rule-item";
+      div.innerHTML = `<strong>${rule.title}</strong><span>${rule.detail}</span>`;
+      rulesList.appendChild(div);
+    });
+
+    document.getElementById("run-research-btn").addEventListener("click", () => {
+      const key = document.getElementById("research-niche-select").value;
+      const info = SITE_CONFIG.deepResearchTopics[key];
+      const box = document.getElementById("research-result-box");
+      if (!info) return;
+      box.innerHTML = `
+        <strong>${key.toUpperCase()} Research</strong>
+        <span>${info.summary}</span>
+        <span>Angles: ${info.angles.join(" • ")}</span>
+      `;
+    });
+
+    const ytList = document.getElementById("youtube-list");
+    SITE_CONFIG.youtubeVideos.forEach((vid) => {
+      const item = document.createElement("div");
+      item.className = "rule-item";
+      item.innerHTML = `
+        <strong>${vid.title}</strong>
+        <div class="video-frame-wrap" style="margin-top:8px;">
+          <iframe src="https://www.youtube.com/embed/${vid.youtubeId}" title="${vid.title}" allowfullscreen loading="lazy"></iframe>
+        </div>
+      `;
+      ytList.appendChild(item);
+    });
+
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+
+    runKeywordGenerator();
+    document.getElementById("run-research-btn").click();
+  </script>
+</body>
+</html>
