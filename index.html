@@ -34,7 +34,6 @@
       --accent: #ffffff;
       --accent-text: #0b0c0e;
       --danger: #ef4444;
-      --ok: #22c55e;
     }
 
     * {
@@ -227,7 +226,7 @@
       position: absolute;
       top: calc(100% + 10px);
       right: 16px;
-      width: min(380px, calc(100vw - 36px));
+      width: min(390px, calc(100vw - 36px));
       background: #14171f;
       border: 1px solid rgba(255, 255, 255, 0.16);
       border-radius: 16px;
@@ -268,7 +267,7 @@
       position: fixed;
       right: 18px;
       bottom: 18px;
-      width: min(370px, calc(100vw - 36px));
+      width: min(380px, calc(100vw - 36px));
       background: #151923;
       border: 1px solid rgba(59, 130, 246, 0.6);
       border-radius: 16px;
@@ -569,14 +568,14 @@
       <a href="#" class="brand">Adobe Stock Contributor Help Hub</a>
 
       <nav class="nav-links">
-        <a href="#stock-rules-card">Contributor Rules</a>
+        <a href="#stock-rules-card">Submission Guidelines</a>
         <a href="#video-preview-card">Channel Videos</a>
         <a href="#main-panel-card">Extension</a>
         <a href="#chatbot-card">AI Bot</a>
       </nav>
 
       <div class="nav-actions">
-        <button class="bell-btn" id="notif-bell-btn" type="button" aria-label="Rule Update Notifications">
+        <button class="bell-btn" id="notif-bell-btn" type="button" aria-label="Guideline Update Notifications">
           🔔
           <span class="bell-badge" id="notif-badge">0</span>
         </button>
@@ -591,7 +590,7 @@
 
       <div class="notif-popover" id="notif-popover">
         <div class="card-header-only">
-          <strong style="font-size: 13px;">Rule Update Alerts</strong>
+          <strong style="font-size: 13px;">Adobe Guideline Alerts</strong>
           <button class="mini-copy-btn" id="mark-read-btn" type="button">Mark All Read</button>
         </div>
         <div id="notif-list-container" style="display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto;"></div>
@@ -600,7 +599,7 @@
 
     <div class="live-toast" id="live-toast">
       <div class="card-header-only">
-        <strong style="font-size: 13px;">🔔 Rule Updated!</strong>
+        <strong style="font-size: 13px;">🔔 Adobe Guideline Updated!</strong>
         <button class="mini-copy-btn" id="close-toast-btn" type="button">Close</button>
       </div>
       <div class="notif-meta" id="toast-timestamp"></div>
@@ -611,7 +610,7 @@
       <section class="hero">
         <span class="badge-pill">Smart Wallet SL • @smartwalletsl0</span>
         <h1 class="hero-title">Adobe Stock Contributor Help Hub</h1>
-        <p class="hero-subtitle">Track live Adobe Stock contributor rule updates with timestamps, watch channel videos, chat with the AI bot, or download STOCKIFY-AI.</p>
+        <p class="hero-subtitle">Auto-synced Adobe Stock Account &amp; Submission Guidelines with timestamp alerts, channel videos, AI assistant, and STOCKIFY-AI.</p>
 
         <div class="hero-cta-row">
           <a
@@ -623,7 +622,7 @@
             Open @smartwalletsl0 Channel ↗
           </a>
           <a class="btn-pill-dark" id="hero-use-ai-bot-btn" href="#chatbot-card">Open AI Bot</a>
-          <a href="#stock-rules-card" class="btn-pill-dark">Rule Updates</a>
+          <a href="#stock-rules-card" class="btn-pill-dark">Guidelines Sync</a>
         </div>
       </section>
 
@@ -631,11 +630,23 @@
         <div class="bento-top-row">
           <div class="bento-card" id="stock-rules-card">
             <div class="card-header-only">
-              <span class="card-title-only">Adobe Stock Contributor Rules (Live Updates)</span>
-              <button class="card-btn" id="push-rule-update-btn" type="button">+ New Rule Update</button>
+              <span class="card-title-only">Account &amp; Submission Guidelines (Auto-Sync)</span>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button class="mini-copy-btn" id="sync-now-btn" type="button">Sync Now</button>
+                <button class="card-btn" id="push-rule-update-btn" type="button">+ Test Update</button>
+              </div>
             </div>
             <div class="card-body-box">
-              <span class="muted-note" id="last-sync-label"></span>
+              <div class="card-header-only">
+                <span class="muted-note" id="last-sync-label"></span>
+                <a
+                  class="muted-note"
+                  style="text-decoration: underline;"
+                  href="https://helpx.adobe.com/stock/contributor/get-started/manage-your-account/account-submission-guidelines.html"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >Official Adobe Page ↗</a>
+              </div>
               <div id="rules-feed-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto;"></div>
             </div>
           </div>
@@ -806,7 +817,10 @@
     (function () {
       const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v3_";
+      const STORAGE_PREFIX = "stock_hub_bot_v4_";
+
+      const RULES_FEED_URL = "./rules-feed.json";
+      const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
 
       const formatNowDateTime = function (dateObj) {
         const d = dateObj || new Date();
@@ -821,38 +835,37 @@
         );
       };
 
-      // Initial Adobe Stock Contributor Rules with timestamps
-      const DEFAULT_RULES = [
+      const DEFAULT_GUIDELINES = [
         {
-          id: "rule-ai-labeling",
-          title: "Generative AI Labeling & Prompt/IP Rules",
-          detail: "AI-generated assets වලට නිසි label යොදන්න; real people, artists, brands, හෝ copyrighted characters/names prompts/titles/keywords වලට යොදන්න එපා.",
-          updatedAt: "2026-06-11 • 10:00:00"
+          id: "adobe-account-tax-ip",
+          title: "Account Setup, Tax & IP / Third-Party Rights",
+          detail: "Adobe ID, tax & payout details legal documents වලට ගැළපිය යුතු අතර logos, trademarks, real people names, fictional characters, හෝ copyrighted work/styles ඇතුළත් නොකළ යුතුය.",
+          updatedAt: "2026-09-03 • 00:00:00"
         },
         {
-          id: "rule-guidelines-ip",
-          title: "Account, IP & Distinct Content Submission",
-          detail: "Logos, trademarks, හෝ වෙනත් contributor කෙනෙකුගේ visual/composition/style නැවත නැවත copy කර upload කිරීමෙන් account suspension සිදු විය හැක.",
-          updatedAt: "2026-09-03 • 14:30:00"
+          id: "adobe-distinct-content",
+          title: "Distinct Content & Community Standards",
+          detail: "වෙනත් contributor කෙනෙකුගේ visual, composition, හෝ style copy කර repeated submissions කිරීම හෝ prohibited content upload කිරීම account suspension හේතුවක් විය හැක.",
+          updatedAt: "2026-09-03 • 00:00:00"
         },
         {
-          id: "rule-metadata-order",
-          title: "Title Accuracy & First-10 Keyword Priority",
-          detail: "Title එක factual ලෙස ලියා, වැදගත්ම single-word keywords මුල් 10 ඇතුළත order කර යොදන්න (maximum 49 keywords).",
-          updatedAt: "2026-12-09 • 09:00:00"
+          id: "adobe-upload-releases-ai",
+          title: "Upload Requirements, Releases & Generative AI Labeling",
+          detail: "Technical specs, model/property releases, සහ generative AI disclosure/labeling නිසි පරිදි සම්පූර්ණ කර upload කළ යුතුය.",
+          updatedAt: "2026-06-11 • 00:00:00"
         }
       ];
 
-      const EXTRA_SAMPLE_UPDATES = [
+      const SIMULATED_ADOBE_UPDATES = [
         {
-          id: "rule-csv-utf8-" + Date.now(),
-          title: "Bulk CSV Metadata UTF-8 Encoding Check",
-          detail: "CSV upload කරන විට UTF-8 encoding, exact column headers, සහ title තුළ comma නොමැති බව තහවුරු කරන්න."
+          id: "adobe-gen-ai-disclosure",
+          title: "Generative AI Labeling & Reference Restrictions",
+          detail: "AI-generated assets වලට නිසි label යොදා, real artists/brands/characters references වලින් තොරව submit කරන්න."
         },
         {
-          id: "rule-similar-spam-" + Date.now(),
-          title: "Duplicate & Near-Identical Variation Limit",
-          detail: "එකම prompt/variation වල near-duplicate files ගොඩක් එකවර submit කිරීම spam/refusal හේතුවක් විය හැක."
+          id: "adobe-distinct-portfolio",
+          title: "Portfolio Distinctness & Non-Duplication Rule",
+          detail: "සමාන/පුනරාවර්තන variations අධික ලෙස upload නොකර, distinct composition සහ clear metadata සහිත assets ඉදිරිපත් කරන්න."
         }
       ];
 
@@ -864,8 +877,8 @@
             if (Array.isArray(parsed) && parsed.length > 0) return parsed;
           }
         } catch (e) {}
-        localStorage.setItem(STORAGE_PREFIX + "rules", JSON.stringify(DEFAULT_RULES));
-        return DEFAULT_RULES.slice();
+        localStorage.setItem(STORAGE_PREFIX + "rules", JSON.stringify(DEFAULT_GUIDELINES));
+        return DEFAULT_GUIDELINES.slice();
       };
 
       const loadNotifications = function () {
@@ -876,17 +889,7 @@
             if (Array.isArray(parsed)) return parsed;
           }
         } catch (e) {}
-        const initialNotifs = DEFAULT_RULES.map(function (r) {
-          return {
-            id: "notif-" + r.id,
-            title: r.title,
-            detail: r.detail,
-            timestamp: r.updatedAt,
-            unread: true
-          };
-        });
-        localStorage.setItem(STORAGE_PREFIX + "notifications", JSON.stringify(initialNotifs));
-        return initialNotifs;
+        return [];
       };
 
       let rulesData = loadRules();
@@ -902,12 +905,27 @@
       const toastTimeEl = document.getElementById("toast-timestamp");
       const toastMsgEl = document.getElementById("toast-message");
 
+      const computeRulesFingerprint = function (list) {
+        return JSON.stringify(
+          (list || []).map(function (r) {
+            return [r.id || "", r.title || "", r.detail || ""];
+          })
+        );
+      };
+
       const saveState = function () {
         localStorage.setItem(STORAGE_PREFIX + "rules", JSON.stringify(rulesData));
         localStorage.setItem(STORAGE_PREFIX + "notifications", JSON.stringify(notificationsData));
+        localStorage.setItem(STORAGE_PREFIX + "fingerprint", computeRulesFingerprint(rulesData));
       };
 
-      const renderNotificationsAndRules = function () {
+      const showLiveToast = function (stamp, title, detail) {
+        if (toastTimeEl) toastTimeEl.textContent = "Updated at: " + stamp;
+        if (toastMsgEl) toastMsgEl.textContent = title + " — " + detail;
+        if (toastEl) toastEl.classList.add("show");
+      };
+
+      const renderAll = function () {
         const unreadCount = notificationsData.filter(function (n) { return n.unread; }).length;
         if (bellBadge) {
           bellBadge.textContent = String(unreadCount);
@@ -915,8 +933,8 @@
         }
 
         if (lastSyncLabel) {
-          const latestTime = (rulesData[0] && rulesData[0].updatedAt) || formatNowDateTime(new Date());
-          lastSyncLabel.textContent = "Last Rule Update: " + latestTime;
+          const checkedAt = localStorage.getItem(STORAGE_PREFIX + "last_checked") || formatNowDateTime(new Date());
+          lastSyncLabel.textContent = "Last Auto-Check: " + checkedAt;
         }
 
         if (rulesFeedEl) {
@@ -950,7 +968,7 @@
         if (notifListEl) {
           notifListEl.innerHTML = "";
           if (notificationsData.length === 0) {
-            notifListEl.innerHTML = '<span class="muted-note">No rule notifications yet.</span>';
+            notifListEl.innerHTML = '<span class="muted-note">No guideline update alerts yet.</span>';
           } else {
             notificationsData.forEach(function (n) {
               const row = document.createElement("div");
@@ -965,35 +983,75 @@
         }
       };
 
-      const triggerRuleUpdateNotification = function (ruleObj) {
+      const applyIncomingRuleUpdate = function (ruleItem, notifyUser) {
         const nowStamp = formatNowDateTime(new Date());
-        const updatedRule = {
-          id: ruleObj.id + "-" + Date.now(),
-          title: ruleObj.title,
-          detail: ruleObj.detail,
-          updatedAt: nowStamp
+        const normalized = {
+          id: ruleItem.id || ("rule-" + Date.now()),
+          title: ruleItem.title || "Adobe Guideline Update",
+          detail: ruleItem.detail || "",
+          updatedAt: ruleItem.updatedAt || nowStamp
         };
-        rulesData.unshift(updatedRule);
 
-        const notifEntry = {
-          id: "notif-" + Date.now(),
-          title: updatedRule.title,
-          detail: updatedRule.detail,
-          timestamp: nowStamp,
-          unread: true
-        };
-        notificationsData.unshift(notifEntry);
+        const existingIdx = rulesData.findIndex(function (r) { return r.id === normalized.id; });
+        if (existingIdx >= 0) {
+          rulesData.splice(existingIdx, 1);
+        }
+        rulesData.unshift(normalized);
+
+        if (notifyUser) {
+          notificationsData.unshift({
+            id: "notif-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+            title: normalized.title,
+            detail: normalized.detail,
+            timestamp: nowStamp,
+            unread: true
+          });
+          showLiveToast(nowStamp, normalized.title, normalized.detail);
+        }
+
         saveState();
-        renderNotificationsAndRules();
-
-        if (toastTimeEl) toastTimeEl.textContent = "Updated at: " + nowStamp;
-        if (toastMsgEl) toastMsgEl.textContent = updatedRule.title + " — " + updatedRule.detail;
-        if (toastEl) toastEl.classList.add("show");
+        renderAll();
       };
 
+      const syncExternalRulesFeed = async function () {
+        const checkStamp = formatNowDateTime(new Date());
+        localStorage.setItem(STORAGE_PREFIX + "last_checked", checkStamp);
+
+        try {
+          const resp = await fetch(RULES_FEED_URL + "?t=" + Date.now(), { cache: "no-store" });
+          if (resp.ok) {
+            const payload = await resp.json();
+            const incomingList = Array.isArray(payload) ? payload : (payload && payload.rules);
+            if (Array.isArray(incomingList) && incomingList.length > 0) {
+              const prevFp = localStorage.getItem(STORAGE_PREFIX + "fingerprint") || computeRulesFingerprint(rulesData);
+              const nextFp = computeRulesFingerprint(incomingList);
+              if (nextFp !== prevFp) {
+                const prevMap = new Map(rulesData.map(function (r) { return [r.id, JSON.stringify([r.title, r.detail])]; }));
+                incomingList.forEach(function (item) {
+                  const key = JSON.stringify([item.title, item.detail]);
+                  const changed = prevMap.get(item.id) !== key;
+                  applyIncomingRuleUpdate(item, changed);
+                });
+              }
+            }
+          }
+        } catch (e) {}
+        renderAll();
+      };
+
+      document.getElementById("sync-now-btn")?.addEventListener("click", syncExternalRulesFeed);
+
       document.getElementById("push-rule-update-btn")?.addEventListener("click", function () {
-        const pick = EXTRA_SAMPLE_UPDATES[rulesData.length % EXTRA_SAMPLE_UPDATES.length];
-        triggerRuleUpdateNotification(pick);
+        const sample = SIMULATED_ADOBE_UPDATES[rulesData.length % SIMULATED_ADOBE_UPDATES.length];
+        applyIncomingRuleUpdate(
+          {
+            id: sample.id + "-" + Date.now(),
+            title: sample.title,
+            detail: sample.detail,
+            updatedAt: formatNowDateTime(new Date())
+          },
+          true
+        );
       });
 
       bellBtn?.addEventListener("click", function (e) {
@@ -1006,7 +1064,7 @@
           return Object.assign({}, n, { unread: false });
         });
         saveState();
-        renderNotificationsAndRules();
+        renderAll();
       });
 
       document.getElementById("close-toast-btn")?.addEventListener("click", function () {
@@ -1019,9 +1077,13 @@
         }
       });
 
-      renderNotificationsAndRules();
+      if (!localStorage.getItem(STORAGE_PREFIX + "fingerprint")) {
+        saveState();
+      }
+      renderAll();
+      syncExternalRulesFeed();
+      setInterval(syncExternalRulesFeed, AUTO_SYNC_INTERVAL_MS);
 
-      // Channel videos & click-to-play preview
       const CHANNEL_VIDEOS = [
         { id: "mr2wFFXPWSA", title: "Adobe Stock Contributor Benefits (Sinhala)" },
         { id: "BCFoEtlk-oQ", title: "AI Icon Sheets Tips for Adobe Stock" },
@@ -1088,7 +1150,6 @@
         window.open(DRIVE_EXT_URL, "_blank", "noopener,noreferrer");
       });
 
-      // AI Bot & BYOK
       const DEFAULT_MODELS = {
         gemini: "gemini-3.5-flash-lite",
         openai: "gpt-4o-mini",
