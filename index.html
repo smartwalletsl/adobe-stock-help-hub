@@ -364,7 +364,7 @@
     }
 
     .chat-box {
-      height: 290px;
+      height: 310px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -379,7 +379,7 @@
       padding: 10px 13px;
       border-radius: 12px;
       font-size: 13px;
-      line-height: 1.5;
+      line-height: 1.55;
       white-space: pre-wrap;
       word-break: break-word;
     }
@@ -432,7 +432,7 @@
         <a href="#phone-app-card">App</a>
         <a href="#main-panel-card">Extension</a>
         <a href="#slot-1-card">Rules</a>
-        <a href="#chatbot-card">AI Chatbot</a>
+        <a href="#chatbot-card">AI Bot</a>
       </nav>
 
       <div class="nav-actions">
@@ -443,9 +443,9 @@
 
     <main>
       <section class="hero">
-        <span class="badge-pill">STOCKIFY-AI Chrome Extension &amp; Live AI SEO Chatbot</span>
+        <span class="badge-pill">STOCKIFY-AI Chrome Extension &amp; Live AI Assistant</span>
         <h1 class="hero-title">Adobe Stock Contributor Help Hub</h1>
-        <p class="hero-subtitle">Generate accurate Adobe Stock titles and 49 single-word keywords via our Live AI Chatbot (BYOK), or download the STOCKIFY-AI Chrome Extension.</p>
+        <p class="hero-subtitle">Chat naturally like ChatGPT or Gemini, generate Adobe Stock titles &amp; 49 keywords on demand, or download STOCKIFY-AI.</p>
 
         <div class="hero-cta-row">
           <a
@@ -456,7 +456,7 @@
           >
             Download STOCKIFY-AI Extension <span aria-hidden="true">&rsaquo;</span>
           </a>
-          <a class="btn-pill-dark" href="#chatbot-card">Open AI Keyword Chatbot</a>
+          <a class="btn-pill-dark" href="#chatbot-card">Open AI Bot</a>
         </div>
       </section>
 
@@ -524,13 +524,13 @@
                 >
                   Download STOCKIFY-AI (.ZIP) <span aria-hidden="true">&rsaquo;</span>
                 </a>
-                <a class="btn-pill-dark" href="#chatbot-card">Use Live AI Chatbot</a>
+                <a class="btn-pill-dark" href="#chatbot-card">Use AI Bot</a>
               </div>
             </div>
           </div>
         </div>
 
-        <div class="mid-label">AI Metadata Chatbot &amp; Rules</div>
+        <div class="mid-label">AI Bot &amp; Adobe Stock Rules</div>
 
         <div class="bento-bottom-row">
           <div class="bento-card" id="slot-1-card">
@@ -560,7 +560,7 @@
 
           <div class="bento-card" id="chatbot-card">
             <div class="card-header-only">
-              <span class="card-title-only">Real AI Title &amp; 49-Keyword Chatbot</span>
+              <span class="card-title-only">AI Assistant Bot (ChatGPT / Gemini Style)</span>
               <span class="status-pill" id="key-status-pill">API Key Required</span>
             </div>
             <div class="card-body-box">
@@ -568,7 +568,7 @@
                 <div>
                   <label class="field-label" for="ai-provider-select">AI Provider</label>
                   <select class="select-dark" id="ai-provider-select">
-                    <option value="gemini">Google Gemini (Interactions API)</option>
+                    <option value="gemini">Google Gemini</option>
                     <option value="openai">OpenAI</option>
                     <option value="groq">Groq</option>
                     <option value="openrouter">OpenRouter</option>
@@ -576,8 +576,9 @@
                   </select>
                 </div>
                 <div>
-                  <label class="field-label" for="asset-type-select">Asset Type</label>
+                  <label class="field-label" for="asset-type-select">Stock Context / Focus</label>
                   <select class="select-dark" id="asset-type-select">
+                    <option value="General Assistant & Adobe Stock">General Assistant &amp; Stock</option>
                     <option value="Illustration / Vector">Illustration / Vector</option>
                     <option value="Background / Texture">Background / Texture</option>
                     <option value="Photo / Realistic">Photo / Realistic</option>
@@ -625,7 +626,7 @@
 
               <div class="chat-box" id="ai-chat-box">
                 <div class="chat-msg bot">
-                  ආයුබෝවන්! Gemini සඳහා <code>gemini-3.5-flash-lite</code> සහ <strong>Interactions API</strong> සකසා ඇත. ඔබේ API key එක Save කරලා asset විස්තරය type කරන්න.
+                  ආයුබෝවන්! මම ඔබේ AI Bot. ChatGPT හෝ Gemini වගේ ඕනෑම දෙයක් කතා කරන්න, ප්‍රශ්න අහන්න, නැත්නම් Adobe Stock Title &amp; 49 Keywords ඉල්ලන්න. API key එක Save කරලා start කරන්න!
                 </div>
               </div>
 
@@ -634,10 +635,10 @@
                   class="input-dark"
                   id="ai-chat-input"
                   type="text"
-                  placeholder="Describe your asset to get Title & 49 Keywords..."
+                  placeholder="Ask anything or request Title & 49 keywords..."
                   required
                 />
-                <button class="btn-pill-light" id="ai-send-btn" type="submit">Generate</button>
+                <button class="btn-pill-light" id="ai-send-btn" type="submit">Send</button>
               </form>
             </div>
           </div>
@@ -649,7 +650,7 @@
   <script>
     (function () {
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_byok_v4_";
+      const STORAGE_PREFIX = "stock_hub_bot_v1_";
       const DEFAULT_MODELS = {
         gemini: "gemini-3.5-flash-lite",
         openai: "gpt-4o-mini",
@@ -721,7 +722,7 @@
         if (keyNote) {
           keyNote.textContent = saved
             ? ("Ready (" + activeModel + ") — using your " + provider.toUpperCase() + " API key.")
-            : ("Paste your " + provider.toUpperCase() + " API key and click Save Key to start.");
+            : ("Paste your " + provider.toUpperCase() + " API key and click Save Key to chat.");
         }
       };
 
@@ -774,7 +775,7 @@
         }
       };
 
-      const appendMessage = function (role, text, withCopyActions) {
+      const appendMessage = function (role, text) {
         const box = document.getElementById("ai-chat-box");
         if (!box) return null;
         const msg = document.createElement("div");
@@ -784,10 +785,9 @@
         contentSpan.textContent = text;
         msg.appendChild(contentSpan);
 
-        if (withCopyActions) {
+        if (role === "bot") {
           const titleMatch = text.match(/TITLE:\s*(.+)/i);
           const kwMatch = text.match(/KEYWORDS:\s*([\s\S]+)/i);
-
           const bar = document.createElement("div");
           bar.className = "copy-bar";
 
@@ -804,7 +804,7 @@
             const kBtn = document.createElement("button");
             kBtn.type = "button";
             kBtn.className = "mini-copy-btn";
-            kBtn.textContent = "Copy 49 Keywords";
+            kBtn.textContent = "Copy Keywords";
             kBtn.onclick = function () { copyText(kwMatch[1].trim(), kBtn); };
             bar.appendChild(kBtn);
           }
@@ -812,7 +812,7 @@
           const allBtn = document.createElement("button");
           allBtn.type = "button";
           allBtn.className = "mini-copy-btn";
-          allBtn.textContent = "Copy All";
+          allBtn.textContent = "Copy Reply";
           allBtn.onclick = function () { copyText(text, allBtn); };
           bar.appendChild(allBtn);
 
@@ -824,24 +824,22 @@
         return contentSpan;
       };
 
-      const getSystemPrompt = function (assetType) {
+      const getSystemPrompt = function (focusMode) {
         return (
-          "You are an elite Adobe Stock SEO & Metadata specialist. " +
-          "The user is submitting an asset of type: " + assetType + ". " +
-          "Generate highly accurate, commercially searchable Adobe Stock metadata strictly in this exact format:\n" +
-          "TITLE: <one clear, accurate English title describing subject, style, and use-case, under 150 characters, no spam or camera specs>\n" +
-          "KEYWORDS: <exactly 49 unique single-word English keywords separated by commas, strictly single words with no multi-word phrases, no duplicates, ordered from most relevant to broadest>\n\n" +
-          "If the user asks a follow-up research question instead of describing an asset, answer concisely and accurately, and whenever generating metadata always include the TITLE: and KEYWORDS: lines."
+          "You are a helpful, intelligent AI assistant similar to ChatGPT and Gemini, with strong expertise in digital creativity, design workflows, and Adobe Stock SEO. " +
+          "Selected focus: " + focusMode + ". " +
+          "Respond naturally in the user's language (Sinhala, Singlish, or English) to greetings, general questions, ideas, and conversations. " +
+          "Whenever the user asks for an Adobe Stock title or keywords (or says 'stock:' / 'title' / 'keywords'), provide:\n" +
+          "TITLE: <clear, accurate English title under 150 characters>\n" +
+          "KEYWORDS: <49 unique single-word English keywords separated by commas>"
         );
       };
 
       const extractTextFromAnyGeminiPayload = function (data) {
         if (!data || typeof data !== "object") return "";
-
         if (typeof data.output_text === "string" && data.output_text.trim()) {
           return data.output_text.trim();
         }
-
         if (Array.isArray(data.outputs)) {
           const collected = [];
           for (const item of data.outputs) {
@@ -864,11 +862,8 @@
               }
             }
           }
-          if (collected.length > 0) {
-            return collected.join("\n\n").trim();
-          }
+          if (collected.length > 0) return collected.join("\n\n").trim();
         }
-
         if (Array.isArray(data.candidates)) {
           const parts = data.candidates[0]?.content?.parts || [];
           const text = parts
@@ -878,20 +873,19 @@
             .trim();
           if (text) return text;
         }
-
         return "";
       };
 
-      const callGeminiInteractionsApi = async function (apiKey, modelName, assetType, promptText) {
+      const callGemini = async function (apiKey, modelName, focusMode, promptText) {
         const cleanModel = sanitizeModel("gemini", modelName);
-        const historyBlock = chatHistory.slice(-4).map(function (m) {
+        const historyText = chatHistory.slice(-6).map(function (m) {
           return (m.role === "assistant" ? "Assistant" : "User") + ": " + m.content;
         }).join("\n");
 
-        const inputPayload =
-          getSystemPrompt(assetType) +
-          (historyBlock ? "\n\nRecent conversation:\n" + historyBlock : "") +
-          "\n\n[Asset Type: " + assetType + "] " + promptText;
+        const fullPrompt =
+          getSystemPrompt(focusMode) +
+          (historyText ? "\n\nConversation:\n" + historyText : "") +
+          "\n\nUser: " + promptText;
 
         const interactionsUrl = "https://generativelanguage.googleapis.com/v1beta/interactions";
         const res = await fetch(interactionsUrl, {
@@ -902,7 +896,7 @@
           },
           body: JSON.stringify({
             model: cleanModel,
-            input: inputPayload
+            input: fullPrompt
           })
         });
 
@@ -911,10 +905,8 @@
           throw new Error((data && data.error && data.error.message) || ("HTTP " + res.status));
         }
 
-        const parsedText = extractTextFromAnyGeminiPayload(data);
-        if (parsedText) {
-          return parsedText;
-        }
+        const parsed = extractTextFromAnyGeminiPayload(data);
+        if (parsed) return parsed;
 
         const genUrl =
           "https://generativelanguage.googleapis.com/v1beta/models/" +
@@ -922,17 +914,20 @@
           ":generateContent?key=" +
           encodeURIComponent(apiKey);
 
+        const contents = chatHistory.slice(-6).map(function (m) {
+          return {
+            role: m.role === "assistant" ? "model" : "user",
+            parts: [{ text: m.content }]
+          };
+        });
+        contents.push({ role: "user", parts: [{ text: promptText }] });
+
         const genRes = await fetch(genUrl, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
-            systemInstruction: { parts: [{ text: getSystemPrompt(assetType) }] },
-            contents: [
-              {
-                role: "user",
-                parts: [{ text: "[Asset Type: " + assetType + "] " + promptText }]
-              }
-            ]
+            systemInstruction: { parts: [{ text: getSystemPrompt(focusMode) }] },
+            contents: contents
           })
         });
 
@@ -942,14 +937,10 @@
         }
 
         const genText = extractTextFromAnyGeminiPayload(genData);
-        if (genText) {
-          return genText;
-        }
-
-        return "Raw API Response:\n" + JSON.stringify(data, null, 2);
+        return genText || "No response text returned.";
       };
 
-      const callOpenAICompatible = async function (provider, apiKey, modelName, assetType, promptText) {
+      const callOpenAICompatible = async function (provider, apiKey, modelName, focusMode, promptText) {
         let endpoint = "https://api.openai.com/v1/chat/completions";
         let model = sanitizeModel(provider, modelName);
 
@@ -965,11 +956,11 @@
         }
 
         const messages = [
-          { role: "system", content: getSystemPrompt(assetType) },
+          { role: "system", content: getSystemPrompt(focusMode) },
           ...chatHistory.slice(-6).map(function (m) {
             return { role: m.role, content: m.content };
           }),
-          { role: "user", content: "[Asset Type: " + assetType + "] " + promptText }
+          { role: "user", content: promptText }
         ];
 
         const headers = {
@@ -1008,36 +999,35 @@
         if (!promptText) return;
 
         const provider = providerSelect?.value || "gemini";
-        const assetType = document.getElementById("asset-type-select")?.value || "Illustration / Vector";
+        const focusMode = document.getElementById("asset-type-select")?.value || "General Assistant & Adobe Stock";
         const modelName = sanitizeModel(provider, modelNameInput?.value || getProviderModel(provider));
         const activeKey = ((keyInput?.value || getProviderKey(provider)) || "").trim();
 
         if (!activeKey) {
           appendMessage(
             "bot",
-            "කරුණාකර මුලින්ම ඔබේ " + provider.toUpperCase() + " API key එක ඇතුළත් කර 'Save Key' click කරන්න.",
-            false
+            "කරුණාකර මුලින්ම ඔබේ " + provider.toUpperCase() + " API key එක ඇතුළත් කර 'Save Key' click කරන්න."
           );
           keyInput?.focus();
           return;
         }
 
-        appendMessage("user", promptText, false);
+        appendMessage("user", promptText);
         if (chatInput) chatInput.value = "";
 
-        const thinkingSpan = appendMessage("bot", "Generating accurate Title & 49 Keywords via AI...", false);
+        const thinkingSpan = appendMessage("bot", "Thinking...");
         if (sendBtn) sendBtn.disabled = true;
 
         try {
           const reply =
             provider === "gemini"
-              ? await callGeminiInteractionsApi(activeKey, modelName, assetType, promptText)
-              : await callOpenAICompatible(provider, activeKey, modelName, assetType, promptText);
+              ? await callGemini(activeKey, modelName, focusMode, promptText)
+              : await callOpenAICompatible(provider, activeKey, modelName, focusMode, promptText);
 
           if (thinkingSpan && thinkingSpan.parentElement) {
             thinkingSpan.parentElement.remove();
           }
-          appendMessage("bot", reply, true);
+          appendMessage("bot", reply);
           chatHistory.push({ role: "user", content: promptText });
           chatHistory.push({ role: "assistant", content: reply });
         } catch (err) {
