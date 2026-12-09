@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="si" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -28,12 +28,36 @@
       --bg: #0b0c0e;
       --surface: rgba(20, 22, 27, 0.92);
       --surface-2: rgba(30, 34, 42, 0.96);
+      --popover-bg: #14171f;
+      --toast-bg: #151923;
+      --chat-bg: rgba(10, 12, 16, 0.78);
+      --item-bg: rgba(255, 255, 255, 0.03);
       --border: rgba(255, 255, 255, 0.11);
       --text: #f3f5f8;
       --muted: #9aa2b1;
       --accent: #ffffff;
       --accent-text: #0b0c0e;
       --danger: #ef4444;
+      --link-accent: #93c5fd;
+      --ambient-opacity: 0.22;
+    }
+
+    html[data-theme="light"] {
+      --bg: #f4f6fa;
+      --surface: rgba(255, 255, 255, 0.94);
+      --surface-2: rgba(238, 242, 248, 0.98);
+      --popover-bg: #ffffff;
+      --toast-bg: #ffffff;
+      --chat-bg: #f8fafc;
+      --item-bg: rgba(15, 23, 42, 0.03);
+      --border: rgba(15, 23, 42, 0.12);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #0f172a;
+      --accent-text: #ffffff;
+      --danger: #dc2626;
+      --link-accent: #2563eb;
+      --ambient-opacity: 0.12;
     }
 
     * {
@@ -47,12 +71,13 @@
     }
 
     html, body {
-      background: #0b0c0e;
-      color: #f3f5f8;
+      background: var(--bg);
+      color: var(--text);
       font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       line-height: 1.5;
       min-height: 100vh;
       overflow-x: hidden;
+      transition: background-color 0.2s ease, color 0.2s ease;
     }
 
     a {
@@ -69,7 +94,7 @@
       filter: blur(130px);
       pointer-events: none;
       z-index: 0;
-      opacity: 0.22;
+      opacity: var(--ambient-opacity);
     }
 
     .ambient-left {
@@ -89,7 +114,7 @@
       z-index: 1;
       max-width: 1180px;
       margin: 0 auto;
-      padding: 20px 18px 64px;
+      padding: 20px 18px 48px;
     }
 
     .topbar {
@@ -97,7 +122,7 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 14px;
+      gap: 12px;
       flex-wrap: wrap;
       padding: 12px 16px;
       background: var(--surface);
@@ -113,7 +138,7 @@
 
     .nav-links {
       display: flex;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
       color: var(--muted);
       font-size: 13px;
@@ -123,11 +148,55 @@
       color: var(--text);
     }
 
+    .header-search-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex: 1 1 200px;
+      max-width: 260px;
+    }
+
+    .header-search-input {
+      width: 100%;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      font-family: inherit;
+    }
+
     .nav-actions {
       display: flex;
-      gap: 10px;
+      gap: 8px;
       align-items: center;
       flex-wrap: wrap;
+    }
+
+    .lang-group {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      background: var(--surface-2);
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .lang-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
     }
 
     .btn-ghost,
@@ -135,13 +204,14 @@
     .btn-pill-light,
     .card-btn,
     .mini-copy-btn,
-    .bell-btn {
+    .bell-btn,
+    .theme-btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
       gap: 6px;
       border-radius: 999px;
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
       border: 1px solid var(--border);
@@ -149,28 +219,30 @@
     }
 
     .btn-ghost {
-      padding: 8px 14px;
+      padding: 8px 13px;
       background: transparent;
       color: var(--muted);
     }
 
     .btn-ghost:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(128, 128, 128, 0.08);
     }
 
-    .btn-pill-dark {
-      padding: 9px 16px;
+    .btn-pill-dark,
+    .theme-btn {
+      padding: 8px 14px;
       background: var(--surface-2);
       color: var(--text);
     }
 
-    .btn-pill-dark:hover {
-      border-color: rgba(255, 255, 255, 0.28);
+    .btn-pill-dark:hover,
+    .theme-btn:hover {
+      border-color: rgba(128, 128, 128, 0.35);
     }
 
     .btn-pill-light {
-      padding: 10px 18px;
+      padding: 9px 16px;
       background: var(--accent);
       color: var(--accent-text);
       border-color: transparent;
@@ -183,22 +255,22 @@
     .mini-copy-btn {
       padding: 5px 11px;
       font-size: 11px;
-      background: rgba(255, 255, 255, 0.1);
+      background: rgba(128, 128, 128, 0.14);
       color: var(--text);
     }
 
     .mini-copy-btn:hover {
-      background: rgba(255, 255, 255, 0.2);
+      background: rgba(128, 128, 128, 0.24);
     }
 
     .bell-btn {
       position: relative;
-      width: 38px;
-      height: 38px;
+      width: 36px;
+      height: 36px;
       padding: 0;
       background: var(--surface-2);
       color: var(--text);
-      font-size: 16px;
+      font-size: 15px;
     }
 
     .bell-badge {
@@ -227,11 +299,11 @@
       top: calc(100% + 10px);
       right: 16px;
       width: min(390px, calc(100vw - 36px));
-      background: #14171f;
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: var(--popover-bg);
+      border: 1px solid var(--border);
       border-radius: 16px;
       padding: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       display: none;
       flex-direction: column;
       gap: 10px;
@@ -245,21 +317,21 @@
     .notif-item {
       padding: 10px;
       border-radius: 12px;
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--item-bg);
+      border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       gap: 4px;
     }
 
     .notif-item.unread {
-      border-color: rgba(59, 130, 246, 0.55);
-      background: rgba(59, 130, 246, 0.08);
+      border-color: rgba(59, 130, 246, 0.6);
+      background: rgba(59, 130, 246, 0.1);
     }
 
     .notif-meta {
       font-size: 11px;
-      color: #93c5fd;
+      color: var(--link-accent);
       font-weight: 600;
     }
 
@@ -268,11 +340,11 @@
       right: 18px;
       bottom: 18px;
       width: min(380px, calc(100vw - 36px));
-      background: #151923;
-      border: 1px solid rgba(59, 130, 246, 0.6);
+      background: var(--toast-bg);
+      border: 1px solid rgba(59, 130, 246, 0.65);
       border-radius: 16px;
       padding: 14px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.55);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
       z-index: 60;
       display: none;
       flex-direction: column;
@@ -285,12 +357,13 @@
 
     .hero {
       text-align: center;
-      padding: 46px 12px 32px;
+      padding: 42px 12px 28px;
       max-width: 780px;
       margin: 0 auto;
     }
 
     .badge-pill {
+      display: inline-block;
       padding: 6px 14px;
       border-radius: 999px;
       background: var(--surface-2);
@@ -301,7 +374,7 @@
     }
 
     .hero-title {
-      font-size: clamp(28px, 5vw, 48px);
+      font-size: clamp(28px, 5vw, 46px);
       line-height: 1.12;
       font-weight: 800;
       letter-spacing: -0.02em;
@@ -311,7 +384,7 @@
     .hero-subtitle {
       color: var(--muted);
       font-size: 15px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .hero-cta-row {
@@ -350,6 +423,12 @@
       flex-direction: column;
       gap: 14px;
       scroll-margin-top: 24px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .bento-card.search-hit {
+      border-color: #3b82f6;
+      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.28);
     }
 
     .card-header-only {
@@ -369,7 +448,7 @@
       font-size: 11px;
       padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
+      background: rgba(128, 128, 128, 0.14);
       color: var(--muted);
     }
 
@@ -392,8 +471,8 @@
     }
 
     .rule-item {
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid rgba(255, 255, 255, 0.07);
+      background: var(--item-bg);
+      border: 1px solid var(--border);
       border-radius: 14px;
       padding: 12px;
       display: flex;
@@ -411,7 +490,7 @@
 
     .rule-time {
       font-size: 11px;
-      color: #93c5fd;
+      color: var(--link-accent);
     }
 
     .rule-item strong {
@@ -480,8 +559,8 @@
       gap: 10px;
       padding: 12px;
       border-radius: 14px;
-      background: rgba(10, 12, 16, 0.78);
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--chat-bg);
+      border: 1px solid var(--border);
     }
 
     .chat-msg {
@@ -494,7 +573,7 @@
     }
 
     .chat-msg.bot {
-      background: rgba(255, 255, 255, 0.06);
+      background: rgba(128, 128, 128, 0.12);
       color: var(--text);
       align-self: flex-start;
       max-width: 94%;
@@ -514,7 +593,7 @@
       flex-wrap: wrap;
       margin-top: 8px;
       padding-top: 8px;
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      border-top: 1px solid var(--border);
     }
 
     .chat-form {
@@ -534,8 +613,8 @@
       aspect-ratio: 16 / 9;
       border-radius: 14px;
       overflow: hidden;
-      background: #090a0d;
-      border: 1px solid rgba(255, 255, 255, 0.08);
+      background: var(--chat-bg);
+      border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -557,6 +636,40 @@
       align-items: center;
       flex-wrap: wrap;
     }
+
+    .site-footer {
+      margin-top: 32px;
+      padding: 20px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .social-links {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .social-chip {
+      padding: 7px 13px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .social-chip:hover {
+      border-color: rgba(59, 130, 246, 0.55);
+    }
   </style>
 </head>
 <body>
@@ -565,32 +678,53 @@
 
   <div class="page-shell">
     <header class="topbar">
-      <a href="#" class="brand">Adobe Stock Contributor Help Hub</a>
+      <a href="#" class="brand" id="brand-title">Adobe Stock Contributor Help Hub</a>
 
       <nav class="nav-links">
-        <a href="#stock-rules-card">Submission Guidelines</a>
-        <a href="#video-preview-card">Channel Videos</a>
-        <a href="#main-panel-card">Extension</a>
-        <a href="#chatbot-card">AI Bot</a>
+        <a href="#stock-rules-card" id="nav-guidelines">Submission Guidelines</a>
+        <a href="#video-preview-card" id="nav-videos">Channel Videos</a>
+        <a href="#main-panel-card" id="nav-extension">Extension</a>
+        <a href="#chatbot-card" id="nav-bot">AI Bot</a>
       </nav>
 
+      <div class="header-search-wrap">
+        <input
+          class="header-search-input"
+          id="header-search-input"
+          type="search"
+          placeholder="Search rules, videos, bot..."
+          aria-label="Search site content"
+        />
+      </div>
+
       <div class="nav-actions">
+        <div class="lang-group" role="group" aria-label="Language Switcher">
+          <button type="button" class="lang-btn active" data-lang="si">සිංහල</button>
+          <button type="button" class="lang-btn" data-lang="en">EN</button>
+          <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+        </div>
+
+        <button class="theme-btn" id="theme-toggle-btn" type="button" aria-label="Toggle Light or Dark Theme">
+          ☀️ Light
+        </button>
+
         <button class="bell-btn" id="notif-bell-btn" type="button" aria-label="Guideline Update Notifications">
           🔔
           <span class="bell-badge" id="notif-badge">0</span>
         </button>
+
         <a
           class="btn-ghost"
+          id="header-channel-link"
           href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
           target="_blank"
           rel="noopener noreferrer"
         >Smart Wallet SL Channel ↗</a>
-        <a class="btn-pill-dark" href="#main-panel-card">Get Extension</a>
       </div>
 
       <div class="notif-popover" id="notif-popover">
         <div class="card-header-only">
-          <strong style="font-size: 13px;">Adobe Guideline Alerts</strong>
+          <strong style="font-size: 13px;" id="notif-popover-title">Adobe Guideline Alerts</strong>
           <button class="mini-copy-btn" id="mark-read-btn" type="button">Mark All Read</button>
         </div>
         <div id="notif-list-container" style="display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto;"></div>
@@ -609,12 +743,13 @@
     <main>
       <section class="hero">
         <span class="badge-pill">Smart Wallet SL • @smartwalletsl0</span>
-        <h1 class="hero-title">Adobe Stock Contributor Help Hub</h1>
-        <p class="hero-subtitle">Auto-synced Adobe Stock Account &amp; Submission Guidelines with timestamp alerts, channel videos, AI assistant, and STOCKIFY-AI.</p>
+        <h1 class="hero-title" id="hero-title">Adobe Stock Contributor Help Hub</h1>
+        <p class="hero-subtitle" id="hero-subtitle">Auto-synced Adobe Stock Account &amp; Submission Guidelines with timestamp alerts, channel videos, AI assistant, and STOCKIFY-AI.</p>
 
         <div class="hero-cta-row">
           <a
             class="btn-pill-light"
+            id="hero-channel-cta"
             href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
             target="_blank"
             rel="noopener noreferrer"
@@ -622,7 +757,7 @@
             Open @smartwalletsl0 Channel ↗
           </a>
           <a class="btn-pill-dark" id="hero-use-ai-bot-btn" href="#chatbot-card">Open AI Bot</a>
-          <a href="#stock-rules-card" class="btn-pill-dark">Guidelines Sync</a>
+          <a href="#stock-rules-card" class="btn-pill-dark" id="hero-guidelines-cta">Guidelines Sync</a>
         </div>
       </section>
 
@@ -630,7 +765,7 @@
         <div class="bento-top-row">
           <div class="bento-card" id="stock-rules-card">
             <div class="card-header-only">
-              <span class="card-title-only">Account &amp; Submission Guidelines (Auto-Sync)</span>
+              <span class="card-title-only" id="rules-card-title">Account &amp; Submission Guidelines (Auto-Sync)</span>
               <div style="display: flex; gap: 6px; flex-wrap: wrap;">
                 <button class="mini-copy-btn" id="sync-now-btn" type="button">Sync Now</button>
                 <button class="card-btn" id="push-rule-update-btn" type="button">+ Test Update</button>
@@ -653,7 +788,7 @@
 
           <div class="bento-card" id="video-preview-card">
             <div class="card-header-only">
-              <span class="card-title-only">Adobe Stock Channel Videos</span>
+              <span class="card-title-only" id="videos-card-title">Adobe Stock Channel Videos</span>
               <a
                 class="card-btn"
                 href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
@@ -672,7 +807,7 @@
           </div>
         </div>
 
-        <div class="mid-label">Extension, Phone App &amp; AI Bot</div>
+        <div class="mid-label" id="mid-section-label">Extension, Phone App &amp; AI Bot</div>
 
         <div class="bento-bottom-row">
           <div style="display: flex; flex-direction: column; gap: 18px;">
@@ -726,7 +861,7 @@
 
           <div class="bento-card" id="chatbot-card">
             <div class="card-header-only">
-              <span class="card-title-only">AI Assistant Bot (ChatGPT / Gemini Style)</span>
+              <span class="card-title-only" id="bot-card-title">AI Assistant Bot (ChatGPT / Gemini Style)</span>
               <span class="status-pill" id="key-status-pill">API Key Required</span>
             </div>
             <div class="card-body-box">
@@ -791,7 +926,7 @@
               </div>
 
               <div class="chat-box" id="ai-chat-box">
-                <div class="chat-msg bot">
+                <div class="chat-msg bot" id="bot-welcome-msg">
                   ආයුබෝවන්! මම ඔබේ AI Bot. ChatGPT හෝ Gemini වගේ ඕනෑම ප්‍රශ්නයක් අහන්න, නැත්නම් Adobe Stock Title &amp; 49 Keywords ඉල්ලන්න. API key එක Save කරලා start කරන්න!
                 </div>
               </div>
@@ -811,17 +946,184 @@
         </div>
       </section>
     </main>
+
+    <footer class="site-footer" id="site-footer">
+      <div>
+        <strong style="font-size: 13.5px;" id="footer-copyright">© 2026 Smart Wallet SL. All Rights Reserved.</strong>
+        <div class="muted-note" id="footer-subnote">Adobe Stock Contributor Help Hub • @smartwalletsl0</div>
+      </div>
+
+      <div class="social-links" aria-label="Social Media Links">
+        <a class="social-chip" href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV" target="_blank" rel="noopener noreferrer">YouTube</a>
+        <a class="social-chip" href="https://www.facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a class="social-chip" href="https://github.com/smartwalletsl" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a class="social-chip" href="https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing" target="_blank" rel="noopener noreferrer">Drive</a>
+      </div>
+    </footer>
   </div>
 
   <script>
     (function () {
       const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v4_";
+      const STORAGE_PREFIX = "stock_hub_bot_v5_";
 
       const RULES_FEED_URL = "./rules-feed.json";
       const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
 
+      // 1. Theme switcher (Dark / Light)
+      const htmlEl = document.documentElement;
+      const themeToggleBtn = document.getElementById("theme-toggle-btn");
+
+      const applyTheme = function (theme) {
+        const clean = theme === "light" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", clean);
+        localStorage.setItem(STORAGE_PREFIX + "theme", clean);
+        if (themeToggleBtn) {
+          themeToggleBtn.textContent = clean === "dark" ? "☀️ Light" : "🌙 Dark";
+        }
+      };
+
+      applyTheme(localStorage.getItem(STORAGE_PREFIX + "theme") || "dark");
+      themeToggleBtn?.addEventListener("click", function () {
+        const next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
+        applyTheme(next);
+      });
+
+      // 2. 3-Language Switcher (Sinhala / English / Tamil)
+      const I18N = {
+        si: {
+          navGuidelines: "Guidelines",
+          navVideos: "Videos",
+          navExtension: "Extension",
+          navBot: "AI Bot",
+          searchPlaceholder: "Search rules, videos, bot...",
+          channelLink: "Smart Wallet SL Channel ↗",
+          heroTitle: "Adobe Stock Contributor Help Hub",
+          heroSubtitle: "Adobe Stock Account & Submission Guidelines auto-sync, timestamp alerts, channel videos, AI bot, සහ STOCKIFY-AI.",
+          heroChannelCta: "Open @smartwalletsl0 Channel ↗",
+          heroBotCta: "Open AI Bot",
+          heroGuidelinesCta: "Guidelines Sync",
+          rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
+          videosCardTitle: "Adobe Stock Channel Videos",
+          midSectionLabel: "Extension, Phone App & AI Bot",
+          botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
+          botWelcome: "ආයුබෝවන්! මම ඔබේ AI Bot. ChatGPT හෝ Gemini වගේ ඕනෑම ප්‍රශ්නයක් අහන්න, නැත්නම් Adobe Stock Title & 49 Keywords ඉල්ලන්න. API key එක Save කරලා start කරන්න!",
+          chatPlaceholder: "ඕනෑම ප්‍රශ්නයක් අහන්න හෝ Title & 49 keywords ඉල්ලන්න...",
+          footerCopyright: "© 2026 Smart Wallet SL. All Rights Reserved.",
+          footerSubnote: "Adobe Stock Contributor Help Hub • @smartwalletsl0"
+        },
+        en: {
+          navGuidelines: "Guidelines",
+          navVideos: "Videos",
+          navExtension: "Extension",
+          navBot: "AI Bot",
+          searchPlaceholder: "Search rules, videos, bot...",
+          channelLink: "Smart Wallet SL Channel ↗",
+          heroTitle: "Adobe Stock Contributor Help Hub",
+          heroSubtitle: "Auto-synced Adobe Stock Account & Submission Guidelines with timestamp alerts, channel videos, AI assistant, and STOCKIFY-AI.",
+          heroChannelCta: "Open @smartwalletsl0 Channel ↗",
+          heroBotCta: "Open AI Bot",
+          heroGuidelinesCta: "Guidelines Sync",
+          rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
+          videosCardTitle: "Adobe Stock Channel Videos",
+          midSectionLabel: "Extension, Phone App & AI Bot",
+          botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
+          botWelcome: "Welcome! I am your AI Bot. Ask anything like ChatGPT or Gemini, or request an Adobe Stock Title & 49 Keywords. Save your API key to start!",
+          chatPlaceholder: "Ask anything or request Title & 49 keywords...",
+          footerCopyright: "© 2026 Smart Wallet SL. All Rights Reserved.",
+          footerSubnote: "Adobe Stock Contributor Help Hub • @smartwalletsl0"
+        },
+        ta: {
+          navGuidelines: "வழிகாட்டிகள்",
+          navVideos: "காணொளிகள்",
+          navExtension: "நீட்டிப்பு",
+          navBot: "AI Bot",
+          searchPlaceholder: "விதிகள், காணொளி, AI தேடுக...",
+          channelLink: "Smart Wallet SL சேனல் ↗",
+          heroTitle: "Adobe Stock Contributor Help Hub",
+          heroSubtitle: "Adobe Stock சமர்ப்பிப்பு வழிகாட்டிகள், நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
+          heroChannelCta: "Open @smartwalletsl0 Channel ↗",
+          heroBotCta: "Open AI Bot",
+          heroGuidelinesCta: "Guidelines Sync",
+          rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
+          videosCardTitle: "Adobe Stock Channel Videos",
+          midSectionLabel: "Extension, Phone App & AI Bot",
+          botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
+          botWelcome: "வணக்கம்! நான் உங்கள் AI Bot. ChatGPT அல்லது Gemini போல கேள்விகள் கேட்கலாம் அல்லது Adobe Stock Title & 49 Keywords கேட்கலாம்.",
+          chatPlaceholder: "கேள்வி கேளுங்கள் அல்லது Title & 49 keywords கேளுங்கள்...",
+          footerCopyright: "© 2026 Smart Wallet SL. All Rights Reserved.",
+          footerSubnote: "Adobe Stock Contributor Help Hub • @smartwalletsl0"
+        }
+      };
+
+      const applyLanguage = function (lang) {
+        const chosen = I18N[lang] ? lang : "si";
+        htmlEl.setAttribute("lang", chosen);
+        localStorage.setItem(STORAGE_PREFIX + "lang", chosen);
+
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === chosen);
+        });
+
+        const t = I18N[chosen];
+        const setText = function (id, val) {
+          const el = document.getElementById(id);
+          if (el && val) el.textContent = val;
+        };
+
+        setText("nav-guidelines", t.navGuidelines);
+        setText("nav-videos", t.navVideos);
+        setText("nav-extension", t.navExtension);
+        setText("nav-bot", t.navBot);
+        setText("header-channel-link", t.channelLink);
+        setText("hero-title", t.heroTitle);
+        setText("hero-subtitle", t.heroSubtitle);
+        setText("hero-channel-cta", t.heroChannelCta);
+        setText("hero-use-ai-bot-btn", t.heroBotCta);
+        setText("hero-guidelines-cta", t.heroGuidelinesCta);
+        setText("rules-card-title", t.rulesCardTitle);
+        setText("videos-card-title", t.videosCardTitle);
+        setText("mid-section-label", t.midSectionLabel);
+        setText("bot-card-title", t.botCardTitle);
+        setText("bot-welcome-msg", t.botWelcome);
+        setText("footer-copyright", t.footerCopyright);
+        setText("footer-subnote", t.footerSubnote);
+
+        const searchInput = document.getElementById("header-search-input");
+        if (searchInput) searchInput.placeholder = t.searchPlaceholder;
+
+        const chatInput = document.getElementById("ai-chat-input");
+        if (chatInput) chatInput.placeholder = t.chatPlaceholder;
+      };
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLanguage(btn.getAttribute("data-lang") || "si");
+        });
+      });
+      applyLanguage(localStorage.getItem(STORAGE_PREFIX + "lang") || "si");
+
+      // 3. Header Search Bar
+      const searchInputEl = document.getElementById("header-search-input");
+      searchInputEl?.addEventListener("input", function () {
+        const q = (searchInputEl.value || "").trim().toLowerCase();
+        const cards = document.querySelectorAll(".bento-card");
+        let firstHit = null;
+
+        cards.forEach(function (card) {
+          const text = (card.textContent || "").toLowerCase();
+          const matched = Boolean(q) && text.includes(q);
+          card.classList.toggle("search-hit", matched);
+          if (matched && !firstHit) firstHit = card;
+        });
+
+        if (firstHit) {
+          firstHit.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      // 4. Rules Auto-Sync + Notification Bell + Timestamps
       const formatNowDateTime = function (dateObj) {
         const d = dateObj || new Date();
         const pad = function (n) { return String(n).padStart(2, "0"); };
@@ -1084,6 +1386,7 @@
       syncExternalRulesFeed();
       setInterval(syncExternalRulesFeed, AUTO_SYNC_INTERVAL_MS);
 
+      // 5. Channel videos & click-to-play preview
       const CHANNEL_VIDEOS = [
         { id: "mr2wFFXPWSA", title: "Adobe Stock Contributor Benefits (Sinhala)" },
         { id: "BCFoEtlk-oQ", title: "AI Icon Sheets Tips for Adobe Stock" },
@@ -1135,7 +1438,7 @@
           ytLink.target = "_blank";
           ytLink.rel = "noopener noreferrer";
           ytLink.className = "btn-ghost";
-          ytLink.style.border = "1px solid rgba(255,255,255,0.12)";
+          ytLink.style.border = "1px solid var(--border)";
           ytLink.style.borderRadius = "12px";
           ytLink.textContent = "YouTube ↗";
 
@@ -1150,6 +1453,7 @@
         window.open(DRIVE_EXT_URL, "_blank", "noopener,noreferrer");
       });
 
+      // 6. AI Bot & BYOK
       const DEFAULT_MODELS = {
         gemini: "gemini-3.5-flash-lite",
         openai: "gpt-4o-mini",
