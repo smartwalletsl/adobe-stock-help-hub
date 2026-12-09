@@ -586,26 +586,24 @@
                 </div>
               </div>
 
-              <div id="custom-endpoint-wrap" style="display: none;">
-                <div class="grid-2">
-                  <div>
-                    <label class="field-label" for="custom-base-url-input">Base URL (/chat/completions)</label>
-                    <input
-                      class="input-dark"
-                      id="custom-base-url-input"
-                      type="text"
-                      placeholder="https://api.example.com/v1/chat/completions"
-                    />
-                  </div>
-                  <div>
-                    <label class="field-label" for="custom-model-input">Model Name</label>
-                    <input
-                      class="input-dark"
-                      id="custom-model-input"
-                      type="text"
-                      placeholder="gpt-4o-mini / llama-3.3-70b-versatile"
-                    />
-                  </div>
+              <div class="grid-2" id="model-config-row">
+                <div>
+                  <label class="field-label" for="model-name-input" id="model-name-label">Model Name</label>
+                  <input
+                    class="input-dark"
+                    id="model-name-input"
+                    type="text"
+                    placeholder="gemini-3.5-flash-lite"
+                  />
+                </div>
+                <div id="custom-base-url-wrap" style="display: none;">
+                  <label class="field-label" for="custom-base-url-input">Base URL (/chat/completions)</label>
+                  <input
+                    class="input-dark"
+                    id="custom-base-url-input"
+                    type="text"
+                    placeholder="https://api.example.com/v1/chat/completions"
+                  />
                 </div>
               </div>
 
@@ -627,7 +625,7 @@
 
               <div class="chat-box" id="ai-chat-box">
                 <div class="chat-msg bot">
-                  ආයුබෝවන්! ඔබේ API key එක Save කරලා, asset එකේ විස්තරය (උදා: "3D liquid chrome abstract wave background") මෙතැනට type කරන්න. Real AI එක හරහාම නිවැරදි Title එකයි, 49 Single-Word Keywords ටිකයි ලැබේවි.
+                  ආයුබෝවන්! Default model ලෙස <code>gemini-3.5-flash-lite</code> සකසා ඇත. ඔබේ API key එක Save කරලා asset විස්තරය (උදා: "3D liquid chrome abstract wave background") type කරන්න.
                 </div>
               </div>
 
@@ -651,7 +649,14 @@
   <script>
     (function () {
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_byok_";
+      const STORAGE_PREFIX = "stock_hub_byok_v2_";
+      const DEFAULT_MODELS = {
+        gemini: "gemini-3.5-flash-lite",
+        openai: "gpt-4o-mini",
+        groq: "llama-3.3-70b-versatile",
+        openrouter: "openrouter/free",
+        custom: "gpt-4o-mini"
+      };
       const chatHistory = [];
 
       document.getElementById("drive-ext-btn")?.addEventListener("click", function (e) {
@@ -660,9 +665,9 @@
       });
 
       const providerSelect = document.getElementById("ai-provider-select");
-      const customWrap = document.getElementById("custom-endpoint-wrap");
+      const customBaseUrlWrap = document.getElementById("custom-base-url-wrap");
       const customBaseUrlInput = document.getElementById("custom-base-url-input");
-      const customModelInput = document.getElementById("custom-model-input");
+      const modelNameInput = document.getElementById("model-name-input");
       const keyInput = document.getElementById("user-api-key-input");
       const keyPill = document.getElementById("key-status-pill");
       const keyNote = document.getElementById("key-feedback-note");
@@ -679,28 +684,35 @@
         }
       };
 
+      const getProviderModel = function (provider) {
+        const saved = (localStorage.getItem(STORAGE_PREFIX + "model_" + provider) || "").trim();
+        return saved || DEFAULT_MODELS[provider] || "";
+      };
+
       const syncProviderUI = function () {
         const provider = providerSelect?.value || "gemini";
         localStorage.setItem(STORAGE_PREFIX + "last_provider", provider);
-        if (customWrap) {
-          customWrap.style.display = provider === "custom" ? "block" : "none";
+        if (customBaseUrlWrap) {
+          customBaseUrlWrap.style.display = provider === "custom" ? "block" : "none";
         }
         if (keyInput) {
           keyInput.value = getProviderKey(provider);
         }
+        if (modelNameInput) {
+          modelNameInput.value = getProviderModel(provider);
+          modelNameInput.placeholder = DEFAULT_MODELS[provider] || "model-name";
+        }
         if (customBaseUrlInput) {
           customBaseUrlInput.value = localStorage.getItem(STORAGE_PREFIX + "custom_url") || "";
         }
-        if (customModelInput) {
-          customModelInput.value = localStorage.getItem(STORAGE_PREFIX + "custom_model") || "";
-        }
         const saved = getProviderKey(provider);
+        const activeModel = getProviderModel(provider);
         if (keyPill) {
-          keyPill.textContent = saved ? (provider.toUpperCase() + " Connected") : "API Key Required";
+          keyPill.textContent = saved ? (provider.toUpperCase() + " • " + activeModel) : "API Key Required";
         }
         if (keyNote) {
           keyNote.textContent = saved
-            ? ("Ready — using your " + provider.toUpperCase() + " API key.")
+            ? ("Ready (" + activeModel + ") — using your " + provider.toUpperCase() + " API key.")
             : ("Paste your " + provider.toUpperCase() + " API key and click Save Key to start.");
         }
       };
@@ -715,15 +727,19 @@
       document.getElementById("save-key-btn")?.addEventListener("click", function () {
         const provider = providerSelect?.value || "gemini";
         const val = (keyInput?.value || "").trim();
+        const modelVal = (modelNameInput?.value || "").trim() || DEFAULT_MODELS[provider] || "";
+        if (modelVal) {
+          localStorage.setItem(STORAGE_PREFIX + "model_" + provider, modelVal);
+        }
+        if (provider === "custom") {
+          localStorage.setItem(STORAGE_PREFIX + "custom_url", (customBaseUrlInput?.value || "").trim());
+        }
         if (!val) {
-          if (keyNote) keyNote.textContent = "Please enter an API key first.";
+          if (keyNote) keyNote.textContent = "Model saved. Enter an API key to chat.";
+          syncProviderUI();
           return;
         }
         setProviderKey(provider, val);
-        if (provider === "custom") {
-          localStorage.setItem(STORAGE_PREFIX + "custom_url", (customBaseUrlInput?.value || "").trim());
-          localStorage.setItem(STORAGE_PREFIX + "custom_model", (customModelInput?.value || "").trim());
-        }
         syncProviderUI();
       });
 
@@ -811,7 +827,8 @@
         );
       };
 
-      const callGemini = async function (apiKey, assetType, promptText) {
+      const callGeminiGenerateContent = async function (apiKey, modelName, assetType, promptText) {
+        const cleanModel = (modelName || DEFAULT_MODELS.gemini).replace(/^models\//, "");
         const contents = chatHistory.slice(-6).map(function (m) {
           return {
             role: m.role === "assistant" ? "model" : "user",
@@ -824,7 +841,9 @@
         });
 
         const url =
-          "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.5-flash:generateContent?key=" +
+          "https://generativelanguage.googleapis.com/v1beta/models/" +
+          encodeURIComponent(cleanModel) +
+          ":generateContent?key=" +
           encodeURIComponent(apiKey);
 
         const res = await fetch(url, {
@@ -842,22 +861,64 @@
         }
 
         const parts = data?.candidates?.[0]?.content?.parts || [];
-        return parts.map(function (p) { return p.text || ""; }).join("").trim() || "No response text returned.";
+        return parts.map(function (p) { return p.text || ""; }).join("").trim();
       };
 
-      const callOpenAICompatible = async function (provider, apiKey, assetType, promptText) {
+      const callGeminiInteractionsApi = async function (apiKey, modelName, assetType, promptText) {
+        const cleanModel = (modelName || DEFAULT_MODELS.gemini).replace(/^models\//, "");
+        const url = "https://generativelanguage.googleapis.com/v1beta/interactions";
+        const combinedInput =
+          getSystemPrompt(assetType) +
+          "\n\n[Asset Type: " + assetType + "] " + promptText;
+
+        const res = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify({
+            model: cleanModel,
+            input: combinedInput
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error((data && data.error && data.error.message) || ("HTTP " + res.status));
+        }
+
+        if (typeof data.output_text === "string" && data.output_text.trim()) {
+          return data.output_text.trim();
+        }
+        const outputs = Array.isArray(data.outputs) ? data.outputs : [];
+        const textOut = outputs
+          .map(function (o) { return o.text || (o.content && o.content.map ? o.content.map(function (c) { return c.text || ""; }).join("") : ""); })
+          .join("")
+          .trim();
+        return textOut || "No response text returned.";
+      };
+
+      const callGemini = async function (apiKey, modelName, assetType, promptText) {
+        try {
+          const text = await callGeminiGenerateContent(apiKey, modelName, assetType, promptText);
+          if (text) return text;
+        } catch (primaryErr) {
+          return await callGeminiInteractionsApi(apiKey, modelName, assetType, promptText);
+        }
+        return await callGeminiInteractionsApi(apiKey, modelName, assetType, promptText);
+      };
+
+      const callOpenAICompatible = async function (provider, apiKey, modelName, assetType, promptText) {
         let endpoint = "https://api.openai.com/v1/chat/completions";
-        let model = "gpt-4o-mini";
+        let model = modelName || DEFAULT_MODELS[provider] || "gpt-4o-mini";
 
         if (provider === "groq") {
           endpoint = "https://api.groq.com/openai/v1/chat/completions";
-          model = "llama-3.3-70b-versatile";
         } else if (provider === "openrouter") {
           endpoint = "https://openrouter.ai/api/v1/chat/completions";
-          model = "openrouter/free";
         } else if (provider === "custom") {
           endpoint = ((customBaseUrlInput?.value || localStorage.getItem(STORAGE_PREFIX + "custom_url")) || "").trim();
-          model = ((customModelInput?.value || localStorage.getItem(STORAGE_PREFIX + "custom_model")) || "").trim();
           if (!endpoint || !model) {
             throw new Error("Custom Base URL සහ Model Name දෙකම ඇතුළත් කරන්න.");
           }
@@ -908,6 +969,7 @@
 
         const provider = providerSelect?.value || "gemini";
         const assetType = document.getElementById("asset-type-select")?.value || "Illustration / Vector";
+        const modelName = ((modelNameInput?.value || getProviderModel(provider)) || "").trim();
         const activeKey = ((keyInput?.value || getProviderKey(provider)) || "").trim();
 
         if (!activeKey) {
@@ -929,8 +991,8 @@
         try {
           const reply =
             provider === "gemini"
-              ? await callGemini(activeKey, assetType, promptText)
-              : await callOpenAICompatible(provider, activeKey, assetType, promptText);
+              ? await callGemini(activeKey, modelName, assetType, promptText)
+              : await callOpenAICompatible(provider, activeKey, modelName, assetType, promptText);
 
           if (thinkingSpan && thinkingSpan.parentElement) {
             thinkingSpan.parentElement.remove();
