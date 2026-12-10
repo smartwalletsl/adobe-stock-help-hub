@@ -45,7 +45,7 @@
     html[data-theme="light"] {
       --bg: #f4f6fa;
       --surface: rgba(255, 255, 255, 0.94);
-      --surface-2: rgba(238, 242, 248, 0.98);
+      --surface-2: rgba(238, 242, 48, 0.98);
       --popover-bg: #ffffff;
       --toast-bg: #ffffff;
       --chat-bg: #f8fafc;
@@ -637,7 +637,6 @@
       flex-wrap: wrap;
     }
 
-    /* Upscaler Specific Styles */
     .upscale-dropzone {
       border: 2px dashed var(--border);
       border-radius: 14px;
@@ -884,7 +883,6 @@
 
         <div class="mid-label" id="mid-section-label">AI Super Resolution Upscaler (2K / 4K / 8K)</div>
 
-        <!-- AI Image Upscaler Card -->
         <div class="bento-card" id="upscaler-card">
           <div class="card-header-only">
             <span class="card-title-only">Smart AI Image Upscaler (2K • 4K • 8K UHD)</span>
@@ -893,18 +891,18 @@
           <div class="card-body-box">
             <div class="grid-2">
               <div>
-                <label class="field-label" for="upscale-target-select">Target Resolution</label>
+                <label class="field-label" for="upscale-target-select">Target Tier</label>
                 <select class="select-dark" id="upscale-target-select">
-                  <option value="2">2K UHD (2048px • 2X)</option>
-                  <option value="4" selected>4K UHD (3840px • 4X)</option>
-                  <option value="8">8K Ultra HD (7680px • 8X • High Quality)</option>
+                  <option value="2K">2K UHD (Up to 2560px Width)</option>
+                  <option value="4K" selected>4K UHD (Up to 3840px Width)</option>
+                  <option value="8K">8K Ultra HD (Up to 7680px Width)</option>
                 </select>
               </div>
               <div>
-                <label class="field-label" for="upscale-engine-select">Upscaling Engine</label>
+                <label class="field-label" for="upscale-engine-select">Upscaling Mode</label>
                 <select class="select-dark" id="upscale-engine-select">
-                  <option value="lanczos">Client Super-Sampling (Instant & Free)</option>
-                  <option value="ai-api">Neural AI Cloud (API Key Required)</option>
+                  <option value="canvas-hq">High-Smoothing Canvas (Instant &amp; Free)</option>
+                  <option value="canvas-sharp">Crisp Edge Canvas (Instant &amp; Free)</option>
                 </select>
               </div>
             </div>
@@ -928,7 +926,7 @@
                 <span class="muted-note" id="upscale-orig-meta"></span>
               </div>
               <div class="preview-box">
-                <span class="muted-note" style="color: #93c5fd;">Upscaled Result</span>
+                <span class="muted-note" style="color: var(--link-accent);">Upscaled Result</span>
                 <img id="upscale-result-preview" class="preview-img" alt="Upscaled result" />
                 <span class="muted-note" id="upscale-result-meta"></span>
               </div>
@@ -1127,7 +1125,7 @@
     (function () {
       const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v7_";
+      const STORAGE_PREFIX = "stock_hub_bot_v8_";
 
       const RULES_FEED_URL = "./rules-feed.json";
       const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
@@ -1190,3 +1188,1000 @@
           heroBotCta: "Open AI Bot",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroGuidelinesCta: "Guidelines Sync",
+          rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
+          videosCardTitle: "Adobe Stock Channel Videos",
+          midSectionLabel: "Extension, Phone App & AI Bot",
+          botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
+          botWelcome: "Welcome! I am your AI Bot. Ask anything like ChatGPT or Gemini, or request an Adobe Stock Title & 49 Keywords. Save your API key to start!",
+          chatPlaceholder: "Ask anything or request Title & 49 keywords...",
+          footerCopyright: "© 2026 Smart Wallet SL. All Rights Reserved.",
+          footerSubnote: "Adobe Stock Contributor Help Hub • @smartwalletsl0"
+        },
+        ta: {
+          navGuidelines: "வழிகாட்டிகள்",
+          navVideos: "காணொளிகள்",
+          navExtension: "நீட்டிப்பு",
+          navBot: "AI Bot",
+          navUpscaler: "AI Upscaler",
+          searchPlaceholder: "விதிகள், காணொளி, AI, Upscaler தேடுக...",
+          channelLink: "Smart Wallet SL சேனல் ↗",
+          heroTitle: "Adobe Stock Contributor Help Hub",
+          heroSubtitle: "Adobe Stock சமர்ப்பிப்பு வழிகாட்டிகள், AI Image Upscaler (2K/4K/8K), நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
+          heroChannelCta: "Open @smartwalletsl0 Channel ↗",
+          heroBotCta: "Open AI Bot",
+          heroUpscalerCta: "AI Upscaler (8K)",
+          heroGuidelinesCta: "Guidelines Sync",
+          rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
+          videosCardTitle: "Adobe Stock Channel Videos",
+          midSectionLabel: "Extension, Phone App & AI Bot",
+          botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
+          botWelcome: "வணக்கம்! நான் உங்கள் AI Bot. ChatGPT அல்லது Gemini போல கேள்விகள் கேட்கலாம் அல்லது Adobe Stock Title & 49 Keywords கேட்கலாம்.",
+          chatPlaceholder: "கேள்வி கேளுங்கள் அல்லது Title & 49 keywords கேளுங்கள்...",
+          footerCopyright: "© 2026 Smart Wallet SL. All Rights Reserved.",
+          footerSubnote: "Adobe Stock Contributor Help Hub • @smartwalletsl0"
+        }
+      };
+
+      const applyLanguage = function (lang) {
+        const chosen = I18N[lang] ? lang : "si";
+        htmlEl.setAttribute("lang", chosen);
+        localStorage.setItem(STORAGE_PREFIX + "lang", chosen);
+
+        document.querySelectorAll(".lang-btn").forEach(function (btn) {
+          btn.classList.toggle("active", btn.getAttribute("data-lang") === chosen);
+        });
+
+        const t = I18N[chosen];
+        const setText = function (id, val) {
+          const el = document.getElementById(id);
+          if (el && val) el.textContent = val;
+        };
+
+        setText("nav-guidelines", t.navGuidelines);
+        setText("nav-videos", t.navVideos);
+        setText("nav-extension", t.navExtension);
+        setText("nav-bot", t.navBot);
+        setText("nav-upscaler", t.navUpscaler);
+        setText("header-channel-link", t.channelLink);
+        setText("hero-title", t.heroTitle);
+        setText("hero-subtitle", t.heroSubtitle);
+        setText("hero-channel-cta", t.heroChannelCta);
+        setText("hero-use-ai-bot-btn", t.heroBotCta);
+        setText("hero-upscaler-cta", t.heroUpscalerCta);
+        setText("hero-guidelines-cta", t.heroGuidelinesCta);
+        setText("rules-card-title", t.rulesCardTitle);
+        setText("videos-card-title", t.videosCardTitle);
+        setText("mid-section-label", t.midSectionLabel);
+        setText("bot-card-title", t.botCardTitle);
+        setText("bot-welcome-msg", t.botWelcome);
+        setText("footer-copyright", t.footerCopyright);
+        setText("footer-subnote", t.footerSubnote);
+
+        const searchInput = document.getElementById("header-search-input");
+        if (searchInput) searchInput.placeholder = t.searchPlaceholder;
+
+        const chatInput = document.getElementById("ai-chat-input");
+        if (chatInput) chatInput.placeholder = t.chatPlaceholder;
+      };
+
+      document.querySelectorAll(".lang-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          applyLanguage(btn.getAttribute("data-lang") || "si");
+        });
+      });
+      applyLanguage(localStorage.getItem(STORAGE_PREFIX + "lang") || "si");
+
+      // 3. Header Search Bar
+      const searchInputEl = document.getElementById("header-search-input");
+      searchInputEl?.addEventListener("input", function () {
+        const q = (searchInputEl.value || "").trim().toLowerCase();
+        const cards = document.querySelectorAll(".bento-card");
+        let firstHit = null;
+
+        cards.forEach(function (card) {
+          const text = (card.textContent || "").toLowerCase();
+          const matched = Boolean(q) && text.includes(q);
+          card.classList.toggle("search-hit", matched);
+          if (matched && !firstHit) firstHit = card;
+        });
+
+        if (firstHit) {
+          firstHit.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+      });
+
+      // 4. AI Image Upscaler (2K, 4K, 8K) Logic
+      const TIER_MAX_WIDTH = {
+        "2K": 2560,
+        "4K": 3840,
+        "8K": 7680
+      };
+
+      const dropzone = document.getElementById("upscale-dropzone");
+      const fileInput = document.getElementById("upscale-file-input");
+      const startBtn = document.getElementById("start-upscale-btn");
+      const downloadBtn = document.getElementById("download-upscaled-btn");
+      const progressWrap = document.getElementById("upscale-progress-wrap");
+      const progressFill = document.getElementById("upscale-progress-fill");
+      const statusNote = document.getElementById("upscale-status-note");
+      const previewContainer = document.getElementById("upscale-preview-container");
+      const origPreview = document.getElementById("upscale-orig-preview");
+      const resultPreview = document.getElementById("upscale-result-preview");
+      const origMeta = document.getElementById("upscale-orig-meta");
+      const resultMeta = document.getElementById("upscale-result-meta");
+      const actionsArea = document.getElementById("upscale-actions");
+
+      let loadedImage = null;
+
+      const resetUpscaler = function () {
+        loadedImage = null;
+        if (previewContainer) previewContainer.style.display = "none";
+        if (actionsArea) actionsArea.style.display = "none";
+        if (statusNote) statusNote.textContent = "";
+        if (progressWrap) progressWrap.style.display = "none";
+        if (progressFill) progressFill.style.width = "0%";
+        if (downloadBtn) downloadBtn.style.display = "none";
+      };
+
+      dropzone?.addEventListener("click", function () {
+        fileInput?.click();
+      });
+
+      dropzone?.addEventListener("dragover", function (e) {
+        e.preventDefault();
+        dropzone.style.borderColor = "#3b82f6";
+      });
+
+      dropzone?.addEventListener("dragleave", function () {
+        dropzone.style.borderColor = "var(--border)";
+      });
+
+      dropzone?.addEventListener("drop", function (e) {
+        e.preventDefault();
+        dropzone.style.borderColor = "var(--border)";
+        const files = e.dataTransfer.files;
+        if (files && files.length > 0) {
+          handleUpscaleFile(files[0]);
+        }
+      });
+
+      fileInput?.addEventListener("change", function () {
+        if (fileInput.files && fileInput.files[0]) {
+          handleUpscaleFile(fileInput.files[0]);
+        }
+      });
+
+      const handleUpscaleFile = function (file) {
+        resetUpscaler();
+        const reader = new FileReader();
+        reader.onload = function (e) {
+          const img = new Image();
+          img.onload = function () {
+            loadedImage = img;
+            if (origPreview) origPreview.src = e.target.result;
+            if (origMeta) {
+              origMeta.textContent =
+                "Original: " + img.width + " × " + img.height + " (" + (file.size / (1024 * 1024)).toFixed(2) + " MB)";
+            }
+            if (previewContainer) previewContainer.style.display = "grid";
+            if (actionsArea) {
+              actionsArea.style.display = "flex";
+              if (startBtn) {
+                startBtn.disabled = false;
+                startBtn.style.display = "inline-flex";
+              }
+              if (downloadBtn) downloadBtn.style.display = "none";
+            }
+          };
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      };
+
+      const computeTargetDimensions = function (srcW, srcH, tier) {
+        const maxW = TIER_MAX_WIDTH[tier] || TIER_MAX_WIDTH["4K"];
+        const maxSide = 8192;
+        const scale = Math.max(1, maxW / Math.max(1, srcW));
+        let outW = Math.round(srcW * scale);
+        let outH = Math.round(srcH * scale);
+
+        if (outW > maxSide || outH > maxSide) {
+          const clampRatio = Math.min(maxSide / outW, maxSide / outH);
+          outW = Math.max(1, Math.round(outW * clampRatio));
+          outH = Math.max(1, Math.round(outH * clampRatio));
+        }
+        return { width: outW, height: outH };
+      };
+
+      startBtn?.addEventListener("click", function () {
+        if (!loadedImage) return;
+
+        const tier = document.getElementById("upscale-target-select")?.value || "4K";
+        const mode = document.getElementById("upscale-engine-select")?.value || "canvas-hq";
+
+        if (progressWrap) {
+          progressWrap.style.display = "block";
+          progressFill.style.width = "25%";
+        }
+        if (statusNote) statusNote.textContent = "Upscaling to " + tier + "... Please wait.";
+        if (startBtn) startBtn.disabled = true;
+
+        setTimeout(function () {
+          if (progressFill) progressFill.style.width = "65%";
+          setTimeout(function () {
+            finishUpscaling(tier, mode);
+          }, 200);
+        }, 150);
+      });
+
+      const finishUpscaling = function (tier, mode) {
+        try {
+          const dims = computeTargetDimensions(loadedImage.width, loadedImage.height, tier);
+          const canvas = document.createElement("canvas");
+          canvas.width = dims.width;
+          canvas.height = dims.height;
+          const ctx = canvas.getContext("2d");
+
+          ctx.imageSmoothingEnabled = true;
+          ctx.imageSmoothingQuality = mode === "canvas-sharp" ? "medium" : "high";
+          ctx.drawImage(loadedImage, 0, 0, dims.width, dims.height);
+
+          const dataUrl = canvas.toDataURL("image/jpeg", 0.94);
+
+          if (resultPreview) resultPreview.src = dataUrl;
+          if (resultMeta) {
+            resultMeta.textContent =
+              "Output (" + tier + "): " + dims.width + " × " + dims.height + " (" + (mode === "canvas-sharp" ? "Crisp Edge" : "High-Smoothing") + ")";
+          }
+
+          if (downloadBtn) {
+            downloadBtn.href = dataUrl;
+            downloadBtn.download = "Smart_Wallet_Upscaled_" + tier + "_" + Date.now() + ".jpg";
+            downloadBtn.style.display = "inline-flex";
+          }
+          if (startBtn) {
+            startBtn.disabled = false;
+            startBtn.style.display = "none";
+          }
+          if (progressFill) progressFill.style.width = "100%";
+          if (statusNote) statusNote.textContent = tier + " upscaling complete! Click Download below.";
+        } catch (e) {
+          if (statusNote) statusNote.textContent = "Upscaling failed (image may exceed browser memory): " + e.message;
+          if (startBtn) startBtn.disabled = false;
+        }
+      };
+
+      // 5. Rules Auto-Sync + Notification Bell + Timestamps
+      const formatNowDateTime = function (dateObj) {
+        const d = dateObj || new Date();
+        const pad = function (n) { return String(n).padStart(2, "0"); };
+        return (
+          d.getFullYear() + "-" +
+          pad(d.getMonth() + 1) + "-" +
+          pad(d.getDate()) + " • " +
+          pad(d.getHours()) + ":" +
+          pad(d.getMinutes()) + ":" +
+          pad(d.getSeconds())
+        );
+      };
+
+      const DEFAULT_GUIDELINES = [
+        {
+          id: "adobe-account-tax-ip",
+          title: "Account Setup, Tax & IP / Third-Party Rights",
+          detail: "Adobe ID, tax & payout details legal documents වලට ගැළපිය යුතු අතර logos, trademarks, real people names, fictional characters, හෝ copyrighted work/styles ඇතුළත් නොකළ යුතුය.",
+          updatedAt: "2026-09-03 • 00:00:00"
+        },
+        {
+          id: "adobe-distinct-content",
+          title: "Distinct Content & Community Standards",
+          detail: "වෙනත් contributor කෙනෙකුගේ visual, composition, හෝ style copy කර repeated submissions කිරීම හෝ prohibited content upload කිරීම account suspension හේතුවක් විය හැක.",
+          updatedAt: "2026-09-03 • 00:00:00"
+        },
+        {
+          id: "adobe-upload-releases-ai",
+          title: "Upload Requirements, Releases & Generative AI Labeling",
+          detail: "Technical specs, model/property releases, සහ generative AI disclosure/labeling නිසි පරිදි සම්පූර්ණ කර upload කළ යුතුය.",
+          updatedAt: "2026-06-11 • 00:00:00"
+        }
+      ];
+
+      const SIMULATED_ADOBE_UPDATES = [
+        {
+          id: "adobe-gen-ai-disclosure",
+          title: "Generative AI Labeling & Reference Restrictions",
+          detail: "AI-generated assets වලට නිසි label යොදා, real artists/brands/characters references වලින් තොරව submit කරන්න."
+        },
+        {
+          id: "adobe-distinct-portfolio",
+          title: "Portfolio Distinctness & Non-Duplication Rule",
+          detail: "සමාන/පුනරාවර්තන variations අධික ලෙස upload නොකර, distinct composition සහ clear metadata සහිත assets ඉදිරිපත් කරන්න."
+        }
+      ];
+
+      const loadRules = function () {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFIX + "rules");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (e) {}
+        localStorage.setItem(STORAGE_PREFIX + "rules", JSON.stringify(DEFAULT_GUIDELINES));
+        return DEFAULT_GUIDELINES.slice();
+      };
+
+      const loadNotifications = function () {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFIX + "notifications");
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (e) {}
+        return [];
+      };
+
+      let rulesData = loadRules();
+      let notificationsData = loadNotifications();
+
+      const bellBtn = document.getElementById("notif-bell-btn");
+      const bellBadge = document.getElementById("notif-badge");
+      const popover = document.getElementById("notif-popover");
+      const notifListEl = document.getElementById("notif-list-container");
+      const rulesFeedEl = document.getElementById("rules-feed-list");
+      const lastSyncLabel = document.getElementById("last-sync-label");
+      const toastEl = document.getElementById("live-toast");
+      const toastTimeEl = document.getElementById("toast-timestamp");
+      const toastMsgEl = document.getElementById("toast-message");
+
+      const computeRulesFingerprint = function (list) {
+        return JSON.stringify(
+          (list || []).map(function (r) {
+            return [r.id || "", r.title || "", r.detail || ""];
+          })
+        );
+      };
+
+      const saveState = function () {
+        localStorage.setItem(STORAGE_PREFIX + "rules", JSON.stringify(rulesData));
+        localStorage.setItem(STORAGE_PREFIX + "notifications", JSON.stringify(notificationsData));
+        localStorage.setItem(STORAGE_PREFIX + "fingerprint", computeRulesFingerprint(rulesData));
+      };
+
+      const showLiveToast = function (stamp, title, detail) {
+        if (toastTimeEl) toastTimeEl.textContent = "Updated at: " + stamp;
+        if (toastMsgEl) toastMsgEl.textContent = title + " — " + detail;
+        if (toastEl) toastEl.classList.add("show");
+      };
+
+      const renderAll = function () {
+        const unreadCount = notificationsData.filter(function (n) { return n.unread; }).length;
+        if (bellBadge) {
+          bellBadge.textContent = String(unreadCount);
+          bellBadge.classList.toggle("has-unread", unreadCount > 0);
+        }
+
+        if (lastSyncLabel) {
+          const checkedAt = localStorage.getItem(STORAGE_PREFIX + "last_checked") || formatNowDateTime(new Date());
+          lastSyncLabel.textContent = "Last Auto-Check: " + checkedAt;
+        }
+
+        if (rulesFeedEl) {
+          rulesFeedEl.innerHTML = "";
+          rulesData.forEach(function (item) {
+            const card = document.createElement("div");
+            card.className = "rule-item";
+
+            const top = document.createElement("div");
+            top.className = "rule-top";
+
+            const strong = document.createElement("strong");
+            strong.textContent = item.title;
+
+            const timeSpan = document.createElement("span");
+            timeSpan.className = "rule-time";
+            timeSpan.textContent = "🕒 " + item.updatedAt;
+
+            top.appendChild(strong);
+            top.appendChild(timeSpan);
+
+            const desc = document.createElement("span");
+            desc.textContent = item.detail;
+
+            card.appendChild(top);
+            card.appendChild(desc);
+            rulesFeedEl.appendChild(card);
+          });
+        }
+
+        if (notifListEl) {
+          notifListEl.innerHTML = "";
+          if (notificationsData.length === 0) {
+            notifListEl.innerHTML = '<span class="muted-note">No guideline update alerts yet.</span>';
+          } else {
+            notificationsData.forEach(function (n) {
+              const row = document.createElement("div");
+              row.className = "notif-item" + (n.unread ? " unread" : "");
+              row.innerHTML =
+                '<div class="notif-meta">🕒 ' + n.timestamp + (n.unread ? " • NEW" : "") + '</div>' +
+                '<strong style="font-size:12.5px;">' + n.title + '</strong>' +
+                '<span class="muted-note">' + n.detail + '</span>';
+              notifListEl.appendChild(row);
+            });
+          }
+        }
+      };
+
+      const applyIncomingRuleUpdate = function (ruleItem, notifyUser) {
+        const nowStamp = formatNowDateTime(new Date());
+        const normalized = {
+          id: ruleItem.id || ("rule-" + Date.now()),
+          title: ruleItem.title || "Adobe Guideline Update",
+          detail: ruleItem.detail || "",
+          updatedAt: ruleItem.updatedAt || nowStamp
+        };
+
+        const existingIdx = rulesData.findIndex(function (r) { return r.id === normalized.id; });
+        if (existingIdx >= 0) {
+          rulesData.splice(existingIdx, 1);
+        }
+        rulesData.unshift(normalized);
+
+        if (notifyUser) {
+          notificationsData.unshift({
+            id: "notif-" + Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+            title: normalized.title,
+            detail: normalized.detail,
+            timestamp: nowStamp,
+            unread: true
+          });
+          showLiveToast(nowStamp, normalized.title, normalized.detail);
+        }
+
+        saveState();
+        renderAll();
+      };
+
+      const syncExternalRulesFeed = async function () {
+        const checkStamp = formatNowDateTime(new Date());
+        localStorage.setItem(STORAGE_PREFIX + "last_checked", checkStamp);
+
+        try {
+          const resp = await fetch(RULES_FEED_URL + "?t=" + Date.now(), { cache: "no-store" });
+          if (resp.ok) {
+            const payload = await resp.json();
+            const incomingList = Array.isArray(payload) ? payload : (payload && payload.rules);
+            if (Array.isArray(incomingList) && incomingList.length > 0) {
+              const prevFp = localStorage.getItem(STORAGE_PREFIX + "fingerprint") || computeRulesFingerprint(rulesData);
+              const nextFp = computeRulesFingerprint(incomingList);
+              if (nextFp !== prevFp) {
+                const prevMap = new Map(rulesData.map(function (r) { return [r.id, JSON.stringify([r.title, r.detail])]; }));
+                incomingList.forEach(function (item) {
+                  const key = JSON.stringify([item.title, item.detail]);
+                  const changed = prevMap.get(item.id) !== key;
+                  applyIncomingRuleUpdate(item, changed);
+                });
+              }
+            }
+          }
+        } catch (e) {}
+        renderAll();
+      };
+
+      document.getElementById("sync-now-btn")?.addEventListener("click", syncExternalRulesFeed);
+
+      document.getElementById("push-rule-update-btn")?.addEventListener("click", function () {
+        const sample = SIMULATED_ADOBE_UPDATES[rulesData.length % SIMULATED_ADOBE_UPDATES.length];
+        applyIncomingRuleUpdate(
+          {
+            id: sample.id + "-" + Date.now(),
+            title: sample.title,
+            detail: sample.detail,
+            updatedAt: formatNowDateTime(new Date())
+          },
+          true
+        );
+      });
+
+      bellBtn?.addEventListener("click", function (e) {
+        e.stopPropagation();
+        popover?.classList.toggle("open");
+      });
+
+      document.getElementById("mark-read-btn")?.addEventListener("click", function () {
+        notificationsData = notificationsData.map(function (n) {
+          return Object.assign({}, n, { unread: false });
+        });
+        saveState();
+        renderAll();
+      });
+
+      document.getElementById("close-toast-btn")?.addEventListener("click", function () {
+        toastEl?.classList.remove("show");
+      });
+
+      document.addEventListener("click", function (e) {
+        if (popover && popover.classList.contains("open") && !popover.contains(e.target) && e.target !== bellBtn) {
+          popover.classList.remove("open");
+        }
+      });
+
+      if (!localStorage.getItem(STORAGE_PREFIX + "fingerprint")) {
+        saveState();
+      }
+      renderAll();
+      syncExternalRulesFeed();
+      setInterval(syncExternalRulesFeed, AUTO_SYNC_INTERVAL_MS);
+
+      // 6. Channel videos
+      const CHANNEL_VIDEOS = [
+        { id: "mr2wFFXPWSA", title: "Adobe Stock Contributor Benefits (Sinhala)" },
+        { id: "BCFoEtlk-oQ", title: "AI Icon Sheets Tips for Adobe Stock" },
+        { id: "bUpCrZDR-Ak", title: "Google Flow AI Assets & Adobe Stock Guide" },
+        { id: "XA-nKhCpV1Y", title: "First Adobe Stock Withdrawal Proof" },
+        { id: "5reXv88v9Jc", title: "Adobe Stock Beginner Course — Tax Form" },
+        { id: "Xb_kCaYweOA", title: "Adobe Stock Contributor Monthly Update" }
+      ];
+
+      const videoListWrap = document.getElementById("stock-video-list");
+      const playerWrap = document.getElementById("yt-player-frame-wrap");
+
+      const playVideoInSite = function (video) {
+        if (!playerWrap || !video || !video.id) return;
+        const embedUrl =
+          "https://www.youtube.com/embed/" +
+          encodeURIComponent(video.id) +
+          "?autoplay=1&rel=0";
+
+        playerWrap.innerHTML =
+          '<iframe ' +
+          'src="' + embedUrl + '" ' +
+          'title="' + video.title.replace(/"/g, "&quot;") + '" ' +
+          'style="width:100%;height:100%;border:0;" ' +
+          'allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" ' +
+          'allowfullscreen' +
+          '></iframe>';
+      };
+
+      if (videoListWrap) {
+        CHANNEL_VIDEOS.forEach(function (vid) {
+          const row = document.createElement("div");
+          row.className = "video-item-row";
+
+          const playBtn = document.createElement("button");
+          playBtn.type = "button";
+          playBtn.className = "btn-pill-dark";
+          playBtn.style.flex = "1 1 200px";
+          playBtn.style.justifyContent = "flex-start";
+          playBtn.style.textAlign = "left";
+          playBtn.style.borderRadius = "12px";
+          playBtn.textContent = "▶ Play Here: " + vid.title;
+          playBtn.addEventListener("click", function () {
+            playVideoInSite(vid);
+          });
+
+          const ytLink = document.createElement("a");
+          ytLink.href = "https://www.youtube.com/watch?v=" + encodeURIComponent(vid.id);
+          ytLink.target = "_blank";
+          ytLink.rel = "noopener noreferrer";
+          ytLink.className = "btn-ghost";
+          ytLink.style.border = "1px solid var(--border)";
+          ytLink.style.borderRadius = "12px";
+          ytLink.textContent = "YouTube ↗";
+
+          row.appendChild(playBtn);
+          row.appendChild(ytLink);
+          videoListWrap.appendChild(row);
+        });
+      }
+
+      document.getElementById("drive-ext-btn")?.addEventListener("click", function (e) {
+        e.preventDefault();
+        window.open(DRIVE_EXT_URL, "_blank", "noopener,noreferrer");
+      });
+
+      // 7. AI Bot & BYOK
+      const DEFAULT_MODELS = {
+        gemini: "gemini-3.5-flash-lite",
+        openai: "gpt-4o-mini",
+        groq: "llama-3.3-70b-versatile",
+        openrouter: "openrouter/free",
+        custom: "gpt-4o-mini"
+      };
+      const chatHistory = [];
+      const providerSelect = document.getElementById("ai-provider-select");
+      const customBaseUrlWrap = document.getElementById("custom-base-url-wrap");
+      const customBaseUrlInput = document.getElementById("custom-base-url-input");
+      const modelNameInput = document.getElementById("model-name-input");
+      const keyInput = document.getElementById("user-api-key-input");
+      const keyPill = document.getElementById("key-status-pill");
+      const keyNote = document.getElementById("key-feedback-note");
+      const chatInputEl = document.getElementById("ai-chat-input");
+
+      const goToAiBotSection = function (e) {
+        if (e) e.preventDefault();
+        const botCard = document.getElementById("chatbot-card");
+        if (!botCard) return;
+        botCard.scrollIntoView({ behavior: "smooth", block: "start" });
+        setTimeout(function () {
+          const provider = providerSelect?.value || "gemini";
+          const savedKey = (localStorage.getItem(STORAGE_PREFIX + "key_" + provider) || "").trim();
+          if (!savedKey && keyInput) {
+            keyInput.focus({ preventScroll: true });
+          } else if (chatInputEl) {
+            chatInputEl.focus({ preventScroll: true });
+          }
+        }, 350);
+      };
+
+      document.getElementById("use-ai-bot-btn")?.addEventListener("click", goToAiBotSection);
+      document.getElementById("hero-use-ai-bot-btn")?.addEventListener("click", goToAiBotSection);
+
+      const getProviderKey = function (provider) {
+        return (localStorage.getItem(STORAGE_PREFIX + "key_" + provider) || "").trim();
+      };
+
+      const setProviderKey = function (provider, key) {
+        if (key) {
+          localStorage.setItem(STORAGE_PREFIX + "key_" + provider, key);
+        } else {
+          localStorage.removeItem(STORAGE_PREFIX + "key_" + provider);
+        }
+      };
+
+      const sanitizeModel = function (provider, rawModel) {
+        const cleaned = (rawModel || "").trim().replace(/^models\//, "");
+        if (provider === "gemini" && (!cleaned || cleaned === "gemini-2.5-flash" || cleaned === "gemini-1.5-flash")) {
+          return DEFAULT_MODELS.gemini;
+        }
+        return cleaned || DEFAULT_MODELS[provider] || "";
+      };
+
+      const getProviderModel = function (provider) {
+        const saved = (localStorage.getItem(STORAGE_PREFIX + "model_" + provider) || "").trim();
+        return sanitizeModel(provider, saved);
+      };
+
+      const syncProviderUI = function () {
+        const provider = providerSelect?.value || "gemini";
+        localStorage.setItem(STORAGE_PREFIX + "last_provider", provider);
+        if (customBaseUrlWrap) {
+          customBaseUrlWrap.style.display = provider === "custom" ? "block" : "none";
+        }
+        if (keyInput) {
+          keyInput.value = getProviderKey(provider);
+        }
+        const activeModel = getProviderModel(provider);
+        if (modelNameInput) {
+          modelNameInput.value = activeModel;
+          modelNameInput.placeholder = DEFAULT_MODELS[provider] || "model-name";
+        }
+        if (customBaseUrlInput) {
+          customBaseUrlInput.value = localStorage.getItem(STORAGE_PREFIX + "custom_url") || "";
+        }
+        const saved = getProviderKey(provider);
+        if (keyPill) {
+          keyPill.textContent = saved ? (provider.toUpperCase() + " • " + activeModel) : "API Key Required";
+        }
+        if (keyNote) {
+          keyNote.textContent = saved
+            ? ("Ready (" + activeModel + ") — using your " + provider.toUpperCase() + " API key.")
+            : ("Paste your " + provider.toUpperCase() + " API key and click Save Key to chat.");
+        }
+      };
+
+      const lastProvider = localStorage.getItem(STORAGE_PREFIX + "last_provider");
+      if (lastProvider && providerSelect) {
+        providerSelect.value = lastProvider;
+      }
+      providerSelect?.addEventListener("change", syncProviderUI);
+      syncProviderUI();
+
+      document.getElementById("save-key-btn")?.addEventListener("click", function () {
+        const provider = providerSelect?.value || "gemini";
+        const val = (keyInput?.value || "").trim();
+        const modelVal = sanitizeModel(provider, modelNameInput?.value || "");
+        if (modelVal) {
+          localStorage.setItem(STORAGE_PREFIX + "model_" + provider, modelVal);
+        }
+        if (provider === "custom") {
+          localStorage.setItem(STORAGE_PREFIX + "custom_url", (customBaseUrlInput?.value || "").trim());
+        }
+        if (!val) {
+          if (keyNote) keyNote.textContent = "Model saved. Enter an API key to chat.";
+          syncProviderUI();
+          return;
+        }
+        setProviderKey(provider, val);
+        syncProviderUI();
+      });
+
+      document.getElementById("clear-key-btn")?.addEventListener("click", function () {
+        const provider = providerSelect?.value || "gemini";
+        setProviderKey(provider, "");
+        if (keyInput) keyInput.value = "";
+        syncProviderUI();
+      });
+
+      const copyText = function (txt, btn) {
+        navigator.clipboard?.writeText(txt).catch(function () {
+          const ta = document.createElement("textarea");
+          ta.value = txt;
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand("copy");
+          document.body.removeChild(ta);
+        });
+        if (btn) {
+          const orig = btn.textContent;
+          btn.textContent = "Copied!";
+          setTimeout(function () { btn.textContent = orig; }, 1400);
+        }
+      };
+
+      const appendMessage = function (role, text) {
+        const box = document.getElementById("ai-chat-box");
+        if (!box) return null;
+        const msg = document.createElement("div");
+        msg.className = "chat-msg " + role;
+
+        const contentSpan = document.createElement("div");
+        contentSpan.textContent = text;
+        msg.appendChild(contentSpan);
+
+        if (role === "bot") {
+          const titleMatch = text.match(/TITLE:\s*(.+)/i);
+          const kwMatch = text.match(/KEYWORDS:\s*([\s\S]+)/i);
+          const bar = document.createElement("div");
+          bar.className = "copy-bar";
+
+          if (titleMatch && titleMatch[1]) {
+            const tBtn = document.createElement("button");
+            tBtn.type = "button";
+            tBtn.className = "mini-copy-btn";
+            tBtn.textContent = "Copy Title";
+            tBtn.onclick = function () { copyText(titleMatch[1].trim(), tBtn); };
+            bar.appendChild(tBtn);
+          }
+
+          if (kwMatch && kwMatch[1]) {
+            const kBtn = document.createElement("button");
+            kBtn.type = "button";
+            kBtn.className = "mini-copy-btn";
+            kBtn.textContent = "Copy Keywords";
+            kBtn.onclick = function () { copyText(kwMatch[1].trim(), kBtn); };
+            bar.appendChild(kBtn);
+          }
+
+          const allBtn = document.createElement("button");
+          allBtn.type = "button";
+          allBtn.className = "mini-copy-btn";
+          allBtn.textContent = "Copy Reply";
+          allBtn.onclick = function () { copyText(text, allBtn); };
+          bar.appendChild(allBtn);
+
+          msg.appendChild(bar);
+        }
+
+        box.appendChild(msg);
+        box.scrollTop = box.scrollHeight;
+        return contentSpan;
+      };
+
+      const getSystemPrompt = function (focusMode) {
+        return (
+          "You are a helpful AI assistant similar to ChatGPT and Gemini for Smart Wallet SL (" + CHANNEL_URL + "), specializing in digital creativity and Adobe Stock SEO. " +
+          "Selected focus: " + focusMode + ". " +
+          "Respond naturally in the user's language. Whenever the user asks for an Adobe Stock title or keywords, provide:\n" +
+          "TITLE: <clear, accurate English title under 150 characters>\n" +
+          "KEYWORDS: <49 unique single-word English keywords separated by commas>"
+        );
+      };
+
+      const extractTextFromAnyGeminiPayload = function (data) {
+        if (!data || typeof data !== "object") return "";
+        if (typeof data.output_text === "string" && data.output_text.trim()) {
+          return data.output_text.trim();
+        }
+        if (Array.isArray(data.outputs)) {
+          const collected = [];
+          for (const item of data.outputs) {
+            if (!item || typeof item !== "object") continue;
+            if (typeof item.text === "string" && item.text.trim()) {
+              collected.push(item.text.trim());
+            }
+            if (Array.isArray(item.content)) {
+              for (const part of item.content) {
+                if (part && typeof part.text === "string" && part.text.trim()) {
+                  collected.push(part.text.trim());
+                }
+              }
+            }
+            if (item.message && Array.isArray(item.message.content)) {
+              for (const part of item.message.content) {
+                if (part && typeof part.text === "string" && part.text.trim()) {
+                  collected.push(part.text.trim());
+                }
+              }
+            }
+          }
+          if (collected.length > 0) return collected.join("\n\n").trim();
+        }
+        if (Array.isArray(data.candidates)) {
+          const parts = data.candidates[0]?.content?.parts || [];
+          const text = parts
+            .filter(function (p) { return p && typeof p.text === "string" && !p.thought; })
+            .map(function (p) { return p.text; })
+            .join("")
+            .trim();
+          if (text) return text;
+        }
+        return "";
+      };
+
+      const callGemini = async function (apiKey, modelName, focusMode, promptText) {
+        const cleanModel = sanitizeModel("gemini", modelName);
+        const historyText = chatHistory.slice(-6).map(function (m) {
+          return (m.role === "assistant" ? "Assistant" : "User") + ": " + m.content;
+        }).join("\n");
+
+        const fullPrompt =
+          getSystemPrompt(focusMode) +
+          (historyText ? "\n\nConversation:\n" + historyText : "") +
+          "\n\nUser: " + promptText;
+
+        const interactionsUrl = "https://generativelanguage.googleapis.com/v1beta/interactions";
+        const res = await fetch(interactionsUrl, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "x-goog-api-key": apiKey
+          },
+          body: JSON.stringify({
+            model: cleanModel,
+            input: fullPrompt
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error((data && data.error && data.error.message) || ("HTTP " + res.status));
+        }
+
+        const parsed = extractTextFromAnyGeminiPayload(data);
+        if (parsed) return parsed;
+
+        const genUrl =
+          "https://generativelanguage.googleapis.com/v1beta/models/" +
+          encodeURIComponent(cleanModel) +
+          ":generateContent?key=" +
+          encodeURIComponent(apiKey);
+
+        const contents = chatHistory.slice(-6).map(function (m) {
+          return {
+            role: m.role === "assistant" ? "model" : "user",
+            parts: [{ text: m.content }]
+          };
+        });
+        contents.push({ role: "user", parts: [{ text: promptText }] });
+
+        const genRes = await fetch(genUrl, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            systemInstruction: { parts: [{ text: getSystemPrompt(focusMode) }] },
+            contents: contents
+          })
+        });
+
+        const genData = await genRes.json();
+        if (!genRes.ok) {
+          throw new Error((genData && genData.error && genData.error.message) || ("HTTP " + genRes.status));
+        }
+
+        const genText = extractTextFromAnyGeminiPayload(genData);
+        return genText || "No response text returned.";
+      };
+
+      const callOpenAICompatible = async function (provider, apiKey, modelName, focusMode, promptText) {
+        let endpoint = "https://api.openai.com/v1/chat/completions";
+        let model = sanitizeModel(provider, modelName);
+
+        if (provider === "groq") {
+          endpoint = "https://api.groq.com/openai/v1/chat/completions";
+        } else if (provider === "openrouter") {
+          endpoint = "https://openrouter.ai/api/v1/chat/completions";
+        } else if (provider === "custom") {
+          endpoint = ((customBaseUrlInput?.value || localStorage.getItem(STORAGE_PREFIX + "custom_url")) || "").trim();
+          if (!endpoint || !model) {
+            throw new Error("Custom Base URL සහ Model Name දෙකම ඇතුළත් කරන්න.");
+          }
+        }
+
+        const messages = [
+          { role: "system", content: getSystemPrompt(focusMode) },
+          ...chatHistory.slice(-6).map(function (m) {
+            return { role: m.role, content: m.content };
+          }),
+          { role: "user", content: promptText }
+        ];
+
+        const headers = {
+          "Content-Type": "application/json",
+          "Authorization": "Bearer " + apiKey
+        };
+
+        if (provider === "openrouter") {
+          headers["HTTP-Referer"] = window.location.origin;
+        }
+
+        const res = await fetch(endpoint, {
+          method: "POST",
+          headers: headers,
+          body: JSON.stringify({
+            model: model,
+            messages: messages
+          })
+        });
+
+        const data = await res.json();
+        if (!res.ok) {
+          throw new Error((data && data.error && data.error.message) || ("HTTP " + res.status));
+        }
+
+        return (data?.choices?.[0]?.message?.content || "").trim() || "No response text returned.";
+      };
+
+      const chatForm = document.getElementById("ai-chat-form");
+      const sendBtn = document.getElementById("ai-send-btn");
+
+      chatForm?.addEventListener("submit", async function (e) {
+        e.preventDefault();
+        const promptText = (chatInputEl?.value || "").trim();
+        if (!promptText) return;
+
+        const provider = providerSelect?.value || "gemini";
+        const focusMode = document.getElementById("asset-type-select")?.value || "General Assistant & Adobe Stock";
+        const modelName = sanitizeModel(provider, modelNameInput?.value || getProviderModel(provider));
+        const activeKey = ((keyInput?.value || getProviderKey(provider)) || "").trim();
+
+        if (!activeKey) {
+          appendMessage(
+            "bot",
+            "කරුණාකර මුලින්ම ඔබේ " + provider.toUpperCase() + " API key එක ඇතුළත් කර 'Save Key' click කරන්න."
+          );
+          keyInput?.focus();
+          return;
+        }
+
+        appendMessage("user", promptText);
+        if (chatInputEl) chatInputEl.value = "";
+
+        const thinkingSpan = appendMessage("bot", "Thinking...");
+        if (sendBtn) sendBtn.disabled = true;
+
+        try {
+          const reply =
+            provider === "gemini"
+              ? await callGemini(activeKey, modelName, focusMode, promptText)
+              : await callOpenAICompatible(provider, activeKey, modelName, focusMode, promptText);
+
+          if (thinkingSpan && thinkingSpan.parentElement) {
+            thinkingSpan.parentElement.remove();
+          }
+          appendMessage("bot", reply);
+          chatHistory.push({ role: "user", content: promptText });
+          chatHistory.push({ role: "assistant", content: reply });
+        } catch (err) {
+          if (thinkingSpan) {
+            thinkingSpan.textContent = "API Error (" + provider.toUpperCase() + "): " + err.message;
+          }
+        } finally {
+          if (sendBtn) sendBtn.disabled = false;
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
