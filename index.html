@@ -902,7 +902,7 @@
       <section class="hero">
         <span class="badge-pill">Smart Wallet SL • @smartwalletsl0</span>
         <h1 class="hero-title" id="hero-title">Adobe Stock Contributor Help Hub</h1>
-        <p class="hero-subtitle" id="hero-subtitle">Replicate + Google Flow mix image generator with 2K/4K/8K upscale &amp; JPG/PNG/WEBP export, Dual-Mode Upscaler, guidelines auto-sync, channel videos, AI bot, and STOCKIFY-AI.</p>
+        <p class="hero-subtitle" id="hero-subtitle">Replicate + Google Flow / Gemini image studio with polling, layered visual rendering, 2K/4K/8K upscale &amp; JPG/PNG/WEBP export, Dual-Mode AI Upscaler, guidelines auto-sync, channel videos, AI bot, and STOCKIFY-AI.</p>
 
         <div class="hero-cta-row">
           <a href="#flow-replicate-studio-card" class="btn-pill-light" id="hero-generator-cta">Flow + Replicate Generator</a>
@@ -968,20 +968,20 @@
 
         <div class="mid-label" id="mid-generator-label">Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)</div>
 
-        <!-- Replicate + Google Flow Mix Image Generator -->
+        <!-- Replicate + Google Flow / Gemini Mix Image Generator -->
         <div class="bento-card" id="flow-replicate-studio-card">
           <div class="card-header-only">
             <span class="card-title-only">Flow + Replicate High-Quality Image Studio</span>
-            <span class="status-pill" id="studio-engine-pill">Flow Presets + Replicate / Local</span>
+            <span class="status-pill" id="studio-engine-pill">Flow Presets + Replicate / Gemini</span>
           </div>
           <div class="card-body-box">
             <div class="grid-3">
               <div>
                 <label class="field-label" for="studio-engine-select">Generation Engine</label>
                 <select class="select-dark" id="studio-engine-select">
-                  <option value="hybrid-local">Flow + Replicate Studio (Instant &amp; Free)</option>
-                  <option value="replicate">Replicate API (High-Res AI Model)</option>
+                  <option value="replicate">Replicate API (Polling + AI Models)</option>
                   <option value="gemini-image">Google Gemini Image Model</option>
+                  <option value="hybrid-local">Flow Layered Studio (Offline Preview)</option>
                 </select>
               </div>
               <div>
@@ -1013,17 +1013,17 @@
                   id="studio-model-input"
                   type="text"
                   value="black-forest-labs/flux-schnell"
-                  placeholder="black-forest-labs/flux-schnell"
+                  placeholder="black-forest-labs/flux-schnell or gemini-2.5-flash-image"
                 />
               </div>
               <div>
-                <label class="field-label" for="studio-api-key-input">API Key (Replicate / Gemini — Optional for Local)</label>
+                <label class="field-label" for="studio-api-key-input">API Key (Replicate / Gemini)</label>
                 <div class="key-row">
                   <input
                     class="input-dark"
                     id="studio-api-key-input"
                     type="password"
-                    placeholder="r8_... or AIza... (optional for instant studio)"
+                    placeholder="r8_... or AIza... (or use Flow Layered Studio)"
                     autocomplete="off"
                   />
                   <button class="btn-pill-light" id="save-studio-key-btn" type="button">Save</button>
@@ -1083,28 +1083,29 @@
           </div>
         </div>
 
-        <div class="mid-label" id="mid-section-label">Dual-Mode Image Upscaler (Free 2K/4K/8K &amp; Universal Upscale API Keys)</div>
+        <div class="mid-label" id="mid-section-label">Dual-Mode AI Image Upscaler (Real AI Super-Res APIs + 2K/4K/8K Enhancement)</div>
 
         <div class="bento-card" id="upscaler-card">
           <div class="card-header-only">
             <span class="card-title-only">Smart Image Upscaler (2K • 4K • 8K UHD)</span>
-            <span class="status-pill" id="upscale-mode-badge">Option 1: Free Instant</span>
+            <span class="status-pill" id="upscale-mode-badge">Option 2: Real AI Upscale API</span>
           </div>
           <div class="card-body-box">
             <div class="mode-switch-row" role="tablist" aria-label="Upscaler Mode">
-              <button type="button" class="mode-tab-btn active" id="mode-free-btn" data-mode="free">
-                ⚡ Option 1: Free Instant Upscale (No Key)
+              <button type="button" class="mode-tab-btn" id="mode-free-btn" data-mode="free">
+                ⚡ Option 1: Fast Local Enhancement (No Key)
               </button>
-              <button type="button" class="mode-tab-btn" id="mode-api-btn" data-mode="api">
-                🔑 Option 2: Any Upscale API Key + Key File Upload
+              <button type="button" class="mode-tab-btn active" id="mode-api-btn" data-mode="api">
+                🔑 Option 2: Real AI Upscale API (Replicate / HF / ClipDrop)
               </button>
             </div>
 
-            <div class="api-upscale-panel" id="api-upscale-panel">
+            <div class="api-upscale-panel show" id="api-upscale-panel">
               <div class="grid-2">
                 <div>
                   <label class="field-label" for="upscale-api-provider">Upscale API Format / Provider</label>
                   <select class="select-dark" id="upscale-api-provider">
+                    <option value="replicate" selected>Replicate Real-ESRGAN / AI Upscaler</option>
                     <option value="huggingface">Hugging Face Inference (Bearer Key)</option>
                     <option value="clipdrop">ClipDrop Upscale API (x-api-key)</option>
                     <option value="custom">Any Custom / Third-Party Upscale API</option>
@@ -1125,8 +1126,8 @@
                     class="input-dark"
                     id="upscale-hf-model"
                     type="text"
-                    value="caidas/swin2SR-classical-sr-x4-64"
-                    placeholder="caidas/swin2SR-classical-sr-x4-64"
+                    value="nightmareai/real-esrgan"
+                    placeholder="nightmareai/real-esrgan"
                   />
                 </div>
                 <div>
@@ -1155,7 +1156,7 @@
                     class="input-dark"
                     id="upscale-api-key-input"
                     type="password"
-                    placeholder="Paste any upscale API key (hf_..., cd_..., etc.)..."
+                    placeholder="Paste upscale API key (r8_..., hf_..., cd_...)..."
                     autocomplete="off"
                   />
                   <button class="btn-pill-light" id="save-upscale-key-btn" type="button">Add / Save Key</button>
@@ -1218,7 +1219,7 @@
             </div>
 
             <div class="action-row" id="upscale-actions" style="display: none; justify-content: center; margin-top: 8px;">
-              <button class="btn-pill-light" id="start-upscale-btn" type="button">Enhance &amp; Upscale Now</button>
+              <button class="btn-pill-light" id="start-upscale-btn" type="button">Upscale with Selected API Key</button>
               <a class="btn-pill-dark" id="download-upscaled-btn" style="display: none;">Download Upscaled Image ↓</a>
             </div>
           </div>
@@ -1410,7 +1411,7 @@
     (function () {
       const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v11_";
+      const STORAGE_PREFIX = "stock_hub_bot_v12_";
 
       const RULES_FEED_URL = "./rules-feed.json";
       const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
@@ -1445,7 +1446,7 @@
           searchPlaceholder: "Search rules, videos, generator, upscaler...",
           channelLink: "Smart Wallet SL Channel ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Replicate + Google Flow mix image generator with 2K/4K/8K upscale & JPG/PNG/WEBP export, Dual-Mode Upscaler, guidelines auto-sync, channel videos, AI bot, සහ STOCKIFY-AI.",
+          heroSubtitle: "Replicate + Google Flow / Gemini image studio with polling, layered visual rendering, 2K/4K/8K upscale & JPG/PNG/WEBP export, Dual-Mode AI Upscaler, guidelines auto-sync, channel videos, AI bot, සහ STOCKIFY-AI.",
           heroGeneratorCta: "Flow + Replicate Generator",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroBotCta: "Open AI Bot",
@@ -1453,7 +1454,7 @@
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
           midGeneratorLabel: "Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)",
-          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & Universal Upscale API Keys)",
+          midSectionLabel: "Dual-Mode AI Image Upscaler (Real AI Super-Res APIs + 2K/4K/8K Enhancement)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "ආයුබෝවන්! මම ඔබේ AI Bot. ChatGPT හෝ Gemini වගේ ඕනෑම ප්‍රශ්නයක් අහන්න, නැත්නම් Adobe Stock Title & 49 Keywords ඉල්ලන්න. API key එක Save කරලා start කරන්න!",
           chatPlaceholder: "ඕනෑම ප්‍රශ්නයක් අහන්න හෝ Title & 49 keywords ඉල්ලන්න...",
@@ -1469,7 +1470,7 @@
           searchPlaceholder: "Search rules, videos, generator, upscaler...",
           channelLink: "Smart Wallet SL Channel ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Replicate + Google Flow mix image generator with 2K/4K/8K upscale & JPG/PNG/WEBP export, Dual-Mode Upscaler, guidelines auto-sync, channel videos, AI bot, and STOCKIFY-AI.",
+          heroSubtitle: "Replicate + Google Flow / Gemini image studio with polling, layered visual rendering, 2K/4K/8K upscale & JPG/PNG/WEBP export, Dual-Mode AI Upscaler, guidelines auto-sync, channel videos, AI bot, and STOCKIFY-AI.",
           heroGeneratorCta: "Flow + Replicate Generator",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroBotCta: "Open AI Bot",
@@ -1477,7 +1478,7 @@
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
           midGeneratorLabel: "Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)",
-          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & Universal Upscale API Keys)",
+          midSectionLabel: "Dual-Mode AI Image Upscaler (Real AI Super-Res APIs + 2K/4K/8K Enhancement)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "Welcome! I am your AI Bot. Ask anything like ChatGPT or Gemini, or request an Adobe Stock Title & 49 Keywords. Save your API key to start!",
           chatPlaceholder: "Ask anything or request Title & 49 keywords...",
@@ -1493,7 +1494,7 @@
           searchPlaceholder: "விதிகள், காணொளி, Generator, Upscaler தேடுக...",
           channelLink: "Smart Wallet SL சேனல் ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Replicate + Google Flow mix image generator (2K/4K/8K upscale & JPG/PNG/WEBP), Dual-Mode Upscaler, நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
+          heroSubtitle: "Replicate + Google Flow / Gemini image studio (2K/4K/8K upscale & JPG/PNG/WEBP), Dual-Mode AI Upscaler, நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
           heroGeneratorCta: "Flow + Replicate Generator",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroBotCta: "Open AI Bot",
@@ -1501,7 +1502,7 @@
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
           midGeneratorLabel: "Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)",
-          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & Universal Upscale API Keys)",
+          midSectionLabel: "Dual-Mode AI Image Upscaler (Real AI Super-Res APIs + 2K/4K/8K Enhancement)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "வணக்கம்! நான் உங்கள் AI Bot. ChatGPT அல்லது Gemini போல கேள்விகள் கேட்கலாம் அல்லது Adobe Stock Title & 49 Keywords கேட்கலாம்.",
           chatPlaceholder: "கேள்வி கேளுங்கள் அல்லது Title & 49 keywords கேளுங்கள்...",
@@ -1607,14 +1608,63 @@
         const ctx = canvas.getContext("2d");
 
         ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = sharpMode ? "medium" : "high";
+        ctx.imageSmoothingQuality = "high";
         ctx.drawImage(sourceImg, 0, 0, targetW, targetH);
 
-        const quality = mimeType === "image/png" ? undefined : 0.94;
+        if (sharpMode && targetW * targetH <= 16 * 1024 * 1024) {
+          const imgData = ctx.getImageData(0, 0, targetW, targetH);
+          const d = imgData.data;
+          const copy = new Uint8ClampedArray(d);
+          const w = targetW;
+          const h = targetH;
+          for (let y = 1; y < h - 1; y++) {
+            const row = y * w * 4;
+            for (let x = 1; x < w - 1; x++) {
+              const idx = row + x * 4;
+              for (let c = 0; c < 3; c++) {
+                const center = copy[idx + c];
+                const neighborsAvg =
+                  (copy[idx - 4 + c] + copy[idx + 4 + c] + copy[idx - w * 4 + c] + copy[idx + w * 4 + c]) * 0.25;
+                const sharpened = center + 0.45 * (center - neighborsAvg);
+                d[idx + c] = Math.max(0, Math.min(255, sharpened));
+              }
+            }
+          }
+          ctx.putImageData(imgData, 0, 0);
+        }
+
+        const quality = mimeType === "image/png" ? undefined : 0.95;
         return canvas.toDataURL(mimeType, quality);
       };
 
-      // 4A. Replicate + Google Flow Mix Image Studio
+      const blobToDataUrl = function (blob) {
+        return new Promise(function (resolve, reject) {
+          const fr = new FileReader();
+          fr.onload = function () { resolve(fr.result); };
+          fr.onerror = function () { reject(new Error("Failed to read image data.")); };
+          fr.readAsDataURL(blob);
+        });
+      };
+
+      const fetchUrlAsDataUrl = async function (url) {
+        if (url.startsWith("data:")) return url;
+        const resp = await fetch(url);
+        if (!resp.ok) throw new Error("Failed to download output asset (" + resp.status + ")");
+        const blob = await resp.blob();
+        return await blobToDataUrl(blob);
+      };
+
+      // Deterministic pseudo-random helper for rich layered studio compositions
+      const hashSeed = function (str) {
+        let h = 2166136261;
+        for (let i = 0; i < str.length; i++) {
+          h ^= str.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return (h >>> 0) / 4294967295;
+      };
+
+      // 4A. Replicate + Google Flow / Gemini Mix Image Studio
       const studioEngineSelect = document.getElementById("studio-engine-select");
       const flowPresetSelect = document.getElementById("flow-preset-select");
       const studioAspectSelect = document.getElementById("studio-aspect-select");
@@ -1642,22 +1692,29 @@
       let currentStudioH = 1024;
 
       const FLOW_PRESET_PROMPTS = {
-        "flow-cinematic": "cinematic dramatic rim lighting, ultra detailed depth, high contrast editorial visual",
-        "flow-chrome": "liquid chrome sculpture, smooth metallic reflections, glossy studio aesthetic, clean composition",
-        "flow-vector": "crisp vector illustration aesthetic, balanced geometry, vibrant harmonious palette, clean edges",
-        "flow-minimal": "fluid mesh gradient and abstract marble waves, smooth transitions, modern commercial design",
-        "flow-photo": "commercial studio photography, sharp focus, natural lighting, high dynamic range"
+        "flow-cinematic": "cinematic dramatic rim lighting, ultra detailed depth, high contrast editorial visual, 8k photorealistic",
+        "flow-chrome": "liquid chrome sculpture, smooth metallic reflections, glossy studio aesthetic, clean composition, sharp highlights",
+        "flow-vector": "crisp vector illustration aesthetic, balanced geometry, vibrant harmonious palette, clean edges, scalable design",
+        "flow-minimal": "fluid mesh gradient and abstract marble waves, smooth transitions, modern commercial design, high aesthetic",
+        "flow-photo": "commercial studio photography, sharp focus, natural lighting, high dynamic range, clean backdrop"
       };
 
       const syncStudioKeyInput = function () {
-        const eng = studioEngineSelect?.value || "hybrid-local";
+        const eng = studioEngineSelect?.value || "replicate";
         const saved = (localStorage.getItem(STORAGE_PREFIX + "studio_key_" + eng) || "").trim();
         if (studioApiKeyInput) studioApiKeyInput.value = saved;
+        if (studioModelInput) {
+          if (eng === "replicate" && (!studioModelInput.value || studioModelInput.value.startsWith("gemini-"))) {
+            studioModelInput.value = "black-forest-labs/flux-schnell";
+          } else if (eng === "gemini-image" && !studioModelInput.value.startsWith("gemini-")) {
+            studioModelInput.value = "gemini-2.5-flash-image";
+          }
+        }
         if (studioEnginePill) {
           studioEnginePill.textContent =
             eng === "replicate"
-              ? "Replicate + Flow Presets"
-              : (eng === "gemini-image" ? "Gemini + Flow Presets" : "Flow Studio Instant");
+              ? "Replicate (Polling) + Flow Presets"
+              : (eng === "gemini-image" ? "Gemini Image + Flow Presets" : "Flow Layered Studio");
         }
       };
 
@@ -1665,7 +1722,7 @@
       syncStudioKeyInput();
 
       saveStudioKeyBtn?.addEventListener("click", function () {
-        const eng = studioEngineSelect?.value || "hybrid-local";
+        const eng = studioEngineSelect?.value || "replicate";
         const val = (studioApiKeyInput?.value || "").trim();
         if (val) {
           localStorage.setItem(STORAGE_PREFIX + "studio_key_" + eng, val);
@@ -1687,75 +1744,160 @@
         return { w: 1024, h: 1024 };
       };
 
-      const generateFlowHybridCanvas = function (promptText, presetId, aspectStr) {
+      const generateFlowLayeredCanvas = function (promptText, presetId, aspectStr) {
         const dims = getAspectDims(aspectStr);
         const canvas = document.createElement("canvas");
         canvas.width = dims.w;
         canvas.height = dims.h;
         const ctx = canvas.getContext("2d");
+        const seedA = hashSeed(promptText + ":" + presetId);
+        const seedB = hashSeed(presetId + ":" + promptText);
 
-        const grad = ctx.createLinearGradient(0, 0, dims.w, dims.h);
+        const baseGrad = ctx.createLinearGradient(0, 0, dims.w, dims.h);
         if (presetId === "flow-chrome") {
-          grad.addColorStop(0, "#090d16");
-          grad.addColorStop(0.5, "#1e293b");
-          grad.addColorStop(1, "#3b82f6");
+          baseGrad.addColorStop(0, "#070b12");
+          baseGrad.addColorStop(0.5, "#162032");
+          baseGrad.addColorStop(1, "#0f172a");
         } else if (presetId === "flow-minimal") {
-          grad.addColorStop(0, "#1e1b4b");
-          grad.addColorStop(0.5, "#6d28d9");
-          grad.addColorStop(1, "#ec4899");
+          baseGrad.addColorStop(0, "#171438");
+          baseGrad.addColorStop(0.55, "#3b1d6e");
+          baseGrad.addColorStop(1, "#1e1b4b");
         } else if (presetId === "flow-vector") {
-          grad.addColorStop(0, "#0f172a");
-          grad.addColorStop(0.5, "#0284c7");
-          grad.addColorStop(1, "#38bdf8");
+          baseGrad.addColorStop(0, "#0b1324");
+          baseGrad.addColorStop(0.55, "#112240");
+          baseGrad.addColorStop(1, "#091526");
         } else {
-          grad.addColorStop(0, "#0b0f19");
-          grad.addColorStop(0.55, "#1d4ed8");
-          grad.addColorStop(1, "#9333ea");
+          baseGrad.addColorStop(0, "#090d16");
+          baseGrad.addColorStop(0.5, "#172554");
+          baseGrad.addColorStop(1, "#2e1065");
         }
-        ctx.fillStyle = grad;
+        ctx.fillStyle = baseGrad;
         ctx.fillRect(0, 0, dims.w, dims.h);
 
-        // Flow-style luminous waves & geometric rings
-        for (let i = 0; i < 6; i++) {
+        // Layered soft ambient glows
+        const glowCount = 4;
+        for (let g = 0; g < glowCount; g++) {
+          const gx = dims.w * (0.2 + ((seedA * 7 + g * 0.27) % 0.65));
+          const gy = dims.h * (0.2 + ((seedB * 5 + g * 0.31) % 0.65));
+          const gr = Math.max(dims.w, dims.h) * (0.24 + g * 0.06);
+          const rg = ctx.createRadialGradient(gx, gy, gr * 0.05, gx, gy, gr);
+          const hue = Math.round(((seedA * 360 + g * 68) % 360));
+          rg.addColorStop(0, "hsla(" + hue + ", 88%, 64%, 0.34)");
+          rg.addColorStop(0.6, "hsla(" + ((hue + 45) % 360) + ", 82%, 52%, 0.12)");
+          rg.addColorStop(1, "rgba(0,0,0,0)");
+          ctx.fillStyle = rg;
+          ctx.fillRect(0, 0, dims.w, dims.h);
+        }
+
+        // Multi-ribbon sculptural waves
+        const ribbonTotal = presetId === "flow-vector" ? 5 : 9;
+        for (let i = 0; i < ribbonTotal; i++) {
+          const t = i / Math.max(1, ribbonTotal - 1);
+          const yStart = dims.h * (0.18 + t * 0.64);
+          const amp = dims.h * (0.06 + 0.08 * Math.sin(seedA * 12 + i));
           ctx.beginPath();
-          const baseY = dims.h * (0.2 + i * 0.12);
-          ctx.moveTo(0, baseY);
-          const cp1x = dims.w * 0.33;
-          const cp1y = baseY - (i % 2 === 0 ? 110 : -110);
-          const cp2x = dims.w * 0.66;
-          const cp2y = baseY + (i % 2 === 0 ? 110 : -110);
-          ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, dims.w, baseY);
-          ctx.strokeStyle = i % 2 === 0 ? "rgba(255,255,255,0.22)" : "rgba(147,197,253,0.24)";
-          ctx.lineWidth = Math.max(2, dims.w / 320);
+          ctx.moveTo(0, yStart);
+          ctx.bezierCurveTo(
+            dims.w * (0.25 + 0.1 * seedA),
+            yStart - amp,
+            dims.w * (0.72 - 0.1 * seedB),
+            yStart + amp,
+            dims.w,
+            yStart + (seedA - 0.5) * dims.h * 0.1
+          );
+          const strokeGrad = ctx.createLinearGradient(0, yStart - amp, dims.w, yStart + amp);
+          if (presetId === "flow-chrome") {
+            strokeGrad.addColorStop(0, "rgba(226,232,240,0.18)");
+            strokeGrad.addColorStop(0.5, "rgba(255,255,255,0.72)");
+            strokeGrad.addColorStop(1, "rgba(125,211,252,0.22)");
+          } else {
+            const h1 = Math.round((seedA * 360 + i * 28) % 360);
+            strokeGrad.addColorStop(0, "hsla(" + h1 + ", 90%, 70%, 0.25)");
+            strokeGrad.addColorStop(0.5, "hsla(" + ((h1 + 50) % 360) + ", 92%, 75%, 0.55)");
+            strokeGrad.addColorStop(1, "hsla(" + ((h1 + 100) % 360) + ", 85%, 65%, 0.22)");
+          }
+          ctx.strokeStyle = strokeGrad;
+          ctx.lineWidth = Math.max(2, (dims.w / 260) * (1 + (i % 3) * 0.45));
           ctx.stroke();
         }
 
-        const cx = dims.w * 0.5;
-        const cy = dims.h * 0.48;
-        const radius = Math.min(dims.w, dims.h) * 0.22;
-        const orbGrad = ctx.createRadialGradient(
-          cx - radius * 0.3,
-          cy - radius * 0.3,
-          radius * 0.1,
-          cx,
-          cy,
-          radius
-        );
-        orbGrad.addColorStop(0, "rgba(255,255,255,0.92)");
-        orbGrad.addColorStop(0.45, "rgba(147,197,253,0.55)");
-        orbGrad.addColorStop(1, "rgba(59,130,246,0.08)");
+        // Focal metallic / glass form with specular highlight
+        const cx = dims.w * (0.46 + seedA * 0.08);
+        const cy = dims.h * (0.45 + seedB * 0.08);
+        const r = Math.min(dims.w, dims.h) * (presetId === "flow-vector" ? 0.19 : 0.23);
+
+        ctx.save();
         ctx.beginPath();
-        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
-        ctx.fillStyle = orbGrad;
+        ctx.arc(cx, cy, r, 0, Math.PI * 2);
+        const formGrad = ctx.createLinearGradient(cx - r, cy - r, cx + r, cy + r);
+        if (presetId === "flow-chrome") {
+          formGrad.addColorStop(0, "#ffffff");
+          formGrad.addColorStop(0.28, "#94a3b8");
+          formGrad.addColorStop(0.52, "#f8fafc");
+          formGrad.addColorStop(0.78, "#334155");
+          formGrad.addColorStop(1, "#e2e8f0");
+        } else {
+          formGrad.addColorStop(0, "rgba(255,255,255,0.85)");
+          formGrad.addColorStop(0.45, "rgba(99,102,241,0.55)");
+          formGrad.addColorStop(1, "rgba(14,165,233,0.25)");
+        }
+        ctx.fillStyle = formGrad;
         ctx.fill();
 
-        const cleanLabel = (promptText || "Google Flow + Replicate Studio").slice(0, 72);
-        ctx.fillStyle = "rgba(255,255,255,0.88)";
-        ctx.font = "600 " + Math.max(16, Math.round(dims.w / 46)) + "px Inter, sans-serif";
-        ctx.textAlign = "center";
-        ctx.fillText(cleanLabel, cx, dims.h - Math.max(28, dims.h * 0.06));
+        // Specular arc highlight
+        ctx.beginPath();
+        ctx.arc(cx - r * 0.18, cy - r * 0.18, r * 0.68, Math.PI * 1.1, Math.PI * 1.65);
+        ctx.strokeStyle = "rgba(255,255,255,0.75)";
+        ctx.lineWidth = Math.max(2, r * 0.055);
+        ctx.lineCap = "round";
+        ctx.stroke();
+        ctx.restore();
 
         return canvas.toDataURL("image/png");
+      };
+
+      const pollReplicatePrediction = async function (pollUrl, apiKey, onTick) {
+        const maxAttempts = 45;
+        for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+          const resp = await fetch(pollUrl, {
+            method: "GET",
+            headers: {
+              "Authorization": "Bearer " + apiKey,
+              "Content-Type": "application/json"
+            }
+          });
+          const data = await resp.json();
+          if (!resp.ok) {
+            throw new Error((data && (data.detail || data.error)) || ("Polling HTTP " + resp.status));
+          }
+          const status = data?.status;
+          if (onTick) onTick(status, attempt, maxAttempts);
+
+          if (status === "succeeded") {
+            return data?.output;
+          }
+          if (status === "failed" || status === "canceled" || status === "aborted") {
+            throw new Error(data?.error || ("Replicate prediction " + status));
+          }
+          await new Promise(function (r) { setTimeout(r, 1500); });
+        }
+        throw new Error("Replicate prediction timed out while polling.");
+      };
+
+      const extractFirstOutputUrl = function (outputVal) {
+        if (typeof outputVal === "string" && outputVal.trim()) {
+          return outputVal.trim();
+        }
+        if (Array.isArray(outputVal)) {
+          for (const item of outputVal) {
+            if (typeof item === "string" && item.trim()) return item.trim();
+            if (item && typeof item.url === "string") return item.url.trim();
+          }
+        }
+        if (outputVal && typeof outputVal === "object" && typeof outputVal.url === "string") {
+          return outputVal.url.trim();
+        }
+        return "";
       };
 
       const callReplicateImage = async function (apiKey, modelSlug, enhancedPrompt, aspectStr) {
@@ -1783,29 +1925,78 @@
           headers: {
             "Authorization": "Bearer " + apiKey,
             "Content-Type": "application/json",
-            "Prefer": "wait"
+            "Prefer": "wait=15"
           },
           body: JSON.stringify(payload)
         });
 
-        const data = await resp.json();
+        let data = await resp.json();
         if (!resp.ok) {
           throw new Error((data && (data.detail || data.error)) || ("HTTP " + resp.status));
         }
 
-        const out = data?.output;
-        const firstUrl = Array.isArray(out) ? out[0] : out;
-        if (typeof firstUrl === "string" && firstUrl.startsWith("http")) {
-          const imgResp = await fetch(firstUrl);
-          const blob = await imgResp.blob();
-          return await new Promise(function (resolve, reject) {
-            const fr = new FileReader();
-            fr.onload = function () { resolve(fr.result); };
-            fr.onerror = function () { reject(new Error("Failed to read generated image.")); };
-            fr.readAsDataURL(blob);
+        let outputVal = data?.output;
+        const pollUrl = data?.urls?.get;
+        if (!outputVal && pollUrl && (data?.status === "starting" || data?.status === "processing")) {
+          outputVal = await pollReplicatePrediction(pollUrl, apiKey, function (st, att, maxA) {
+            const pct = Math.min(92, 35 + Math.round((att / maxA) * 55));
+            if (studioProgressFill) studioProgressFill.style.width = pct + "%";
+            if (studioStatusNote) studioStatusNote.textContent = "Replicate status: " + st + " (" + att + "/" + maxA + ")...";
           });
         }
-        throw new Error("Replicate returned status: " + (data?.status || "unknown") + ". Try again or check model.");
+
+        const assetUrl = extractFirstOutputUrl(outputVal);
+        if (!assetUrl) {
+          throw new Error("No image URL returned by Replicate.");
+        }
+        return await fetchUrlAsDataUrl(assetUrl);
+      };
+
+      const callGeminiImage = async function (apiKey, modelName, enhancedPrompt, aspectStr) {
+        const cleanModel = (modelName || "gemini-2.5-flash-image").trim().replace(/^models\//, "");
+        const endpoint =
+          "https://generativelanguage.googleapis.com/v1beta/models/" +
+          encodeURIComponent(cleanModel) +
+          ":generateContent?key=" +
+          encodeURIComponent(apiKey);
+
+        const body = {
+          contents: [
+            {
+              parts: [{ text: enhancedPrompt }]
+            }
+          ],
+          generationConfig: {
+            responseModalities: ["IMAGE", "TEXT"],
+            imageConfig: {
+              aspectRatio: aspectStr
+            }
+          }
+        };
+
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(body)
+        });
+
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error((data && data.error && data.error.message) || ("Gemini HTTP " + resp.status));
+        }
+
+        const candidates = Array.isArray(data?.candidates) ? data.candidates : [];
+        for (const cand of candidates) {
+          const parts = cand?.content?.parts || [];
+          for (const part of parts) {
+            const inline = part?.inlineData || part?.inline_data;
+            if (inline && typeof inline.data === "string" && inline.data.trim()) {
+              const mime = inline.mimeType || inline.mime_type || "image/png";
+              return "data:" + mime + ";base64," + inline.data.trim();
+            }
+          }
+        }
+        throw new Error("Gemini did not return an inline image. Verify your image model supports image output.");
       };
 
       const setStudioResultFromDataUrl = function (dataUrl, labelInfo) {
@@ -1832,7 +2023,7 @@
           return;
         }
 
-        const engine = studioEngineSelect?.value || "hybrid-local";
+        const engine = studioEngineSelect?.value || "replicate";
         const presetId = flowPresetSelect?.value || "flow-cinematic";
         const aspectStr = studioAspectSelect?.value || "1:1";
         const presetAddon = FLOW_PRESET_PROMPTS[presetId] || "";
@@ -1840,7 +2031,7 @@
 
         if (studioProgressWrap) {
           studioProgressWrap.style.display = "block";
-          studioProgressFill.style.width = "30%";
+          studioProgressFill.style.width = "25%";
         }
         if (generateStudioBtn) generateStudioBtn.disabled = true;
         if (studioStatusNote) studioStatusNote.textContent = "Generating image...";
@@ -1852,16 +2043,28 @@
               (studioApiKeyInput?.value || localStorage.getItem(STORAGE_PREFIX + "studio_key_replicate")) || ""
             ).trim();
             if (!key) {
-              throw new Error("Replicate API key එකක් ඇතුළත් කරන්න (නැත්නම් Flow Studio Instant තෝරන්න).");
+              throw new Error("Replicate API key එකක් ඇතුළත් කරන්න (නැත්නම් Flow Layered Studio තෝරන්න).");
             }
-            if (studioProgressFill) studioProgressFill.style.width = "65%";
+            if (studioProgressFill) studioProgressFill.style.width = "40%";
             dataUrl = await callReplicateImage(key, studioModelInput?.value || "", combinedPrompt, aspectStr);
             setStudioResultFromDataUrl(dataUrl, "Replicate + Flow Mix");
+          } else if (engine === "gemini-image") {
+            const key = (
+              (studioApiKeyInput?.value ||
+                localStorage.getItem(STORAGE_PREFIX + "studio_key_gemini-image") ||
+                localStorage.getItem(STORAGE_PREFIX + "key_gemini")) || ""
+            ).trim();
+            if (!key) {
+              throw new Error("Gemini API key එකක් ඇතුළත් කරන්න (නැත්නම් Flow Layered Studio තෝරන්න).");
+            }
+            if (studioProgressFill) studioProgressFill.style.width = "55%";
+            dataUrl = await callGeminiImage(key, studioModelInput?.value || "", combinedPrompt, aspectStr);
+            setStudioResultFromDataUrl(dataUrl, "Gemini + Flow Mix");
           } else {
             await new Promise(function (r) { setTimeout(r, 180); });
             if (studioProgressFill) studioProgressFill.style.width = "75%";
-            dataUrl = generateFlowHybridCanvas(basePrompt, presetId, aspectStr);
-            setStudioResultFromDataUrl(dataUrl, "Flow + Replicate Mix Studio");
+            dataUrl = generateFlowLayeredCanvas(basePrompt, presetId, aspectStr);
+            setStudioResultFromDataUrl(dataUrl, "Flow Layered Studio");
           }
 
           if (studioUpscaleTier) studioUpscaleTier.value = "BASE";
@@ -1890,7 +2093,7 @@
           dims.width,
           dims.height,
           mime,
-          false
+          true
         );
 
         currentStudioDataUrl = scaledUrl;
@@ -1923,7 +2126,7 @@
           dims.width,
           dims.height,
           mime,
-          false
+          true
         );
 
         const a = document.createElement("a");
@@ -1935,7 +2138,7 @@
       });
 
       // 4B. Dual-Mode AI Image Upscaler + Universal API Key Pool + File Upload
-      let upscaleMode = "free";
+      let upscaleMode = "api";
       let loadedImage = null;
       let loadedFile = null;
 
@@ -1995,7 +2198,7 @@
         const entry = {
           label: (label || (provider || "API") + " Key") + " (" + maskKey(trimmedKey) + ")",
           key: trimmedKey,
-          provider: provider || (upscaleProviderSelect?.value || "huggingface")
+          provider: provider || (upscaleProviderSelect?.value || "replicate")
         };
         if (existingIdx >= 0) {
           pool[existingIdx] = entry;
@@ -2030,9 +2233,16 @@
       };
 
       const syncUpscaleProviderUI = function () {
-        const prov = upscaleProviderSelect?.value || "huggingface";
+        const prov = upscaleProviderSelect?.value || "replicate";
         if (upscaleCustomUrlWrap) {
           upscaleCustomUrlWrap.style.display = prov === "custom" ? "block" : "none";
+        }
+        if (upscaleHfModelInput) {
+          if (prov === "replicate" && upscaleHfModelInput.value.includes("swin2SR")) {
+            upscaleHfModelInput.value = "nightmareai/real-esrgan";
+          } else if (prov === "huggingface" && upscaleHfModelInput.value.includes("real-esrgan")) {
+            upscaleHfModelInput.value = "caidas/swin2SR-classical-sr-x4-64";
+          }
         }
         const currentVal = (upscaleApiKeyInput?.value || "").trim();
         refreshKeyPoolDropdown(currentVal);
@@ -2040,26 +2250,26 @@
           const poolCount = loadKeyPool().length;
           upscaleKeyNote.textContent =
             (currentVal ? ("Active key ready (" + maskKey(currentVal) + "). ") : "") +
-            "Pool has " + poolCount + " key(s). You can paste any upscale key or upload .json / .txt / .csv.";
+            "Pool has " + poolCount + " key(s). Paste any upscale API key or upload .json / .txt / .csv.";
         }
       };
 
       const setUpscaleMode = function (mode) {
-        upscaleMode = mode === "api" ? "api" : "free";
+        upscaleMode = mode === "free" ? "free" : "api";
         modeFreeBtn?.classList.toggle("active", upscaleMode === "free");
         modeApiBtn?.classList.toggle("active", upscaleMode === "api");
         apiUpscalePanel?.classList.toggle("show", upscaleMode === "api");
         if (modeBadge) {
           modeBadge.textContent =
             upscaleMode === "free"
-              ? "Option 1: Free Instant"
-              : "Option 2: Any Upscale API Key";
+              ? "Option 1: Fast Local"
+              : "Option 2: Real AI Upscale API";
         }
         if (startBtn) {
           startBtn.textContent =
             upscaleMode === "free"
-              ? "Enhance & Upscale Now (Free)"
-              : "Upscale with Selected API Key";
+              ? "Enhance & Upscale Now (Local)"
+              : "Upscale with Selected AI API Key";
         }
         syncUpscaleProviderUI();
       };
@@ -2077,7 +2287,7 @@
       });
 
       document.getElementById("save-upscale-key-btn")?.addEventListener("click", function () {
-        const prov = upscaleProviderSelect?.value || "huggingface";
+        const prov = upscaleProviderSelect?.value || "replicate";
         const val = (upscaleApiKeyInput?.value || "").trim();
         if (!val) {
           if (upscaleKeyNote) upscaleKeyNote.textContent = "Please paste an API key first.";
@@ -2148,7 +2358,7 @@
         const reader = new FileReader();
         reader.onload = function (ev) {
           const items = extractKeysFromContent(ev.target?.result || "");
-          const prov = upscaleProviderSelect?.value || "huggingface";
+          const prov = upscaleProviderSelect?.value || "replicate";
           let firstKey = "";
           items.forEach(function (it, idx) {
             addKeyToPool(f.name + " • " + it.name, it.key, prov);
@@ -2169,7 +2379,7 @@
         reader.readAsText(f);
       });
 
-      setUpscaleMode("free");
+      setUpscaleMode("api");
 
       const resetUpscaler = function () {
         loadedImage = null;
@@ -2291,8 +2501,60 @@
         throw new Error("API response did not contain a valid image.");
       };
 
+      const runReplicateUpscale = async function (key, modelSlug, fileDataUrl, tier) {
+        const cleanModel = (modelSlug || "nightmareai/real-esrgan").trim().replace(/^\/+|\/+$/g, "");
+        const parts = cleanModel.split(":");
+        const modelPath = parts[0];
+        const versionHash = parts[1];
+        const scaleVal = tier === "8K" ? 4 : (tier === "4K" ? 4 : 2);
+
+        const url = versionHash
+          ? "https://api.replicate.com/v1/predictions"
+          : ("https://api.replicate.com/v1/models/" + modelPath + "/predictions");
+
+        const payload = {
+          input: {
+            image: fileDataUrl,
+            scale: scaleVal
+          }
+        };
+        if (versionHash) {
+          payload.version = versionHash;
+        }
+
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + key,
+            "Content-Type": "application/json",
+            "Prefer": "wait=15"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error((data && (data.detail || data.error)) || ("Replicate HTTP " + resp.status));
+        }
+
+        let outputVal = data?.output;
+        if (!outputVal && data?.urls?.get && (data?.status === "starting" || data?.status === "processing")) {
+          outputVal = await pollReplicatePrediction(data.urls.get, key, function (st, att, maxA) {
+            const pct = Math.min(90, 35 + Math.round((att / maxA) * 55));
+            if (progressFill) progressFill.style.width = pct + "%";
+            if (statusNote) statusNote.textContent = "Replicate upscaling: " + st + " (" + att + "/" + maxA + ")...";
+          });
+        }
+
+        const outUrl = extractFirstOutputUrl(outputVal);
+        if (!outUrl) {
+          throw new Error("Replicate upscaler returned no output image.");
+        }
+        return await fetchUrlAsDataUrl(outUrl);
+      };
+
       const runApiUpscale = async function (tier, filterMode) {
-        const prov = upscaleProviderSelect?.value || "huggingface";
+        const prov = upscaleProviderSelect?.value || "replicate";
         const key = (
           (upscaleApiKeyInput?.value || upscaleSavedKeysSelect?.value || "")
         ).trim();
@@ -2302,6 +2564,23 @@
         }
         if (!loadedFile) {
           throw new Error("කරුණාකර image file එකක් upload කරන්න.");
+        }
+
+        if (prov === "replicate") {
+          const dataUrl = await blobToDataUrl(loadedFile);
+          const upscaledDataUrl = await runReplicateUpscale(key, upscaleHfModelInput?.value || "", dataUrl, tier);
+          await new Promise(function (resolve, reject) {
+            const aiImg = new Image();
+            aiImg.onload = function () {
+              renderImageToResult(aiImg, tier, filterMode, "Replicate AI Upscale");
+              resolve();
+            };
+            aiImg.onerror = function () {
+              reject(new Error("Could not render upscaled image from Replicate output."));
+            };
+            aiImg.src = upscaledDataUrl;
+          });
+          return;
         }
 
         let endpoint = "";
@@ -2385,14 +2664,14 @@
 
         try {
           if (upscaleMode === "api") {
-            if (statusNote) statusNote.textContent = "Upscaling with your API key...";
-            if (progressFill) progressFill.style.width = "60%";
+            if (statusNote) statusNote.textContent = "Upscaling with your AI API key...";
+            if (progressFill) progressFill.style.width = "50%";
             await runApiUpscale(tier, mode);
           } else {
-            if (statusNote) statusNote.textContent = "Upscaling to " + tier + " (Free Instant)...";
+            if (statusNote) statusNote.textContent = "Enhancing & upscaling to " + tier + " (Local)...";
             await new Promise(function (r) { setTimeout(r, 150); });
             if (progressFill) progressFill.style.width = "70%";
-            renderImageToResult(loadedImage, tier, mode, "Free Canvas");
+            renderImageToResult(loadedImage, tier, mode, "Local Enhanced");
           }
         } catch (e) {
           if (statusNote) statusNote.textContent = "Upscale Error: " + e.message;
