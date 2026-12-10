@@ -3,80 +3,64 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#0b0c0e" />
-  <title>Adobe Stock Contributor Help Hub — Smart Wallet SL</title>
-  <script>
-    (function () {
-      if ("serviceWorker" in navigator) {
-        navigator.serviceWorker.getRegistrations().then(function (regs) {
-          for (var i = 0; i < regs.length; i++) {
-            regs[i].unregister();
-          }
-        });
-      }
-      if (window.caches && caches.keys) {
-        caches.keys().then(function (names) {
-          for (var i = 0; i < names.length; i++) {
-            caches.delete(names[i]);
-          }
-        });
-      }
-    })();
-  </script>
+  <title>Smart Wallet SL — Adobe Stock Contributor Help Hub</title>
   <style>
-    :root {
-      --bg: #0b0c0e;
-      --surface: rgba(20, 22, 27, 0.92);
-      --surface-2: rgba(30, 34, 42, 0.96);
-      --popover-bg: #14171f;
-      --toast-bg: #151923;
-      --chat-bg: rgba(10, 12, 16, 0.78);
-      --item-bg: rgba(255, 255, 255, 0.03);
-      --border: rgba(255, 255, 255, 0.11);
-      --text: #f3f5f8;
-      --muted: #9aa2b1;
-      --accent: #ffffff;
-      --accent-text: #0b0c0e;
-      --danger: #ef4444;
-      --link-accent: #93c5fd;
-      --ambient-opacity: 0.22;
+    :root[data-theme="dark"] {
+      --bg-page: #06080f;
+      --bg-surface: #0b0f19;
+      --bg-card: #101624;
+      --bg-card-elev: #151d30;
+      --bg-input: #0a0f1a;
+      --bg-pill-light: #f3f5f9;
+      --text-pill-light: #0b0f19;
+      --bg-pill-dark: #192236;
+      --text-primary: #f4f7fb;
+      --text-secondary: #c5cedd;
+      --text-muted: #8a96ad;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --accent: #38bdf8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
     }
 
-    html[data-theme="light"] {
-      --bg: #f4f6fa;
-      --surface: rgba(255, 255, 255, 0.94);
-      --surface-2: rgba(238, 242, 248, 0.98);
-      --popover-bg: #ffffff;
-      --toast-bg: #ffffff;
-      --chat-bg: #f8fafc;
-      --item-bg: rgba(15, 23, 42, 0.03);
-      --border: rgba(15, 23, 42, 0.12);
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0f172a;
-      --accent-text: #ffffff;
-      --danger: #dc2626;
-      --link-accent: #2563eb;
-      --ambient-opacity: 0.12;
+    :root[data-theme="light"] {
+      --bg-page: #f3f6fb;
+      --bg-surface: #ffffff;
+      --bg-card: #ffffff;
+      --bg-card-elev: #eef2f8;
+      --bg-input: #f8fafc;
+      --bg-pill-light: #0f172a;
+      --text-pill-light: #ffffff;
+      --bg-pill-dark: #e2e8f0;
+      --text-primary: #0f172a;
+      --text-secondary: #334155;
+      --text-muted: #64748b;
+      --border: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --accent: #0284c7;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --success: #16a34a;
+      --warning: #d97706;
+      --shadow: 0 12px 28px rgba(15, 23, 42, 0.08);
     }
 
     * {
       box-sizing: border-box;
-      margin: 0;
-      padding: 0;
     }
 
     html {
       scroll-behavior: smooth;
     }
 
-    html, body {
-      background: var(--bg);
-      color: var(--text);
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    body {
+      margin: 0;
+      font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-primary);
       line-height: 1.5;
-      min-height: 100vh;
-      overflow-x: hidden;
       transition: background-color 0.2s ease, color 0.2s ease;
     }
 
@@ -85,203 +69,178 @@
       text-decoration: none;
     }
 
-    .ambient-left,
-    .ambient-right {
-      position: fixed;
-      width: 420px;
-      height: 420px;
-      border-radius: 50%;
-      filter: blur(130px);
-      pointer-events: none;
-      z-index: 0;
-      opacity: var(--ambient-opacity);
-    }
-
-    .ambient-left {
-      top: -120px;
-      left: -120px;
-      background: #3b82f6;
-    }
-
-    .ambient-right {
-      bottom: -140px;
-      right: -120px;
-      background: #8b5cf6;
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-radius: 6px;
+      background: var(--bg-pill-dark);
     }
 
     .page-shell {
-      position: relative;
-      z-index: 1;
-      max-width: 1180px;
+      max-width: 1240px;
       margin: 0 auto;
-      padding: 20px 18px 48px;
+      padding: 18px 18px 48px;
     }
 
-    .topbar {
-      position: relative;
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 10px;
+      z-index: 50;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      flex-wrap: wrap;
       padding: 12px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
       border-radius: 18px;
-      z-index: 20;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(12px);
     }
 
-    .brand {
+    .brand-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 800;
+      font-size: 13px;
+      border: 1px solid var(--border-strong);
+    }
+
+    .brand-title {
       font-weight: 700;
       font-size: 15px;
     }
 
     .nav-links {
       display: flex;
-      gap: 14px;
       flex-wrap: wrap;
-      color: var(--muted);
-      font-size: 13px;
-    }
-
-    .nav-links a:hover {
-      color: var(--text);
-    }
-
-    .header-search-wrap {
-      display: flex;
       align-items: center;
       gap: 6px;
-      flex: 1 1 200px;
-      max-width: 260px;
     }
 
-    .header-search-input {
-      width: 100%;
-      padding: 8px 12px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
+    .nav-link {
+      padding: 6px 10px;
+      border-radius: 10px;
       font-size: 12.5px;
-      font-family: inherit;
+      color: var(--text-secondary);
+      transition: background 0.15s ease, color 0.15s ease;
     }
 
-    .nav-actions {
+    .nav-link:hover {
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+    }
+
+    .header-controls {
       display: flex;
-      gap: 8px;
-      align-items: center;
       flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .search-input {
+      height: 34px;
+      min-width: 180px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent);
     }
 
     .lang-group {
       display: inline-flex;
       border: 1px solid var(--border);
       border-radius: 999px;
-      background: var(--surface-2);
       padding: 2px;
-      gap: 2px;
+      background: var(--bg-input);
     }
 
     .lang-btn {
       border: 0;
       background: transparent;
-      color: var(--muted);
+      color: var(--text-secondary);
       font-size: 11.5px;
-      font-weight: 700;
-      padding: 5px 9px;
+      font-weight: 600;
+      padding: 4px 8px;
       border-radius: 999px;
       cursor: pointer;
     }
 
     .lang-btn.active {
       background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .btn-ghost,
-    .btn-pill-dark,
-    .btn-pill-light,
-    .card-btn,
-    .mini-copy-btn,
-    .bell-btn,
-    .theme-btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      cursor: pointer;
-      border: 1px solid var(--border);
-      transition: 0.18s ease;
+      color: #ffffff;
     }
 
     .btn-ghost {
-      padding: 8px 13px;
-      background: transparent;
-      color: var(--muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
     }
 
     .btn-ghost:hover {
-      color: var(--text);
-      background: rgba(128, 128, 128, 0.08);
+      border-color: var(--border-strong);
     }
 
-    .btn-pill-dark,
-    .theme-btn {
-      padding: 8px 14px;
-      background: var(--surface-2);
-      color: var(--text);
-    }
-
-    .btn-pill-dark:hover,
-    .theme-btn:hover {
-      border-color: rgba(128, 128, 128, 0.35);
-    }
-
-    .btn-pill-light {
-      padding: 9px 16px;
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: transparent;
-    }
-
-    .btn-pill-light:hover {
-      opacity: 0.92;
-    }
-
-    .mini-copy-btn {
-      padding: 5px 11px;
-      font-size: 11px;
-      background: rgba(128, 128, 128, 0.14);
-      color: var(--text);
-    }
-
-    .mini-copy-btn:hover {
-      background: rgba(128, 128, 128, 0.24);
+    /* Notification Bell & Popover */
+    .notif-wrap {
+      position: relative;
     }
 
     .bell-btn {
       position: relative;
-      width: 36px;
-      height: 36px;
-      padding: 0;
-      background: var(--surface-2);
-      color: var(--text);
-      font-size: 15px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-elev);
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 14px;
     }
 
-    .bell-badge {
+    .notif-badge {
       position: absolute;
       top: -4px;
       right: -4px;
-      min-width: 18px;
-      height: 18px;
-      padding: 0 5px;
+      min-width: 17px;
+      height: 17px;
+      padding: 0 4px;
       border-radius: 999px;
-      background: var(--danger);
+      background: #ef4444;
       color: #ffffff;
       font-size: 10px;
       font-weight: 700;
@@ -290,114 +249,185 @@
       justify-content: center;
     }
 
-    .bell-badge.has-unread {
+    .notif-badge.has-unread {
       display: inline-flex;
     }
 
     .notif-popover {
-      position: absolute;
-      top: calc(100% + 10px);
-      right: 16px;
-      width: min(390px, calc(100vw - 36px));
-      background: var(--popover-bg);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
       display: none;
-      flex-direction: column;
-      gap: 10px;
-      z-index: 50;
+      position: absolute;
+      right: 0;
+      top: 42px;
+      width: 340px;
+      max-width: 90vw;
+      max-height: 400px;
+      overflow-y: auto;
+      padding: 14px;
+      border-radius: 16px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-strong);
+      box-shadow: var(--shadow);
+      z-index: 80;
     }
 
     .notif-popover.open {
+      display: block;
+    }
+
+    .notif-popover-header {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
     }
 
     .notif-item {
-      padding: 10px;
-      border-radius: 12px;
-      background: var(--item-bg);
+      padding: 9px 10px;
+      border-radius: 10px;
+      background: var(--bg-card-elev);
       border: 1px solid var(--border);
-      display: flex;
-      flex-direction: column;
-      gap: 4px;
+      margin-bottom: 8px;
+      font-size: 12px;
     }
 
     .notif-item.unread {
-      border-color: rgba(59, 130, 246, 0.6);
-      background: rgba(59, 130, 246, 0.1);
+      border-left: 3px solid var(--accent);
     }
 
     .notif-meta {
-      font-size: 11px;
-      color: var(--link-accent);
-      font-weight: 600;
+      font-size: 10.5px;
+      color: var(--text-muted);
+      margin-bottom: 3px;
     }
 
+    /* Live Toast */
     .live-toast {
       position: fixed;
       right: 18px;
       bottom: 18px;
-      width: min(380px, calc(100vw - 36px));
-      background: var(--toast-bg);
-      border: 1px solid rgba(59, 130, 246, 0.65);
-      border-radius: 16px;
-      padding: 14px;
-      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.35);
-      z-index: 60;
+      width: 340px;
+      max-width: calc(100vw - 36px);
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: var(--bg-card);
+      border: 1px solid var(--accent);
+      box-shadow: var(--shadow);
+      z-index: 90;
       display: none;
-      flex-direction: column;
-      gap: 6px;
     }
 
     .live-toast.show {
+      display: block;
+    }
+
+    .toast-top {
       display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 4px;
     }
 
-    .hero {
-      text-align: center;
-      padding: 42px 12px 28px;
-      max-width: 780px;
-      margin: 0 auto;
+    .toast-close {
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 14px;
     }
 
-    .badge-pill {
-      display: inline-block;
-      padding: 6px 14px;
-      border-radius: 999px;
-      background: var(--surface-2);
-      color: var(--muted);
+    /* Hero */
+    .hero-card {
+      margin-top: 18px;
+      padding: 24px;
+      border-radius: 22px;
+      background: var(--bg-card);
       border: 1px solid var(--border);
-      font-size: 12px;
-      margin-bottom: 14px;
+      box-shadow: var(--shadow);
     }
 
     .hero-title {
-      font-size: clamp(28px, 5vw, 46px);
-      line-height: 1.12;
+      margin: 0 0 8px;
+      font-size: clamp(22px, 3vw, 30px);
       font-weight: 800;
       letter-spacing: -0.02em;
-      margin-bottom: 12px;
     }
 
     .hero-subtitle {
-      color: var(--muted);
-      font-size: 15px;
-      margin-bottom: 20px;
+      margin: 0 0 18px;
+      color: var(--text-secondary);
+      max-width: 920px;
+      font-size: 14px;
     }
 
     .hero-cta-row {
       display: flex;
-      gap: 12px;
-      justify-content: center;
       flex-wrap: wrap;
+      gap: 10px;
     }
 
-    .bento-section {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
+    /* Buttons & Pills */
+    .btn-pill-light {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 0;
+      background: var(--bg-pill-light);
+      color: var(--text-pill-light);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-pill-dark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      height: 36px;
+      padding: 0 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-pill-dark);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-pill-light:disabled,
+    .btn-pill-dark:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid var(--border);
+    }
+
+    /* Section labels & layout */
+    .mid-label {
+      margin: 24px 0 10px;
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
     }
 
     .bento-top-row,
@@ -415,228 +445,276 @@
     }
 
     .bento-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 20px;
       padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-      scroll-margin-top: 24px;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
     }
 
     .bento-card.search-hit {
-      border-color: #3b82f6;
-      box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.28);
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px var(--accent-soft), var(--shadow);
     }
 
     .card-header-only {
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      flex-wrap: wrap;
+      margin-bottom: 14px;
     }
 
     .card-title-only {
-      font-weight: 700;
       font-size: 15px;
-    }
-
-    .status-pill {
-      font-size: 11px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(128, 128, 128, 0.14);
-      color: var(--muted);
-    }
-
-    .card-btn {
-      padding: 7px 14px;
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: transparent;
+      font-weight: 700;
     }
 
     .card-body-box {
       display: flex;
       flex-direction: column;
-      gap: 10px;
-    }
-
-    .muted-note {
-      color: var(--muted);
-      font-size: 12.5px;
+      gap: 12px;
     }
 
     .rule-item {
-      background: var(--item-bg);
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: var(--bg-card-elev);
       border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
       display: flex;
       flex-direction: column;
-      gap: 6px;
-    }
-
-    .rule-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .rule-time {
-      font-size: 11px;
-      color: var(--link-accent);
-    }
-
-    .rule-item strong {
+      gap: 4px;
       font-size: 13px;
     }
 
     .rule-item span {
-      color: var(--muted);
+      color: var(--text-secondary);
       font-size: 12.5px;
     }
 
-    .mid-label {
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      color: var(--muted);
-      padding-top: 6px;
+    .rule-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
     }
 
-    .field-label {
-      display: block;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    .select-dark,
-    .input-dark,
-    .textarea-dark {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: var(--surface-2);
-      color: var(--text);
-      border: 1px solid var(--border);
-      font-size: 13px;
-      font-family: inherit;
-    }
-
-    .textarea-dark {
-      min-height: 76px;
-      resize: vertical;
+    .rule-time {
+      font-size: 11px;
+      color: var(--text-muted);
+      white-space: nowrap;
     }
 
     .grid-2 {
       display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
 
     .grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
     }
 
-    @media (max-width: 680px) {
+    @media (max-width: 640px) {
+      .grid-2,
       .grid-3 {
         grid-template-columns: 1fr;
       }
     }
 
-    @media (max-width: 520px) {
-      .grid-2 {
-        grid-template-columns: 1fr;
-      }
+    .field-label {
+      display: block;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      margin-bottom: 5px;
+    }
+
+    .input-dark,
+    .select-dark {
+      width: 100%;
+      height: 36px;
+      padding: 0 11px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 12.5px;
+      outline: none;
+    }
+
+    .input-dark:focus,
+    .select-dark:focus {
+      border-color: var(--accent);
     }
 
     .key-row {
       display: flex;
       gap: 8px;
-      flex-wrap: wrap;
+      align-items: center;
     }
 
-    .key-row .input-dark {
-      flex: 1 1 180px;
-    }
-
-    .chat-box {
-      height: 310px;
-      overflow-y: auto;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      padding: 12px;
-      border-radius: 14px;
-      background: var(--chat-bg);
-      border: 1px solid var(--border);
-    }
-
-    .chat-msg {
-      padding: 10px 13px;
-      border-radius: 12px;
-      font-size: 13px;
-      line-height: 1.55;
-      white-space: pre-wrap;
-      word-break: break-word;
-    }
-
-    .chat-msg.bot {
-      background: rgba(128, 128, 128, 0.12);
-      color: var(--text);
-      align-self: flex-start;
-      max-width: 94%;
-    }
-
-    .chat-msg.user {
-      background: var(--accent);
-      color: var(--accent-text);
-      align-self: flex-end;
-      font-weight: 600;
-      max-width: 88%;
-    }
-
-    .copy-bar {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-      padding-top: 8px;
-      border-top: 1px solid var(--border);
-    }
-
-    .chat-form {
-      display: flex;
-      gap: 8px;
+    .muted-note {
+      font-size: 11.5px;
+      color: var(--text-muted);
     }
 
     .action-row {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
     }
 
-    .yt-player-box {
-      position: relative;
+    /* Mode toggle & Upscaler */
+    .mode-toggle-bar {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .mode-btn {
+      padding: 8px 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card-elev);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mode-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .api-upscale-panel {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-card-elev);
+      border: 1px solid var(--border);
+    }
+
+    .api-upscale-panel.show {
+      display: flex;
+    }
+
+    .dropzone {
+      padding: 18px;
+      border-radius: 14px;
+      border: 1.5px dashed var(--border-strong);
+      background: var(--bg-input);
+      text-align: center;
+      cursor: pointer;
+      transition: border-color 0.15s ease;
+    }
+
+    .progress-wrap {
+      display: none;
       width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-input);
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      transition: width 0.2s ease;
+    }
+
+    .preview-grid {
+      display: none;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    @media (max-width: 640px) {
+      .preview-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preview-box {
+      padding: 10px;
+      border-radius: 12px;
+      background: var(--bg-card-elev);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .preview-box img {
+      width: 100%;
+      max-height: 220px;
+      object-fit: contain;
+      border-radius: 8px;
+      background: var(--bg-input);
+    }
+
+    /* Similarity Scanner */
+    .sim-report-box {
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-card-elev);
+      border: 1px solid var(--border);
+    }
+
+    .sim-issue-item {
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      font-size: 12px;
+    }
+
+    .sim-issue-item strong {
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Videos */
+    .video-layout {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 14px;
+      align-items: start;
+    }
+
+    @media (max-width: 720px) {
+      .video-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .yt-player-wrap {
       aspect-ratio: 16 / 9;
+      width: 100%;
       border-radius: 14px;
       overflow: hidden;
-      background: var(--chat-bg);
+      background: var(--bg-input);
       border: 1px solid var(--border);
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 14px;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      padding: 12px;
       text-align: center;
     }
 
@@ -644,232 +722,163 @@
       display: flex;
       flex-direction: column;
       gap: 8px;
-      max-height: 230px;
+      max-height: 310px;
       overflow-y: auto;
     }
 
     .video-item-row {
       display: flex;
-      gap: 8px;
-      align-items: center;
       flex-wrap: wrap;
-    }
-
-    .mode-switch-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      background: var(--chat-bg);
-      padding: 5px;
-      border-radius: 14px;
-      border: 1px solid var(--border);
-    }
-
-    @media (max-width: 560px) {
-      .mode-switch-row {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .mode-tab-btn {
-      padding: 10px 12px;
-      border-radius: 10px;
-      border: 1px solid transparent;
-      background: transparent;
-      color: var(--muted);
-      font-size: 12.5px;
-      font-weight: 700;
-      cursor: pointer;
-      text-align: center;
-      transition: 0.18s ease;
-    }
-
-    .mode-tab-btn.active {
-      background: var(--accent);
-      color: var(--accent-text);
-    }
-
-    .api-upscale-panel {
-      background: var(--item-bg);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px;
-      display: none;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .api-upscale-panel.show {
-      display: flex;
-    }
-
-    .upscale-dropzone {
-      border: 2px dashed var(--border);
-      border-radius: 14px;
-      padding: 24px;
-      text-align: center;
-      cursor: pointer;
-      background: var(--surface-2);
-      transition: border-color 0.2s ease, background 0.2s ease;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .upscale-dropzone:hover {
-      border-color: #3b82f6;
-      background: rgba(59, 130, 246, 0.05);
-    }
-
-    .preview-container {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 12px;
-      margin-top: 10px;
-    }
-
-    @media (max-width: 520px) {
-      .preview-container {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .preview-box {
-      background: rgba(0, 0, 0, 0.2);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
       gap: 6px;
+      align-items: center;
     }
 
-    .preview-img {
-      max-width: 100%;
-      max-height: 180px;
-      object-fit: contain;
-      border-radius: 8px;
+    .card-btn {
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-pill-dark);
+      border: 1px solid var(--border-strong);
+      font-size: 12px;
+      font-weight: 600;
     }
 
-    .studio-canvas-wrap {
-      background: var(--chat-bg);
+    /* Chat */
+    .chat-box {
+      height: 250px;
+      overflow-y: auto;
+      padding: 12px;
+      border-radius: 14px;
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 14px;
       display: flex;
       flex-direction: column;
-      align-items: center;
       gap: 10px;
     }
 
-    .studio-preview-img {
-      max-width: 100%;
-      max-height: 360px;
-      object-fit: contain;
+    .chat-msg {
+      max-width: 88%;
+      padding: 10px 12px;
       border-radius: 12px;
+      font-size: 12.5px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .chat-msg.bot {
+      align-self: flex-start;
+      background: var(--bg-card-elev);
       border: 1px solid var(--border);
     }
 
-    .progress-bar-wrap {
-      width: 100%;
-      background: rgba(255, 255, 255, 0.1);
-      border-radius: 999px;
-      height: 6px;
-      overflow: hidden;
-      display: none;
+    .chat-msg.user {
+      align-self: flex-end;
+      background: var(--accent);
+      color: #ffffff;
     }
 
-    .progress-bar-fill {
-      width: 0%;
-      height: 100%;
-      background: #3b82f6;
-      transition: width 0.2s ease;
-    }
-
-    .site-footer {
-      margin-top: 32px;
-      padding: 20px 18px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+    .copy-bar {
       display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+
+    .mini-copy-btn {
+      padding: 3px 8px;
+      border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 11px;
+      cursor: pointer;
+    }
+
+    .chat-form {
+      display: flex;
+      gap: 8px;
+    }
+
+    /* Footer */
+    .site-footer {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-radius: 20px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      flex-wrap: wrap;
     }
 
     .social-links {
       display: flex;
-      gap: 10px;
       flex-wrap: wrap;
-      align-items: center;
+      gap: 8px;
     }
 
     .social-chip {
-      padding: 7px 13px;
+      padding: 6px 12px;
       border-radius: 999px;
-      background: var(--surface-2);
+      background: var(--bg-card-elev);
       border: 1px solid var(--border);
       font-size: 12px;
       font-weight: 600;
-      color: var(--text);
-    }
-
-    .social-chip:hover {
-      border-color: rgba(59, 130, 246, 0.55);
     }
 
     .donation-chip {
-      background: var(--accent);
-      color: var(--accent-text);
-      border-color: transparent;
+      background: var(--accent-soft);
+      border-color: var(--accent);
     }
   </style>
 </head>
 <body>
-  <div class="ambient-left"></div>
-  <div class="ambient-right"></div>
-
   <div class="page-shell">
-    <header class="topbar">
-      <a href="#" class="brand" id="brand-title">Adobe Stock Contributor Help Hub</a>
+    <header class="site-header">
+      <div class="brand-group">
+        <span class="brand-badge">SW</span>
+        <span class="brand-title">Smart Wallet SL</span>
+      </div>
 
-      <nav class="nav-links">
-        <a href="#stock-rules-card" id="nav-guidelines">Submission Guidelines</a>
-        <a href="#video-preview-card" id="nav-videos">Channel Videos</a>
-        <a href="#flow-replicate-studio-card" id="nav-generator">Flow + Replicate Studio</a>
-        <a href="#upscaler-card" id="nav-upscaler">AI Upscaler</a>
-        <a href="#chatbot-card" id="nav-bot">AI Bot</a>
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a class="nav-link" id="nav-guidelines" href="#rules-card">Guidelines</a>
+        <a class="nav-link" id="nav-videos" href="#videos-card">Videos</a>
+        <a class="nav-link" id="nav-generator" href="#flow-replicate-studio-card">Flow + Replicate Studio</a>
+        <a class="nav-link" id="nav-similarity" href="#similarity-checker-card">Similar Scan</a>
+        <a class="nav-link" id="nav-upscaler" href="#upscaler-card">AI Upscaler</a>
+        <a class="nav-link" id="nav-bot" href="#chatbot-card">AI Bot</a>
       </nav>
 
-      <div class="header-search-wrap">
+      <div class="header-controls">
         <input
-          class="header-search-input"
+          class="search-input"
           id="header-search-input"
           type="search"
           placeholder="Search rules, videos, generator, upscaler..."
-          aria-label="Search site content"
         />
-      </div>
 
-      <div class="nav-actions">
-        <div class="lang-group" role="group" aria-label="Language Switcher">
-          <button type="button" class="lang-btn active" data-lang="si">සිංහල</button>
-          <button type="button" class="lang-btn" data-lang="en">EN</button>
-          <button type="button" class="lang-btn" data-lang="ta">தமிழ்</button>
+        <div class="lang-group" role="group" aria-label="Language Selector">
+          <button class="lang-btn active" data-lang="si" type="button">සිංහල</button>
+          <button class="lang-btn" data-lang="en" type="button">EN</button>
+          <button class="lang-btn" data-lang="ta" type="button">தமிழ்</button>
         </div>
 
-        <button class="theme-btn" id="theme-toggle-btn" type="button" aria-label="Toggle Light or Dark Theme">
-          ☀️ Light
-        </button>
+        <button class="btn-ghost" id="theme-toggle-btn" type="button">☀️ Light</button>
 
-        <button class="bell-btn" id="notif-bell-btn" type="button" aria-label="Guideline Update Notifications">
-          🔔
-          <span class="bell-badge" id="notif-badge">0</span>
-        </button>
+        <div class="notif-wrap">
+          <button class="bell-btn" id="notif-bell-btn" type="button" aria-label="Guideline Notifications">
+            🔔
+            <span class="notif-badge" id="notif-badge">0</span>
+          </button>
+          <div class="notif-popover" id="notif-popover">
+            <div class="notif-popover-header">
+              <strong style="font-size: 13px;">Guideline Updates</strong>
+              <button class="mini-copy-btn" id="mark-read-btn" type="button">Mark Read</button>
+            </div>
+            <div id="notif-list-container"></div>
+          </div>
+        </div>
 
         <a
           class="btn-ghost"
@@ -879,34 +888,26 @@
           rel="noopener noreferrer"
         >Smart Wallet SL Channel ↗</a>
       </div>
-
-      <div class="notif-popover" id="notif-popover">
-        <div class="card-header-only">
-          <strong style="font-size: 13px;" id="notif-popover-title">Adobe Guideline Alerts</strong>
-          <button class="mini-copy-btn" id="mark-read-btn" type="button">Mark All Read</button>
-        </div>
-        <div id="notif-list-container" style="display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto;"></div>
-      </div>
     </header>
 
     <div class="live-toast" id="live-toast">
-      <div class="card-header-only">
-        <strong style="font-size: 13px;">🔔 Adobe Guideline Updated!</strong>
-        <button class="mini-copy-btn" id="close-toast-btn" type="button">Close</button>
+      <div class="toast-top">
+        <span id="toast-timestamp">Updated</span>
+        <button class="toast-close" id="close-toast-btn" type="button" aria-label="Close notification">✕</button>
       </div>
-      <div class="notif-meta" id="toast-timestamp"></div>
-      <div style="font-size: 12.5px;" id="toast-message"></div>
+      <div id="toast-message" style="font-size: 12px; color: var(--text-secondary);"></div>
     </div>
 
     <main>
-      <section class="hero">
-        <span class="badge-pill">Smart Wallet SL • @smartwalletsl0</span>
+      <section class="hero-card">
         <h1 class="hero-title" id="hero-title">Adobe Stock Contributor Help Hub</h1>
-        <p class="hero-subtitle" id="hero-subtitle">Replicate + Google Flow / Gemini image studio with polling, layered visual rendering, 2K/4K/8K upscale &amp; JPG/PNG/WEBP export, Dual-Mode AI Upscaler, guidelines auto-sync, channel videos, AI bot, and STOCKIFY-AI.</p>
-
+        <p class="hero-subtitle" id="hero-subtitle">
+          Replicate + Google Flow / Gemini image studio with 2K/4K/8K upscale &amp; JPG/PNG/WEBP export, Similar Content &amp; Asset Scan, Dual-Mode AI Upscaler, guidelines auto-sync, channel videos, AI bot, සහ STOCKIFY-AI.
+        </p>
         <div class="hero-cta-row">
-          <a href="#flow-replicate-studio-card" class="btn-pill-light" id="hero-generator-cta">Flow + Replicate Generator</a>
-          <a href="#upscaler-card" class="btn-pill-dark" id="hero-upscaler-cta">AI Upscaler (8K)</a>
+          <a class="btn-pill-light" id="hero-generator-cta" href="#flow-replicate-studio-card">Flow + Replicate Generator</a>
+          <a class="btn-pill-dark" id="hero-similarity-cta" href="#similarity-checker-card">Similar Content Scan</a>
+          <a class="btn-pill-dark" id="hero-upscaler-cta" href="#upscaler-card">AI Upscaler (8K)</a>
           <a class="btn-pill-dark" id="hero-use-ai-bot-btn" href="#chatbot-card">Open AI Bot</a>
           <a
             class="btn-pill-dark"
@@ -914,224 +915,265 @@
             href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
             target="_blank"
             rel="noopener noreferrer"
-          >
-            @smartwalletsl0 ↗
-          </a>
+          >@smartwalletsl0 ↗</a>
         </div>
       </section>
 
-      <section class="bento-section" id="cards-grid">
-        <div class="bento-top-row">
-          <div class="bento-card" id="stock-rules-card">
-            <div class="card-header-only">
-              <span class="card-title-only" id="rules-card-title">Account &amp; Submission Guidelines (Auto-Sync)</span>
-              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                <button class="mini-copy-btn" id="sync-now-btn" type="button">Sync Now</button>
-                <button class="card-btn" id="push-rule-update-btn" type="button">+ Test Update</button>
-              </div>
-            </div>
-            <div class="card-body-box">
-              <div class="card-header-only">
-                <span class="muted-note" id="last-sync-label"></span>
-                <a
-                  class="muted-note"
-                  style="text-decoration: underline;"
-                  href="https://helpx.adobe.com/stock/contributor/get-started/manage-your-account/account-submission-guidelines.html"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >Official Adobe Page ↗</a>
-              </div>
-              <div id="rules-feed-list" style="display: flex; flex-direction: column; gap: 10px; max-height: 360px; overflow-y: auto;"></div>
-            </div>
+      <section class="bento-top-row" style="margin-top: 18px;">
+        <div class="bento-card" id="rules-card">
+          <div class="card-header-only">
+            <span class="card-title-only" id="rules-card-title">Account &amp; Submission Guidelines (Auto-Sync)</span>
+            <span class="status-pill" id="last-sync-label">Last Auto-Check: Syncing...</span>
           </div>
-
-          <div class="bento-card" id="video-preview-card">
-            <div class="card-header-only">
-              <span class="card-title-only" id="videos-card-title">Adobe Stock Channel Videos</span>
-              <a
-                class="card-btn"
-                href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
-                target="_blank"
-                rel="noopener noreferrer"
-              >Channel ↗</a>
-            </div>
-            <div class="card-body-box">
-              <div class="yt-player-box" id="yt-player-frame-wrap">
-                <span class="muted-note" id="yt-player-placeholder">
-                  පහළ video එකක් click කළ ගමන් මෙතැන play වෙයි — නැත්නම් "YouTube ↗" link එකෙන් channel/video එකට යන්න.
-                </span>
-              </div>
-              <div class="video-list" id="stock-video-list"></div>
+          <div class="card-body-box">
+            <div id="rules-feed-list" style="display: flex; flex-direction: column; gap: 10px;"></div>
+            <div class="action-row">
+              <button class="btn-pill-light" id="sync-now-btn" type="button">Sync Rules Now</button>
+              <button class="btn-pill-dark" id="push-rule-update-btn" type="button">Simulate Rule Alert</button>
             </div>
           </div>
         </div>
 
-        <div class="mid-label" id="mid-generator-label">Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)</div>
+        <div class="bento-card" id="videos-card">
+          <div class="card-header-only">
+            <span class="card-title-only" id="videos-card-title">Adobe Stock Channel Videos</span>
+            <a
+              class="status-pill"
+              href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
+              target="_blank"
+              rel="noopener noreferrer"
+            >@smartwalletsl0 ↗</a>
+          </div>
+          <div class="video-layout">
+            <div class="yt-player-wrap" id="yt-player-frame-wrap">
+              Select any video on the right to play here, or open directly on YouTube.
+            </div>
+            <div class="video-list" id="stock-video-list"></div>
+          </div>
+        </div>
+      </section>
 
-        <!-- Replicate + Google Flow / Gemini Mix Image Generator -->
+      <div class="mid-label" id="mid-generator-label">
+        Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)
+      </div>
+
+      <section>
         <div class="bento-card" id="flow-replicate-studio-card">
           <div class="card-header-only">
-            <span class="card-title-only">Flow + Replicate High-Quality Image Studio</span>
-            <span class="status-pill" id="studio-engine-pill">Flow Presets + Replicate / Gemini</span>
+            <span class="card-title-only">Replicate + Google Flow Mix Studio</span>
+            <span class="status-pill" id="studio-engine-pill">Replicate (Polling) + Flow Presets</span>
           </div>
           <div class="card-body-box">
             <div class="grid-3">
               <div>
                 <label class="field-label" for="studio-engine-select">Generation Engine</label>
                 <select class="select-dark" id="studio-engine-select">
-                  <option value="replicate">Replicate API (Polling + AI Models)</option>
-                  <option value="gemini-image">Google Gemini Image Model</option>
-                  <option value="hybrid-local">Flow Layered Studio (Offline Preview)</option>
+                  <option value="replicate">Replicate API (Flux / SDXL)</option>
+                  <option value="gemini-image">Google Gemini Image API</option>
+                  <option value="flow-local">Flow Layered Studio (Offline/Local)</option>
                 </select>
               </div>
               <div>
-                <label class="field-label" for="flow-preset-select">Google Flow Visual Preset</label>
+                <label class="field-label" for="flow-preset-select">Google Flow Style Preset</label>
                 <select class="select-dark" id="flow-preset-select">
-                  <option value="flow-cinematic">Google Flow: Cinematic Ultra-HD</option>
-                  <option value="flow-chrome">Google Flow: 3D Liquid Chrome &amp; Glass</option>
-                  <option value="flow-vector">Google Flow: Clean Vector &amp; Editorial</option>
-                  <option value="flow-minimal">Google Flow: Smooth Mesh &amp; Abstract</option>
-                  <option value="flow-photo">Google Flow: Studio Commercial Photo</option>
+                  <option value="flow-cinematic">Flow Cinematic &amp; Rim Light</option>
+                  <option value="flow-chrome">Flow Liquid Chrome &amp; Gloss</option>
+                  <option value="flow-vector">Flow Vector / Clean Graphic</option>
+                  <option value="flow-minimal">Flow Mesh &amp; Marble Wave</option>
+                  <option value="flow-photo">Flow Studio Photo</option>
                 </select>
               </div>
               <div>
                 <label class="field-label" for="studio-aspect-select">Aspect Ratio</label>
                 <select class="select-dark" id="studio-aspect-select">
-                  <option value="16:9">16:9 (Widescreen / Banner)</option>
-                  <option value="1:1" selected>1:1 (Square / Stock Asset)</option>
-                  <option value="4:5">4:5 (Social / Print)</option>
-                  <option value="9:16">9:16 (Vertical / Reel)</option>
+                  <option value="1:1">1:1 (Square)</option>
+                  <option value="16:9">16:9 (Widescreen)</option>
+                  <option value="9:16">9:16 (Vertical)</option>
+                  <option value="4:5">4:5 (Portrait)</option>
                 </select>
               </div>
             </div>
 
-            <div class="grid-2" id="studio-api-config-row">
+            <div class="grid-2">
               <div>
-                <label class="field-label" for="studio-model-input">Model Slug / ID (Replicate or Gemini)</label>
+                <label class="field-label" for="studio-model-input">Model Slug / Name</label>
                 <input
                   class="input-dark"
                   id="studio-model-input"
                   type="text"
                   value="black-forest-labs/flux-schnell"
-                  placeholder="black-forest-labs/flux-schnell or gemini-2.5-flash-image"
                 />
               </div>
               <div>
-                <label class="field-label" for="studio-api-key-input">API Key (Replicate / Gemini)</label>
+                <label class="field-label" for="studio-api-key-input">Engine API Key (Optional for Flow Local)</label>
                 <div class="key-row">
                   <input
                     class="input-dark"
                     id="studio-api-key-input"
                     type="password"
-                    placeholder="r8_... or AIza... (or use Flow Layered Studio)"
+                    placeholder="Paste API key..."
                     autocomplete="off"
                   />
-                  <button class="btn-pill-light" id="save-studio-key-btn" type="button">Save</button>
+                  <button class="btn-pill-dark" id="save-studio-key-btn" type="button">Save</button>
                 </div>
               </div>
             </div>
 
             <div>
-              <label class="field-label" for="studio-prompt-input">Image Prompt (Describe what you want to generate)</label>
-              <textarea
-                class="textarea-dark"
+              <label class="field-label" for="studio-prompt-input">Image Prompt</label>
+              <input
+                class="input-dark"
                 id="studio-prompt-input"
-                placeholder="Example: futuristic liquid chrome wave sculpture on deep obsidian studio background, rim lighting, ultra crisp commercial asset"
-              ></textarea>
+                type="text"
+                placeholder="Describe the asset you want to generate..."
+              />
             </div>
 
             <div class="action-row">
-              <button class="btn-pill-light" id="generate-studio-img-btn" type="button">✨ Generate High-Quality Image</button>
+              <button class="btn-pill-light" id="generate-studio-img-btn" type="button">✨ Generate Image</button>
               <button class="btn-pill-dark" id="fill-sample-prompt-btn" type="button">Sample Prompt</button>
+              <button class="btn-pill-dark" id="scan-studio-prompt-btn" type="button">🔍 Scan Prompt for Similar Risk</button>
+              <button class="btn-pill-dark" id="scan-generated-asset-btn" type="button">🔍 Scan Generated Asset</button>
             </div>
 
-            <div class="progress-bar-wrap" id="studio-progress-wrap">
-              <div class="progress-bar-fill" id="studio-progress-fill"></div>
+            <div class="progress-wrap" id="studio-progress-wrap">
+              <div class="progress-fill" id="studio-progress-fill"></div>
             </div>
-            <div id="studio-status-note" class="muted-note"></div>
+            <span class="muted-note" id="studio-status-note"></span>
 
-            <div class="studio-canvas-wrap" id="studio-result-wrap" style="display: none;">
-              <img id="studio-result-img" class="studio-preview-img" alt="Generated studio image" />
-              <div class="muted-note" id="studio-result-meta"></div>
-
-              <!-- Built-in 2K / 4K / 8K Upscale + File Format (JPG / PNG / WEBP) Controls -->
-              <div class="grid-2" style="width: 100%; max-width: 640px;">
+            <div class="preview-box" id="studio-result-wrap" style="display: none;">
+              <img id="studio-result-img" alt="Generated studio preview" />
+              <span class="muted-note" id="studio-result-meta"></span>
+              <div class="grid-2" style="margin-top: 6px;">
                 <div>
-                  <label class="field-label" for="studio-upscale-tier">Upscale Inside Generator</label>
+                  <label class="field-label" for="studio-upscale-tier">Upscale Resolution</label>
                   <select class="select-dark" id="studio-upscale-tier">
-                    <option value="BASE">Current Resolution</option>
-                    <option value="2K">Upscale to 2K (2560px)</option>
-                    <option value="4K" selected>Upscale to 4K (3840px)</option>
-                    <option value="8K">Upscale to 8K (7680px)</option>
+                    <option value="BASE">Base Resolution</option>
+                    <option value="2K">2K (2560px width)</option>
+                    <option value="4K">4K (3840px width)</option>
+                    <option value="8K">8K (7680px width)</option>
                   </select>
                 </div>
                 <div>
-                  <label class="field-label" for="studio-format-select">Download File Format</label>
+                  <label class="field-label" for="studio-format-select">Export Format</label>
                   <select class="select-dark" id="studio-format-select">
-                    <option value="png" selected>PNG (.png — Lossless / Sharp)</option>
-                    <option value="jpeg">JPG (.jpg — Standard / Stock)</option>
-                    <option value="webp">WEBP (.webp — High Compression)</option>
+                    <option value="png">PNG</option>
+                    <option value="jpeg">JPG</option>
+                    <option value="webp">WEBP</option>
                   </select>
                 </div>
               </div>
-
-              <div class="action-row" style="justify-content: center;">
-                <button class="btn-pill-dark" id="studio-apply-upscale-btn" type="button">🚀 Upscale Now (2K/4K/8K)</button>
-                <button class="btn-pill-light" id="studio-download-btn" type="button">Download Image ↓</button>
+              <div class="action-row" style="margin-top: 6px;">
+                <button class="btn-pill-dark" id="studio-apply-upscale-btn" type="button">Apply Upscale &amp; Format</button>
+                <button class="btn-pill-light" id="studio-download-btn" type="button">Download Asset ↓</button>
               </div>
             </div>
           </div>
         </div>
+      </section>
 
-        <div class="mid-label" id="mid-section-label">Dual-Mode AI Image Upscaler (Real AI Super-Res APIs + 2K/4K/8K Enhancement)</div>
+      <div class="mid-label" id="mid-similarity-label">
+        Similar Content &amp; Adobe Stock Similarity Scan (Prompt + Uploaded Asset + Edits Needed)
+      </div>
 
+      <section>
+        <div class="bento-card" id="similarity-checker-card">
+          <div class="card-header-only">
+            <span class="card-title-only">Similar Content &amp; Adobe Stock Check</span>
+            <span class="status-pill" id="sim-risk-badge">Ready to Scan</span>
+          </div>
+          <div class="card-body-box">
+            <div>
+              <label class="field-label" for="sim-prompt-input">Prompt to Check for Similar / Saturated Stock Concepts</label>
+              <input
+                class="input-dark"
+                id="sim-prompt-input"
+                type="text"
+                placeholder="Enter your prompt (e.g., abstract 3d chrome wave background)..."
+              />
+            </div>
+
+            <div>
+              <label class="field-label" for="sim-file-input">Upload Asset to Scan (PNG, JPG, WEBP)</label>
+              <input
+                class="input-dark"
+                id="sim-file-input"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                style="padding-top: 6px;"
+              />
+            </div>
+
+            <div class="action-row">
+              <button class="btn-pill-light" id="run-similarity-scan-btn" type="button">🔍 Scan Prompt &amp; Asset</button>
+              <a
+                class="btn-pill-dark"
+                id="adobe-stock-search-link"
+                href="https://stock.adobe.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+              >Check Adobe Stock ↗</a>
+            </div>
+
+            <span class="muted-note" id="sim-status-note"></span>
+
+            <div class="sim-report-box" id="sim-report-box">
+              <strong id="sim-summary-title" style="font-size: 13.5px;"></strong>
+              <span class="muted-note" id="sim-metrics-line"></span>
+              <div id="sim-findings-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
+              <div class="action-row">
+                <button class="btn-pill-light" id="apply-distinct-prompt-btn" type="button">✨ Use Improved Prompt</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="mid-label" id="mid-section-label">
+        Dual-Mode AI Image Upscaler (Real AI Super-Res APIs + 2K/4K/8K Enhancement)
+      </div>
+
+      <section>
         <div class="bento-card" id="upscaler-card">
           <div class="card-header-only">
-            <span class="card-title-only">Smart Image Upscaler (2K • 4K • 8K UHD)</span>
+            <span class="card-title-only">AI Image Upscaler (2K / 4K / 8K)</span>
             <span class="status-pill" id="upscale-mode-badge">Option 2: Real AI Upscale API</span>
           </div>
           <div class="card-body-box">
-            <div class="mode-switch-row" role="tablist" aria-label="Upscaler Mode">
-              <button type="button" class="mode-tab-btn" id="mode-free-btn" data-mode="free">
-                ⚡ Option 1: Fast Local Enhancement (No Key)
-              </button>
-              <button type="button" class="mode-tab-btn active" id="mode-api-btn" data-mode="api">
-                🔑 Option 2: Real AI Upscale API (Replicate / HF / ClipDrop)
-              </button>
+            <div class="mode-toggle-bar">
+              <button class="mode-btn" id="mode-free-btn" type="button">Option 1: Fast Local</button>
+              <button class="mode-btn active" id="mode-api-btn" type="button">Option 2: Real AI Upscale API</button>
             </div>
 
             <div class="api-upscale-panel show" id="api-upscale-panel">
               <div class="grid-2">
                 <div>
-                  <label class="field-label" for="upscale-api-provider">Upscale API Format / Provider</label>
+                  <label class="field-label" for="upscale-api-provider">Upscale API Provider</label>
                   <select class="select-dark" id="upscale-api-provider">
-                    <option value="replicate" selected>Replicate Real-ESRGAN / AI Upscaler</option>
-                    <option value="huggingface">Hugging Face Inference (Bearer Key)</option>
-                    <option value="clipdrop">ClipDrop Upscale API (x-api-key)</option>
-                    <option value="custom">Any Custom / Third-Party Upscale API</option>
+                    <option value="replicate">Replicate (Real-ESRGAN / SwinIR)</option>
+                    <option value="huggingface">Hugging Face Inference</option>
+                    <option value="clipdrop">ClipDrop Upscaler</option>
+                    <option value="custom">Custom Upscale Endpoint</option>
                   </select>
                 </div>
                 <div>
-                  <label class="field-label" for="upscale-saved-keys-select">Uploaded / Saved Keys Pool</label>
-                  <select class="select-dark" id="upscale-saved-keys-select">
-                    <option value="">-- Select a Saved or Uploaded Key --</option>
-                  </select>
+                  <label class="field-label" for="upscale-saved-keys-select">Saved / Uploaded Key Pool</label>
+                  <select class="select-dark" id="upscale-saved-keys-select"></select>
                 </div>
               </div>
 
-              <div class="grid-2" id="upscale-hf-model-wrap">
+              <div class="grid-2">
                 <div>
-                  <label class="field-label" for="upscale-hf-model">Model / Pipeline ID</label>
+                  <label class="field-label" for="upscale-hf-model">Model Slug / ID</label>
                   <input
                     class="input-dark"
                     id="upscale-hf-model"
                     type="text"
                     value="nightmareai/real-esrgan"
-                    placeholder="nightmareai/real-esrgan"
                   />
                 </div>
                 <div>
-                  <label class="field-label" for="upscale-auth-header">Auth Header Type (For Custom API)</label>
+                  <label class="field-label" for="upscale-auth-header">Auth Header Type</label>
                   <select class="select-dark" id="upscale-auth-header">
                     <option value="Bearer">Authorization: Bearer &lt;KEY&gt;</option>
                     <option value="x-api-key">x-api-key: &lt;KEY&gt;</option>
@@ -1140,7 +1182,7 @@
               </div>
 
               <div id="upscale-custom-url-wrap" style="display: none;">
-                <label class="field-label" for="upscale-custom-endpoint">Any Upscale API Endpoint URL</label>
+                <label class="field-label" for="upscale-custom-endpoint">Custom Upscale Endpoint URL</label>
                 <input
                   class="input-dark"
                   id="upscale-custom-endpoint"
@@ -1150,75 +1192,72 @@
               </div>
 
               <div>
-                <label class="field-label" for="upscale-api-key-input">Enter or Paste Any Upscale API Key</label>
+                <label class="field-label" for="upscale-api-key-input">Upscale API Key</label>
                 <div class="key-row">
                   <input
                     class="input-dark"
                     id="upscale-api-key-input"
                     type="password"
-                    placeholder="Paste upscale API key (r8_..., hf_..., cd_...)..."
+                    placeholder="Paste upscale API key here..."
                     autocomplete="off"
                   />
-                  <button class="btn-pill-light" id="save-upscale-key-btn" type="button">Add / Save Key</button>
-                  <button class="btn-pill-dark" id="upload-keys-file-btn" type="button">📁 Upload Keys File</button>
+                  <button class="btn-pill-light" id="save-upscale-key-btn" type="button">Save</button>
                   <button class="btn-pill-dark" id="clear-upscale-key-btn" type="button">Clear</button>
+                  <button class="btn-pill-dark" id="upload-keys-file-btn" type="button">Upload Keys</button>
                   <input
-                    type="file"
                     id="upscale-keys-file-input"
-                    accept=".json,.txt,.csv,application/json,text/plain,text/csv"
+                    type="file"
+                    accept=".json,.txt,.csv"
                     style="display: none;"
                   />
                 </div>
-                <span class="muted-note" id="upscale-key-note">
-                  Supports uploading .json (array or key list), .txt (one key per line), or .csv files.
-                </span>
+                <span class="muted-note" id="upscale-key-note"></span>
               </div>
             </div>
 
             <div class="grid-2">
               <div>
-                <label class="field-label" for="upscale-target-select">Target Resolution Tier</label>
+                <label class="field-label" for="upscale-target-select">Target Tier</label>
                 <select class="select-dark" id="upscale-target-select">
-                  <option value="2K">2K UHD (Up to 2560px Width)</option>
-                  <option value="4K" selected>4K UHD (Up to 3840px Width)</option>
-                  <option value="8K">8K Ultra HD (Up to 7680px Width)</option>
+                  <option value="2K">2K (2560px width)</option>
+                  <option value="4K" selected>4K (3840px width)</option>
+                  <option value="8K">8K (7680px width)</option>
                 </select>
               </div>
               <div>
-                <label class="field-label" for="upscale-engine-select">Refinement Filter</label>
+                <label class="field-label" for="upscale-engine-select">Enhancement Mode</label>
                 <select class="select-dark" id="upscale-engine-select">
-                  <option value="canvas-hq">High-Smoothing Bicubic (Clean &amp; Smooth)</option>
-                  <option value="canvas-sharp">Crisp Edge Enhancement (Sharper Lines)</option>
+                  <option value="canvas-sharp">High-Detail Sharpen + Bicubic</option>
+                  <option value="canvas-hq">Smooth Bicubic Scaling</option>
                 </select>
               </div>
             </div>
 
-            <div id="upscale-dropzone" class="upscale-dropzone">
-              <span style="font-size: 24px;">🖼️</span>
-              <strong style="font-size: 13.5px;">Click to Upload or Drag Image Here</strong>
-              <span class="muted-note">Supports JPG, PNG, WEBP (Max 25MB)</span>
-              <input type="file" id="upscale-file-input" accept="image/*" style="display: none;" />
+            <div class="dropzone" id="upscale-dropzone">
+              <strong style="display: block; font-size: 13px;">Drop an image here or click to upload</strong>
+              <span class="muted-note">Supports PNG, JPG, WEBP</span>
+              <input id="upscale-file-input" type="file" accept="image/png,image/jpeg,image/webp" style="display: none;" />
             </div>
 
-            <div class="progress-bar-wrap" id="upscale-progress-wrap">
-              <div class="progress-bar-fill" id="upscale-progress-fill"></div>
+            <div class="progress-wrap" id="upscale-progress-wrap">
+              <div class="progress-fill" id="upscale-progress-fill"></div>
             </div>
-            <div id="upscale-status-note" class="muted-note" style="text-align: center;"></div>
+            <span class="muted-note" id="upscale-status-note"></span>
 
-            <div class="preview-container" id="upscale-preview-container" style="display: none;">
+            <div class="preview-grid" id="upscale-preview-container">
               <div class="preview-box">
-                <span class="muted-note">Original Image</span>
-                <img id="upscale-orig-preview" class="preview-img" alt="Original preview" />
+                <strong style="font-size: 12px;">Original</strong>
+                <img id="upscale-orig-preview" alt="Original image preview" />
                 <span class="muted-note" id="upscale-orig-meta"></span>
               </div>
               <div class="preview-box">
-                <span class="muted-note" style="color: var(--link-accent);">Upscaled Result</span>
-                <img id="upscale-result-preview" class="preview-img" alt="Upscaled result" />
+                <strong style="font-size: 12px;">Upscaled Result</strong>
+                <img id="upscale-result-preview" alt="Upscaled image preview" />
                 <span class="muted-note" id="upscale-result-meta"></span>
               </div>
             </div>
 
-            <div class="action-row" id="upscale-actions" style="display: none; justify-content: center; margin-top: 8px;">
+            <div class="action-row" id="upscale-actions" style="display: none; margin-top: 8px;">
               <button class="btn-pill-light" id="start-upscale-btn" type="button">Upscale with Selected API Key</button>
               <a class="btn-pill-dark" id="download-upscaled-btn" style="display: none;">Download Upscaled Image ↓</a>
             </div>
@@ -1411,7 +1450,7 @@
     (function () {
       const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v12_";
+      const STORAGE_PREFIX = "stock_hub_bot_v13_";
 
       const RULES_FEED_URL = "./rules-feed.json";
       const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
@@ -1441,19 +1480,22 @@
           navGuidelines: "Guidelines",
           navVideos: "Videos",
           navGenerator: "Flow + Replicate Studio",
+          navSimilarity: "Similar Scan",
           navUpscaler: "AI Upscaler",
           navBot: "AI Bot",
           searchPlaceholder: "Search rules, videos, generator, upscaler...",
           channelLink: "Smart Wallet SL Channel ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Replicate + Google Flow / Gemini image studio with polling, layered visual rendering, 2K/4K/8K upscale & JPG/PNG/WEBP export, Dual-Mode AI Upscaler, guidelines auto-sync, channel videos, AI bot, සහ STOCKIFY-AI.",
+          heroSubtitle: "Replicate + Google Flow / Gemini image studio with 2K/4K/8K upscale & JPG/PNG/WEBP export, Similar Content & Asset Scan, Dual-Mode AI Upscaler, guidelines auto-sync, channel videos, AI bot, සහ STOCKIFY-AI.",
           heroGeneratorCta: "Flow + Replicate Generator",
+          heroSimilarityCta: "Similar Content Scan",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroBotCta: "Open AI Bot",
           heroChannelCta: "@smartwalletsl0 ↗",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
           midGeneratorLabel: "Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)",
+          midSimilarityLabel: "Similar Content & Adobe Stock Similarity Scan (Prompt + Uploaded Asset + Edits Needed)",
           midSectionLabel: "Dual-Mode AI Image Upscaler (Real AI Super-Res APIs + 2K/4K/8K Enhancement)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "ආයුබෝවන්! මම ඔබේ AI Bot. ChatGPT හෝ Gemini වගේ ඕනෑම ප්‍රශ්නයක් අහන්න, නැත්නම් Adobe Stock Title & 49 Keywords ඉල්ලන්න. API key එක Save කරලා start කරන්න!",
@@ -1465,19 +1507,22 @@
           navGuidelines: "Guidelines",
           navVideos: "Videos",
           navGenerator: "Flow + Replicate Studio",
+          navSimilarity: "Similar Scan",
           navUpscaler: "AI Upscaler",
           navBot: "AI Bot",
           searchPlaceholder: "Search rules, videos, generator, upscaler...",
           channelLink: "Smart Wallet SL Channel ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Replicate + Google Flow / Gemini image studio with polling, layered visual rendering, 2K/4K/8K upscale & JPG/PNG/WEBP export, Dual-Mode AI Upscaler, guidelines auto-sync, channel videos, AI bot, and STOCKIFY-AI.",
+          heroSubtitle: "Replicate + Google Flow / Gemini image studio with 2K/4K/8K upscale & JPG/PNG/WEBP export, Similar Content & Asset Scan, Dual-Mode AI Upscaler, guidelines auto-sync, channel videos, AI bot, and STOCKIFY-AI.",
           heroGeneratorCta: "Flow + Replicate Generator",
+          heroSimilarityCta: "Similar Content Scan",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroBotCta: "Open AI Bot",
           heroChannelCta: "@smartwalletsl0 ↗",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
           midGeneratorLabel: "Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)",
+          midSimilarityLabel: "Similar Content & Adobe Stock Similarity Scan (Prompt + Uploaded Asset + Edits Needed)",
           midSectionLabel: "Dual-Mode AI Image Upscaler (Real AI Super-Res APIs + 2K/4K/8K Enhancement)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "Welcome! I am your AI Bot. Ask anything like ChatGPT or Gemini, or request an Adobe Stock Title & 49 Keywords. Save your API key to start!",
@@ -1489,19 +1534,22 @@
           navGuidelines: "வழிகாட்டிகள்",
           navVideos: "காணொளிகள்",
           navGenerator: "Flow + Replicate Studio",
+          navSimilarity: "Similar Scan",
           navUpscaler: "AI Upscaler",
           navBot: "AI Bot",
           searchPlaceholder: "விதிகள், காணொளி, Generator, Upscaler தேடுக...",
           channelLink: "Smart Wallet SL சேனல் ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Replicate + Google Flow / Gemini image studio (2K/4K/8K upscale & JPG/PNG/WEBP), Dual-Mode AI Upscaler, நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
+          heroSubtitle: "Replicate + Google Flow / Gemini image studio (2K/4K/8K upscale & JPG/PNG/WEBP), Similar Content & Asset Scan, Dual-Mode AI Upscaler, நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
           heroGeneratorCta: "Flow + Replicate Generator",
+          heroSimilarityCta: "Similar Content Scan",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroBotCta: "Open AI Bot",
           heroChannelCta: "@smartwalletsl0 ↗",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
           midGeneratorLabel: "Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)",
+          midSimilarityLabel: "Similar Content & Adobe Stock Similarity Scan (Prompt + Uploaded Asset + Edits Needed)",
           midSectionLabel: "Dual-Mode AI Image Upscaler (Real AI Super-Res APIs + 2K/4K/8K Enhancement)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "வணக்கம்! நான் உங்கள் AI Bot. ChatGPT அல்லது Gemini போல கேள்விகள் கேட்கலாம் அல்லது Adobe Stock Title & 49 Keywords கேட்கலாம்.",
@@ -1529,18 +1577,21 @@
         setText("nav-guidelines", t.navGuidelines);
         setText("nav-videos", t.navVideos);
         setText("nav-generator", t.navGenerator);
+        setText("nav-similarity", t.navSimilarity);
         setText("nav-upscaler", t.navUpscaler);
         setText("nav-bot", t.navBot);
         setText("header-channel-link", t.channelLink);
         setText("hero-title", t.heroTitle);
         setText("hero-subtitle", t.heroSubtitle);
         setText("hero-generator-cta", t.heroGeneratorCta);
+        setText("hero-similarity-cta", t.heroSimilarityCta);
         setText("hero-upscaler-cta", t.heroUpscalerCta);
         setText("hero-use-ai-bot-btn", t.heroBotCta);
         setText("hero-channel-cta", t.heroChannelCta);
         setText("rules-card-title", t.rulesCardTitle);
         setText("videos-card-title", t.videosCardTitle);
         setText("mid-generator-label", t.midGeneratorLabel);
+        setText("mid-similarity-label", t.midSimilarityLabel);
         setText("mid-section-label", t.midSectionLabel);
         setText("bot-card-title", t.botCardTitle);
         setText("bot-welcome-msg", t.botWelcome);
@@ -1654,7 +1705,6 @@
         return await blobToDataUrl(blob);
       };
 
-      // Deterministic pseudo-random helper for rich layered studio compositions
       const hashSeed = function (str) {
         let h = 2166136261;
         for (let i = 0; i < str.length; i++) {
@@ -1673,6 +1723,8 @@
       const saveStudioKeyBtn = document.getElementById("save-studio-key-btn");
       const studioPromptInput = document.getElementById("studio-prompt-input");
       const generateStudioBtn = document.getElementById("generate-studio-img-btn");
+      const scanStudioPromptBtn = document.getElementById("scan-studio-prompt-btn");
+      const scanGeneratedAssetBtn = document.getElementById("scan-generated-asset-btn");
       const fillSampleBtn = document.getElementById("fill-sample-prompt-btn");
       const studioProgressWrap = document.getElementById("studio-progress-wrap");
       const studioProgressFill = document.getElementById("studio-progress-fill");
@@ -1774,7 +1826,6 @@
         ctx.fillStyle = baseGrad;
         ctx.fillRect(0, 0, dims.w, dims.h);
 
-        // Layered soft ambient glows
         const glowCount = 4;
         for (let g = 0; g < glowCount; g++) {
           const gx = dims.w * (0.2 + ((seedA * 7 + g * 0.27) % 0.65));
@@ -1789,7 +1840,6 @@
           ctx.fillRect(0, 0, dims.w, dims.h);
         }
 
-        // Multi-ribbon sculptural waves
         const ribbonTotal = presetId === "flow-vector" ? 5 : 9;
         for (let i = 0; i < ribbonTotal; i++) {
           const t = i / Math.max(1, ribbonTotal - 1);
@@ -1821,7 +1871,6 @@
           ctx.stroke();
         }
 
-        // Focal metallic / glass form with specular highlight
         const cx = dims.w * (0.46 + seedA * 0.08);
         const cy = dims.h * (0.45 + seedB * 0.08);
         const r = Math.min(dims.w, dims.h) * (presetId === "flow-vector" ? 0.19 : 0.23);
@@ -1844,7 +1893,6 @@
         ctx.fillStyle = formGrad;
         ctx.fill();
 
-        // Specular arc highlight
         ctx.beginPath();
         ctx.arc(cx - r * 0.18, cy - r * 0.18, r * 0.68, Math.PI * 1.1, Math.PI * 1.65);
         ctx.strokeStyle = "rgba(255,255,255,0.75)";
@@ -1930,7 +1978,7 @@
           body: JSON.stringify(payload)
         });
 
-        let data = await resp.json();
+        const data = await resp.json();
         if (!resp.ok) {
           throw new Error((data && (data.detail || data.error)) || ("HTTP " + resp.status));
         }
@@ -2069,7 +2117,7 @@
 
           if (studioUpscaleTier) studioUpscaleTier.value = "BASE";
           if (studioProgressFill) studioProgressFill.style.width = "100%";
-          if (studioStatusNote) studioStatusNote.textContent = "Image ready! You can upscale to 2K/4K/8K or download as JPG/PNG/WEBP.";
+          if (studioStatusNote) studioStatusNote.textContent = "Image ready! You can scan for similarity, upscale to 2K/4K/8K, or download.";
         } catch (err) {
           if (studioStatusNote) studioStatusNote.textContent = "Generator Error: " + err.message;
         } finally {
@@ -2135,6 +2183,244 @@
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
+      });
+
+      // 4AA. Similar Content & Adobe Stock Similarity Scanner (Prompt + Asset Upload + Edits Needed)
+      const simPromptInput = document.getElementById("sim-prompt-input");
+      const simFileInput = document.getElementById("sim-file-input");
+      const runSimilarityScanBtn = document.getElementById("run-similarity-scan-btn");
+      const adobeStockSearchLink = document.getElementById("adobe-stock-search-link");
+      const simRiskBadge = document.getElementById("sim-risk-badge");
+      const simStatusNote = document.getElementById("sim-status-note");
+      const simReportBox = document.getElementById("sim-report-box");
+      const simSummaryTitle = document.getElementById("sim-summary-title");
+      const simMetricsLine = document.getElementById("sim-metrics-line");
+      const simFindingsList = document.getElementById("sim-findings-list");
+      const applyDistinctPromptBtn = document.getElementById("apply-distinct-prompt-btn");
+
+      let latestImprovedPrompt = "";
+      let simUploadedImg = null;
+
+      const HIGH_CLICHE_TERMS = [
+        "abstract background", "gradient background", "wave background", "3d render",
+        "neon background", "cyberpunk", "minimalist background", "wallpaper", "4k", "8k", "ultra hd"
+      ];
+      const RESTRICTED_BRAND_TERMS = [
+        "nike", "adidas", "apple", "samsung", "gucci", "louis vuitton", "disney",
+        "marvel", "batman", "spiderman", "pikachu", "coca cola", "instagram", "tiktok", "youtube"
+      ];
+
+      const analyzeImageMetrics = function (imgEl) {
+        const sampleW = 128;
+        const sampleH = Math.max(1, Math.round((imgEl.height / Math.max(1, imgEl.width)) * sampleW));
+        const c = document.createElement("canvas");
+        c.width = sampleW;
+        c.height = sampleH;
+        const ctx = c.getContext("2d");
+        ctx.drawImage(imgEl, 0, 0, sampleW, sampleH);
+        const data = ctx.getImageData(0, 0, sampleW, sampleH).data;
+
+        let sumLum = 0;
+        let edgeSum = 0;
+        let pixelCount = sampleW * sampleH;
+        const lumGrid = new Float32Array(pixelCount);
+
+        for (let i = 0, p = 0; i < data.length; i += 4, p++) {
+          const lum = 0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2];
+          lumGrid[p] = lum;
+          sumLum += lum;
+        }
+
+        for (let y = 0; y < sampleH - 1; y++) {
+          for (let x = 0; x < sampleW - 1; x++) {
+            const idx = y * sampleW + x;
+            const dx = Math.abs(lumGrid[idx] - lumGrid[idx + 1]);
+            const dy = Math.abs(lumGrid[idx] - lumGrid[idx + sampleW]);
+            edgeSum += (dx + dy) * 0.5;
+          }
+        }
+
+        const avgBrightness = Math.round(sumLum / Math.max(1, pixelCount));
+        const edgeDensity = Number((edgeSum / Math.max(1, (sampleW - 1) * (sampleH - 1))).toFixed(1));
+        return {
+          width: imgEl.width,
+          height: imgEl.height,
+          avgBrightness: avgBrightness,
+          edgeDensity: edgeDensity
+        };
+      };
+
+      const buildImprovedPrompt = function (rawPrompt) {
+        const base = (rawPrompt || "distinct abstract sculptural composition").trim();
+        let cleaned = base;
+        RESTRICTED_BRAND_TERMS.forEach(function (term) {
+          const re = new RegExp("\\b" + term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "gi");
+          cleaned = cleaned.replace(re, "generic unbranded");
+        });
+        const additions = [
+          "unique asymmetric composition",
+          "distinct color grading",
+          "original sculptural silhouette",
+          "clean negative space"
+        ];
+        return cleaned + ", " + additions.join(", ");
+      };
+
+      const performSimilarityScan = function (promptText, imgEl) {
+        const cleanPrompt = (promptText || "").trim();
+        const lowerPrompt = cleanPrompt.toLowerCase();
+        const findings = [];
+        let riskScore = 15;
+
+        const searchKeywords = cleanPrompt
+          .replace(/[^\w\s]/g, " ")
+          .split(/\s+/)
+          .filter(function (w) { return w.length > 2; })
+          .slice(0, 5)
+          .join(" ");
+
+        if (adobeStockSearchLink) {
+          adobeStockSearchLink.href = searchKeywords
+            ? ("https://stock.adobe.com/search?k=" + encodeURIComponent(searchKeywords))
+            : "https://stock.adobe.com/";
+        }
+
+        if (!cleanPrompt && !imgEl) {
+          if (simStatusNote) simStatusNote.textContent = "Prompt එකක් ලියන්න හෝ scan කරන්න asset file එකක් upload කරන්න.";
+          return;
+        }
+
+        // Check trademark / brand / IP terms
+        const matchedBrands = RESTRICTED_BRAND_TERMS.filter(function (b) {
+          return new RegExp("\\b" + b.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\b", "i").test(lowerPrompt);
+        });
+        if (matchedBrands.length > 0) {
+          riskScore += 45;
+          findings.push({
+            title: "⚠️ Restricted Brand / IP Term Detected: " + matchedBrands.join(", "),
+            detail: "Adobe Stock වල trademarked/branded/character names තියෙන prompts/assets reject වෙන්න පුළුවන්. ඒ වචන ඉවත් කර generic descriptive terms යොදන්න."
+          });
+        }
+
+        // Check saturated / high-similarity stock tropes
+        const matchedCliches = HIGH_CLICHE_TERMS.filter(function (t) { return lowerPrompt.includes(t); });
+        if (matchedCliches.length >= 2 || (cleanPrompt.length > 0 && cleanPrompt.split(/\s+/).length < 5)) {
+          riskScore += 25;
+          findings.push({
+            title: "🔄 High Similar-Content Risk on Adobe Stock (Common Tropes)",
+            detail:
+              (matchedCliches.length > 0 ? ("Found common terms (" + matchedCliches.join(", ") + "). ") : "Prompt එක ඉතා කෙටියි. ") +
+              "Adobe Stock වල මෙවැනි common patterns දහස් ගණනක් ඇති නිසා 'similar content' rejection එන්න පුළුවන්. Unique lighting, angle, form, සහ color palette එකක් specify කරන්න."
+          });
+        }
+
+        // Uploaded image visual metrics scan
+        let metricsText = "";
+        if (imgEl) {
+          const m = analyzeImageMetrics(imgEl);
+          metricsText =
+            "Asset: " + m.width + "×" + m.height +
+            " • Brightness: " + m.avgBrightness + "/255" +
+            " • Edge Detail: " + m.edgeDensity;
+
+          if (m.width < 1200 || m.height < 1200) {
+            riskScore += 15;
+            findings.push({
+              title: "📐 Low Base Resolution (" + m.width + "×" + m.height + ")",
+              detail: "Stock submission හෝ clean detail සඳහා resolution එක මදි විය හැක. 2K/4K/8K upscale කරලා check කරන්න."
+            });
+          }
+
+          if (m.edgeDensity < 8) {
+            riskScore += 15;
+            findings.push({
+              title: "🎨 Low Structural Variation / Smooth Gradient Risk",
+              detail: "Edge detail අඩු (smooth/flat) images Adobe Stock වල 'similar / low complexity' ලෙස flag වීමේ ඉඩක් තියෙනවා. Distinct focal shapes, texture variation, හෝ clear subject contrast එකතු කරන්න."
+            });
+          }
+        }
+
+        if (findings.length === 0) {
+          findings.push({
+            title: "✅ Distinct Concept & Composition Check Passed",
+            detail: "Prompt/asset එකේ obvious trademark risk එකක් හෝ extreme cliché pattern එකක් පෙනෙන්නේ නැහැ. 'Check Adobe Stock ↗' button එකෙන් live search results බලා visual similarity තහවුරු කරගන්න."
+          });
+        }
+
+        riskScore = Math.min(95, riskScore);
+        const riskLabel = riskScore >= 60 ? "High Similarity Risk" : (riskScore >= 35 ? "Medium Risk" : "Low Risk");
+        if (simRiskBadge) simRiskBadge.textContent = riskLabel + " (" + riskScore + "%)";
+
+        latestImprovedPrompt = buildImprovedPrompt(cleanPrompt);
+        if (simReportBox) simReportBox.style.display = "flex";
+        if (simSummaryTitle) simSummaryTitle.textContent = "Similarity & Distinctness Scan — " + riskLabel;
+        if (simMetricsLine) {
+          simMetricsLine.textContent =
+            (metricsText ? (metricsText + " • ") : "") +
+            "Click 'Check Adobe Stock ↗' to compare against live Adobe Stock listings.";
+        }
+
+        if (simFindingsList) {
+          simFindingsList.innerHTML = "";
+          findings.forEach(function (f) {
+            const row = document.createElement("div");
+            row.className = "sim-issue-item";
+            row.innerHTML = "<strong>" + f.title + "</strong><span>" + f.detail + "</span>";
+            simFindingsList.appendChild(row);
+          });
+        }
+
+        if (simStatusNote) {
+          simStatusNote.textContent = "Scan complete. Review edits needed above or click 'Use Improved Prompt'.";
+        }
+      };
+
+      simFileInput?.addEventListener("change", function () {
+        const f = simFileInput.files && simFileInput.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const img = new Image();
+          img.onload = function () {
+            simUploadedImg = img;
+            const currentP = (simPromptInput?.value || studioPromptInput?.value || "").trim();
+            if (simPromptInput && !simPromptInput.value.trim() && currentP) {
+              simPromptInput.value = currentP;
+            }
+            performSimilarityScan(simPromptInput?.value || "", simUploadedImg);
+          };
+          img.src = ev.target.result;
+        };
+        reader.readAsDataURL(f);
+      });
+
+      runSimilarityScanBtn?.addEventListener("click", function () {
+        const p = (simPromptInput?.value || studioPromptInput?.value || "").trim();
+        if (simPromptInput && !simPromptInput.value.trim() && p) {
+          simPromptInput.value = p;
+        }
+        performSimilarityScan(p, simUploadedImg || currentStudioImage);
+      });
+
+      scanStudioPromptBtn?.addEventListener("click", function () {
+        const p = (studioPromptInput?.value || "").trim();
+        if (simPromptInput) simPromptInput.value = p;
+        performSimilarityScan(p, currentStudioImage);
+        document.getElementById("similarity-checker-card")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      scanGeneratedAssetBtn?.addEventListener("click", function () {
+        const p = (studioPromptInput?.value || "").trim();
+        if (simPromptInput) simPromptInput.value = p;
+        performSimilarityScan(p, currentStudioImage);
+        document.getElementById("similarity-checker-card")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      applyDistinctPromptBtn?.addEventListener("click", function () {
+        if (!latestImprovedPrompt) return;
+        if (studioPromptInput) studioPromptInput.value = latestImprovedPrompt;
+        if (simPromptInput) simPromptInput.value = latestImprovedPrompt;
+        if (simStatusNote) simStatusNote.textContent = "Applied distinct prompt to Generator & Scanner.";
       });
 
       // 4B. Dual-Mode AI Image Upscaler + Universal API Key Pool + File Upload
