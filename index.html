@@ -637,7 +637,6 @@
       flex-wrap: wrap;
     }
 
-    /* Dual-Mode Upscaler Styles */
     .mode-switch-row {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -930,7 +929,7 @@
           </div>
         </div>
 
-        <div class="mid-label" id="mid-section-label">Dual-Mode Image Upscaler (Free 2K/4K/8K &amp; AI API Key)</div>
+        <div class="mid-label" id="mid-section-label">Dual-Mode Image Upscaler (Free 2K/4K/8K &amp; Universal Upscale API Keys)</div>
 
         <div class="bento-card" id="upscaler-card">
           <div class="card-header-only">
@@ -944,23 +943,32 @@
                 ⚡ Option 1: Free Instant Upscale (No Key)
               </button>
               <button type="button" class="mode-tab-btn" id="mode-api-btn" data-mode="api">
-                🔑 Option 2: AI Super-Resolution (Use API Key)
+                🔑 Option 2: Any Upscale API Key + Key File Upload
               </button>
             </div>
 
-            <!-- Option 2: API Key Panel (Shown when API Mode selected) -->
+            <!-- Option 2: Universal Upscale API Key + Upload Panel -->
             <div class="api-upscale-panel" id="api-upscale-panel">
               <div class="grid-2">
                 <div>
-                  <label class="field-label" for="upscale-api-provider">AI Upscale Provider</label>
+                  <label class="field-label" for="upscale-api-provider">Upscale API Format / Provider</label>
                   <select class="select-dark" id="upscale-api-provider">
-                    <option value="huggingface">Hugging Face AI (Free Token • Swin2SR / SDx4)</option>
-                    <option value="clipdrop">ClipDrop / Stability AI Upscaler</option>
-                    <option value="custom">Custom Upscale Endpoint URL</option>
+                    <option value="huggingface">Hugging Face Inference (Bearer Key)</option>
+                    <option value="clipdrop">ClipDrop Upscale API (x-api-key)</option>
+                    <option value="custom">Any Custom / Third-Party Upscale API</option>
                   </select>
                 </div>
-                <div id="upscale-hf-model-wrap">
-                  <label class="field-label" for="upscale-hf-model">AI Upscale Model</label>
+                <div>
+                  <label class="field-label" for="upscale-saved-keys-select">Uploaded / Saved Keys Pool</label>
+                  <select class="select-dark" id="upscale-saved-keys-select">
+                    <option value="">-- Select a Saved or Uploaded Key --</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="grid-2" id="upscale-hf-model-wrap">
+                <div>
+                  <label class="field-label" for="upscale-hf-model">Model / Pipeline ID</label>
                   <input
                     class="input-dark"
                     id="upscale-hf-model"
@@ -969,32 +977,48 @@
                     placeholder="caidas/swin2SR-classical-sr-x4-64"
                   />
                 </div>
+                <div>
+                  <label class="field-label" for="upscale-auth-header">Auth Header Type (For Custom API)</label>
+                  <select class="select-dark" id="upscale-auth-header">
+                    <option value="Bearer">Authorization: Bearer &lt;KEY&gt;</option>
+                    <option value="x-api-key">x-api-key: &lt;KEY&gt;</option>
+                  </select>
+                </div>
               </div>
 
               <div id="upscale-custom-url-wrap" style="display: none;">
-                <label class="field-label" for="upscale-custom-endpoint">Custom Upscale API Endpoint</label>
+                <label class="field-label" for="upscale-custom-endpoint">Any Upscale API Endpoint URL</label>
                 <input
                   class="input-dark"
                   id="upscale-custom-endpoint"
                   type="text"
-                  placeholder="https://your-upscale-api.example.com/upscale"
+                  placeholder="https://api.example.com/v1/upscale"
                 />
               </div>
 
               <div>
-                <label class="field-label" for="upscale-api-key-input">Your Upscaler API Key (Saved in Browser)</label>
+                <label class="field-label" for="upscale-api-key-input">Enter or Paste Any Upscale API Key</label>
                 <div class="key-row">
                   <input
                     class="input-dark"
                     id="upscale-api-key-input"
                     type="password"
-                    placeholder="Paste Hugging Face (hf_...) or Provider API Key..."
+                    placeholder="Paste any upscale API key (hf_..., cd_..., etc.)..."
                     autocomplete="off"
                   />
-                  <button class="btn-pill-light" id="save-upscale-key-btn" type="button">Save Key</button>
+                  <button class="btn-pill-light" id="save-upscale-key-btn" type="button">Add / Save Key</button>
+                  <button class="btn-pill-dark" id="upload-keys-file-btn" type="button">📁 Upload Keys File</button>
                   <button class="btn-pill-dark" id="clear-upscale-key-btn" type="button">Clear</button>
+                  <input
+                    type="file"
+                    id="upscale-keys-file-input"
+                    accept=".json,.txt,.csv,application/json,text/plain,text/csv"
+                    style="display: none;"
+                  />
                 </div>
-                <span class="muted-note" id="upscale-key-note"></span>
+                <span class="muted-note" id="upscale-key-note">
+                  Supports uploading .json (array or key list), .txt (one key per line), or .csv files.
+                </span>
               </div>
             </div>
 
@@ -1234,7 +1258,7 @@
     (function () {
       const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v9_";
+      const STORAGE_PREFIX = "stock_hub_bot_v10_";
 
       const RULES_FEED_URL = "./rules-feed.json";
       const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
@@ -1269,14 +1293,14 @@
           searchPlaceholder: "Search rules, videos, bot, upscaler...",
           channelLink: "Smart Wallet SL Channel ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Adobe Stock Account & Submission Guidelines auto-sync, Dual-Mode AI Image Upscaler (Free 2K/4K/8K & API Key), timestamp alerts, channel videos, AI bot, සහ STOCKIFY-AI.",
+          heroSubtitle: "Adobe Stock Account & Submission Guidelines auto-sync, Dual-Mode AI Image Upscaler (Free 2K/4K/8K & Any API Key), timestamp alerts, channel videos, AI bot, සහ STOCKIFY-AI.",
           heroChannelCta: "Open @smartwalletsl0 Channel ↗",
           heroBotCta: "Open AI Bot",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroGuidelinesCta: "Guidelines Sync",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
-          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & AI API Key)",
+          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & Universal Upscale API Keys)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "ආයුබෝවන්! මම ඔබේ AI Bot. ChatGPT හෝ Gemini වගේ ඕනෑම ප්‍රශ්නයක් අහන්න, නැත්නම් Adobe Stock Title & 49 Keywords ඉල්ලන්න. API key එක Save කරලා start කරන්න!",
           chatPlaceholder: "ඕනෑම ප්‍රශ්නයක් අහන්න හෝ Title & 49 keywords ඉල්ලන්න...",
@@ -1292,14 +1316,14 @@
           searchPlaceholder: "Search rules, videos, bot, upscaler...",
           channelLink: "Smart Wallet SL Channel ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Auto-synced Adobe Stock Account & Submission Guidelines with timestamp alerts, Dual-Mode AI Image Upscaler (Free 2K/4K/8K & API Key), channel videos, AI assistant, and STOCKIFY-AI.",
+          heroSubtitle: "Auto-synced Adobe Stock Account & Submission Guidelines with timestamp alerts, Dual-Mode AI Image Upscaler (Free 2K/4K/8K & Any API Key), channel videos, AI assistant, and STOCKIFY-AI.",
           heroChannelCta: "Open @smartwalletsl0 Channel ↗",
           heroBotCta: "Open AI Bot",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroGuidelinesCta: "Guidelines Sync",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
-          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & AI API Key)",
+          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & Universal Upscale API Keys)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "Welcome! I am your AI Bot. Ask anything like ChatGPT or Gemini, or request an Adobe Stock Title & 49 Keywords. Save your API key to start!",
           chatPlaceholder: "Ask anything or request Title & 49 keywords...",
@@ -1315,14 +1339,14 @@
           searchPlaceholder: "விதிகள், காணொளி, AI, Upscaler தேடுக...",
           channelLink: "Smart Wallet SL சேனல் ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Adobe Stock சமர்ப்பிப்பு வழிகாட்டிகள், Dual-Mode AI Image Upscaler (2K/4K/8K), நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
+          heroSubtitle: "Adobe Stock சமர்ப்பிப்பு வழிகாட்டிகள், Dual-Mode AI Image Upscaler (2K/4K/8K & API Keys), நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
           heroChannelCta: "Open @smartwalletsl0 Channel ↗",
           heroBotCta: "Open AI Bot",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroGuidelinesCta: "Guidelines Sync",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
-          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & AI API Key)",
+          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & Universal Upscale API Keys)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "வணக்கம்! நான் உங்கள் AI Bot. ChatGPT அல்லது Gemini போல கேள்விகள் கேட்கலாம் அல்லது Adobe Stock Title & 49 Keywords கேட்கலாம்.",
           chatPlaceholder: "கேள்வி கேளுங்கள் அல்லது Title & 49 keywords கேளுங்கள்...",
@@ -1399,7 +1423,7 @@
         }
       });
 
-      // 4. Dual-Mode AI Image Upscaler (Option 1: Free Instant | Option 2: API Key)
+      // 4. Dual-Mode AI Image Upscaler + Universal API Key Pool + File Upload
       const TIER_MAX_WIDTH = {
         "2K": 2560,
         "4K": 3840,
@@ -1415,12 +1439,16 @@
       const modeBadge = document.getElementById("upscale-mode-badge");
       const apiUpscalePanel = document.getElementById("api-upscale-panel");
       const upscaleProviderSelect = document.getElementById("upscale-api-provider");
+      const upscaleSavedKeysSelect = document.getElementById("upscale-saved-keys-select");
       const upscaleHfModelWrap = document.getElementById("upscale-hf-model-wrap");
       const upscaleHfModelInput = document.getElementById("upscale-hf-model");
+      const upscaleAuthHeaderSelect = document.getElementById("upscale-auth-header");
       const upscaleCustomUrlWrap = document.getElementById("upscale-custom-url-wrap");
       const upscaleCustomEndpointInput = document.getElementById("upscale-custom-endpoint");
       const upscaleApiKeyInput = document.getElementById("upscale-api-key-input");
       const upscaleKeyNote = document.getElementById("upscale-key-note");
+      const uploadKeysFileBtn = document.getElementById("upload-keys-file-btn");
+      const keysFileInput = document.getElementById("upscale-keys-file-input");
 
       const dropzone = document.getElementById("upscale-dropzone");
       const fileInput = document.getElementById("upscale-file-input");
@@ -1436,24 +1464,79 @@
       const resultMeta = document.getElementById("upscale-result-meta");
       const actionsArea = document.getElementById("upscale-actions");
 
-      const getUpscaleKey = function (prov) {
-        return (localStorage.getItem(STORAGE_PREFIX + "upscale_key_" + prov) || "").trim();
+      const loadKeyPool = function () {
+        try {
+          const raw = localStorage.getItem(STORAGE_PREFIX + "upscale_key_pool");
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (e) {
+          return [];
+        }
+      };
+
+      const saveKeyPool = function (pool) {
+        localStorage.setItem(STORAGE_PREFIX + "upscale_key_pool", JSON.stringify(pool));
+      };
+
+      const maskKey = function (k) {
+        if (!k || k.length <= 8) return k || "";
+        return k.slice(0, 5) + "..." + k.slice(-4);
+      };
+
+      const addKeyToPool = function (label, keyVal, provider) {
+        const trimmedKey = (keyVal || "").trim();
+        if (!trimmedKey) return;
+        const pool = loadKeyPool();
+        const existingIdx = pool.findIndex(function (item) { return item.key === trimmedKey; });
+        const entry = {
+          label: (label || (provider || "API") + " Key") + " (" + maskKey(trimmedKey) + ")",
+          key: trimmedKey,
+          provider: provider || (upscaleProviderSelect?.value || "huggingface")
+        };
+        if (existingIdx >= 0) {
+          pool[existingIdx] = entry;
+        } else {
+          pool.unshift(entry);
+        }
+        saveKeyPool(pool);
+        return trimmedKey;
+      };
+
+      const refreshKeyPoolDropdown = function (selectedKey) {
+        if (!upscaleSavedKeysSelect) return;
+        const pool = loadKeyPool();
+        upscaleSavedKeysSelect.innerHTML = "";
+
+        const placeholder = document.createElement("option");
+        placeholder.value = "";
+        placeholder.textContent = pool.length > 0
+          ? ("-- Select from " + pool.length + " Saved/Uploaded Key(s) --")
+          : "-- No Uploaded/Saved Keys Yet --";
+        upscaleSavedKeysSelect.appendChild(placeholder);
+
+        pool.forEach(function (item) {
+          const opt = document.createElement("option");
+          opt.value = item.key;
+          opt.textContent = item.label;
+          if (selectedKey && item.key === selectedKey) {
+            opt.selected = true;
+          }
+          upscaleSavedKeysSelect.appendChild(opt);
+        });
       };
 
       const syncUpscaleProviderUI = function () {
         const prov = upscaleProviderSelect?.value || "huggingface";
-        if (upscaleHfModelWrap) {
-          upscaleHfModelWrap.style.display = prov === "huggingface" ? "block" : "none";
-        }
         if (upscaleCustomUrlWrap) {
           upscaleCustomUrlWrap.style.display = prov === "custom" ? "block" : "none";
         }
-        const saved = getUpscaleKey(prov);
-        if (upscaleApiKeyInput) upscaleApiKeyInput.value = saved;
+        const currentVal = (upscaleApiKeyInput?.value || "").trim();
+        refreshKeyPoolDropdown(currentVal);
         if (upscaleKeyNote) {
-          upscaleKeyNote.textContent = saved
-            ? ("Saved " + prov.toUpperCase() + " key ready for AI Super-Resolution.")
-            : ("Enter your " + prov.toUpperCase() + " API key and click Save Key.");
+          const poolCount = loadKeyPool().length;
+          upscaleKeyNote.textContent =
+            (currentVal ? ("Active key ready (" + maskKey(currentVal) + "). ") : "") +
+            "Pool has " + poolCount + " key(s). You can paste any upscale key or upload .json / .txt / .csv.";
         }
       };
 
@@ -1466,13 +1549,13 @@
           modeBadge.textContent =
             upscaleMode === "free"
               ? "Option 1: Free Instant"
-              : "Option 2: AI API Key";
+              : "Option 2: Any Upscale API Key";
         }
         if (startBtn) {
           startBtn.textContent =
             upscaleMode === "free"
               ? "Enhance & Upscale Now (Free)"
-              : "Upscale with AI API Key";
+              : "Upscale with Selected API Key";
         }
         syncUpscaleProviderUI();
       };
@@ -1481,22 +1564,105 @@
       modeApiBtn?.addEventListener("click", function () { setUpscaleMode("api"); });
       upscaleProviderSelect?.addEventListener("change", syncUpscaleProviderUI);
 
+      upscaleSavedKeysSelect?.addEventListener("change", function () {
+        const chosenKey = upscaleSavedKeysSelect.value || "";
+        if (chosenKey && upscaleApiKeyInput) {
+          upscaleApiKeyInput.value = chosenKey;
+          syncUpscaleProviderUI();
+        }
+      });
+
       document.getElementById("save-upscale-key-btn")?.addEventListener("click", function () {
         const prov = upscaleProviderSelect?.value || "huggingface";
         const val = (upscaleApiKeyInput?.value || "").trim();
-        if (val) {
-          localStorage.setItem(STORAGE_PREFIX + "upscale_key_" + prov, val);
-        } else {
-          localStorage.removeItem(STORAGE_PREFIX + "upscale_key_" + prov);
+        if (!val) {
+          if (upscaleKeyNote) upscaleKeyNote.textContent = "Please paste an API key first.";
+          return;
         }
+        addKeyToPool(prov.toUpperCase(), val, prov);
         syncUpscaleProviderUI();
       });
 
       document.getElementById("clear-upscale-key-btn")?.addEventListener("click", function () {
-        const prov = upscaleProviderSelect?.value || "huggingface";
-        localStorage.removeItem(STORAGE_PREFIX + "upscale_key_" + prov);
         if (upscaleApiKeyInput) upscaleApiKeyInput.value = "";
+        if (upscaleSavedKeysSelect) upscaleSavedKeysSelect.value = "";
         syncUpscaleProviderUI();
+      });
+
+      uploadKeysFileBtn?.addEventListener("click", function () {
+        keysFileInput?.click();
+      });
+
+      const extractKeysFromContent = function (rawText) {
+        const found = [];
+        const trimmed = (rawText || "").trim();
+        if (!trimmed) return found;
+
+        try {
+          const parsed = JSON.parse(trimmed);
+          const walk = function (obj, nameHint) {
+            if (typeof obj === "string" && obj.trim().length >= 8) {
+              found.push({ name: nameHint || "JSON Key", key: obj.trim() });
+            } else if (Array.isArray(obj)) {
+              obj.forEach(function (el, idx) {
+                if (typeof el === "string" && el.trim().length >= 8) {
+                  found.push({ name: (nameHint || "Key") + " #" + (idx + 1), key: el.trim() });
+                } else if (el && typeof el === "object") {
+                  const k = el.key || el.apiKey || el.api_key || el.token;
+                  if (typeof k === "string" && k.trim().length >= 8) {
+                    found.push({ name: el.name || el.label || el.provider || ("Key #" + (idx + 1)), key: k.trim() });
+                  }
+                }
+              });
+            } else if (obj && typeof obj === "object") {
+              Object.keys(obj).forEach(function (prop) {
+                walk(obj[prop], prop);
+              });
+            }
+          };
+          walk(parsed, "JSON");
+          if (found.length > 0) return found;
+        } catch (e) {}
+
+        const lines = trimmed.split(/\r?\n/);
+        lines.forEach(function (line, idx) {
+          const cleanLine = line.trim();
+          if (!cleanLine || cleanLine.startsWith("#")) return;
+          const parts = cleanLine.split(/[,:\t=]/).map(function (s) { return s.replace(/^["']|["']$/g, "").trim(); }).filter(Boolean);
+          if (parts.length >= 2 && parts[parts.length - 1].length >= 8) {
+            found.push({ name: parts[0], key: parts[parts.length - 1] });
+          } else if (cleanLine.length >= 8) {
+            found.push({ name: "Line #" + (idx + 1), key: cleanLine });
+          }
+        });
+        return found;
+      };
+
+      keysFileInput?.addEventListener("change", function () {
+        const f = keysFileInput.files && keysFileInput.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          const items = extractKeysFromContent(ev.target?.result || "");
+          const prov = upscaleProviderSelect?.value || "huggingface";
+          let firstKey = "";
+          items.forEach(function (it, idx) {
+            addKeyToPool(f.name + " • " + it.name, it.key, prov);
+            if (idx === 0) firstKey = it.key;
+          });
+          if (firstKey && upscaleApiKeyInput) {
+            upscaleApiKeyInput.value = firstKey;
+          }
+          syncUpscaleProviderUI();
+          if (upscaleKeyNote) {
+            upscaleKeyNote.textContent =
+              items.length > 0
+                ? ("Loaded " + items.length + " API key(s) from '" + f.name + "'.")
+                : ("No valid API keys found in '" + f.name + "'.");
+          }
+          keysFileInput.value = "";
+        };
+        reader.readAsText(f);
       });
 
       setUpscaleMode("free");
@@ -1583,7 +1749,7 @@
         return { width: outW, height: outH };
       };
 
-      const scaleImageElementToTier = function (sourceImg, tier, filterMode, labelPrefix) {
+      const renderImageToResult = function (sourceImg, tier, filterMode, labelPrefix) {
         const dims = computeTargetDimensions(sourceImg.width, sourceImg.height, tier);
         const canvas = document.createElement("canvas");
         canvas.width = dims.width;
@@ -1615,31 +1781,55 @@
         if (statusNote) statusNote.textContent = labelPrefix + " (" + tier + ") complete! Click Download below.";
       };
 
+      const resolveImageFromResponseBlob = async function (blob) {
+        if (blob.type && blob.type.startsWith("image/")) {
+          return URL.createObjectURL(blob);
+        }
+        const txt = await blob.text();
+        try {
+          const parsed = JSON.parse(txt);
+          const candidateUrl =
+            parsed?.image ||
+            parsed?.output ||
+            parsed?.url ||
+            (Array.isArray(parsed?.output) ? parsed.output[0] : "") ||
+            (Array.isArray(parsed?.images) ? (parsed.images[0]?.url || parsed.images[0]) : "");
+
+          if (typeof candidateUrl === "string" && candidateUrl.trim()) {
+            if (candidateUrl.startsWith("data:") || candidateUrl.startsWith("http")) {
+              return candidateUrl.trim();
+            }
+            return "data:image/png;base64," + candidateUrl.trim();
+          }
+        } catch (e) {}
+        throw new Error("API response did not contain a valid image.");
+      };
+
       const runApiUpscale = async function (tier, filterMode) {
         const prov = upscaleProviderSelect?.value || "huggingface";
-        const key = ((upscaleApiKeyInput?.value || getUpscaleKey(prov)) || "").trim();
+        const key = (
+          (upscaleApiKeyInput?.value || upscaleSavedKeysSelect?.value || "")
+        ).trim();
 
         if (!key) {
-          throw new Error("කරුණාකර මුලින්ම " + prov.toUpperCase() + " API key එක ඇතුළත් කර Save Key click කරන්න.");
+          throw new Error("කරුණාකර upscale API key එකක් ඇතුළත් කරන්න හෝ upload/select කරන්න.");
         }
         if (!loadedFile) {
           throw new Error("කරුණාකර image file එකක් upload කරන්න.");
         }
 
         let endpoint = "";
-        const headers = {
-          "Authorization": "Bearer " + key
-        };
+        const headers = {};
         let bodyPayload = loadedFile;
 
         if (prov === "huggingface") {
           const modelId = (upscaleHfModelInput?.value || "caidas/swin2SR-classical-sr-x4-64").trim();
           endpoint = "https://router.huggingface.co/hf-inference/models/" + encodeURI(modelId);
+          headers["Authorization"] = "Bearer " + key;
           headers["Content-Type"] = loadedFile.type || "image/jpeg";
         } else if (prov === "clipdrop") {
           const dims = computeTargetDimensions(loadedImage.width, loadedImage.height, tier);
           endpoint = "https://clipdrop-api.co/image-upscaling/v1/upscale";
-          delete headers["Authorization"];
           headers["x-api-key"] = key;
           const fd = new FormData();
           fd.append("image_file", loadedFile);
@@ -1648,7 +1838,13 @@
           bodyPayload = fd;
         } else {
           endpoint = (upscaleCustomEndpointInput?.value || "").trim();
-          if (!endpoint) throw new Error("Custom Upscale Endpoint URL එක ඇතුළත් කරන්න.");
+          if (!endpoint) throw new Error("Custom Upscale API Endpoint URL එක ඇතුළත් කරන්න.");
+          const authType = upscaleAuthHeaderSelect?.value || "Bearer";
+          if (authType === "x-api-key") {
+            headers["x-api-key"] = key;
+          } else {
+            headers["Authorization"] = "Bearer " + key;
+          }
           headers["Content-Type"] = loadedFile.type || "image/jpeg";
         }
 
@@ -1662,26 +1858,30 @@
           let errMsg = "HTTP " + resp.status;
           try {
             const errJson = await resp.json();
-            if (errJson && errJson.error) errMsg = errJson.error;
+            if (errJson && errJson.error) {
+              errMsg = typeof errJson.error === "string" ? errJson.error : JSON.stringify(errJson.error);
+            }
           } catch (e) {}
           throw new Error(errMsg);
         }
 
         const outBlob = await resp.blob();
-        const blobUrl = URL.createObjectURL(outBlob);
+        const imgSrc = await resolveImageFromResponseBlob(outBlob);
+        const shouldRevoke = imgSrc.startsWith("blob:");
 
         await new Promise(function (resolve, reject) {
           const aiImg = new Image();
+          aiImg.crossOrigin = "anonymous";
           aiImg.onload = function () {
-            scaleImageElementToTier(aiImg, tier, filterMode, "AI Super-Res");
-            URL.revokeObjectURL(blobUrl);
+            renderImageToResult(aiImg, tier, filterMode, "AI Super-Res");
+            if (shouldRevoke) URL.revokeObjectURL(imgSrc);
             resolve();
           };
           aiImg.onerror = function () {
-            URL.revokeObjectURL(blobUrl);
-            reject(new Error("AI server returned an unreadable image."));
+            if (shouldRevoke) URL.revokeObjectURL(imgSrc);
+            reject(new Error("Could not render upscaled image from API output."));
           };
-          aiImg.src = blobUrl;
+          aiImg.src = imgSrc;
         });
       };
 
@@ -1699,14 +1899,14 @@
 
         try {
           if (upscaleMode === "api") {
-            if (statusNote) statusNote.textContent = "Running AI Neural Super-Resolution via your API key...";
+            if (statusNote) statusNote.textContent = "Upscaling with your API key...";
             if (progressFill) progressFill.style.width = "60%";
             await runApiUpscale(tier, mode);
           } else {
             if (statusNote) statusNote.textContent = "Upscaling to " + tier + " (Free Instant)...";
             await new Promise(function (r) { setTimeout(r, 150); });
             if (progressFill) progressFill.style.width = "70%";
-            scaleImageElementToTier(loadedImage, tier, mode, "Free Canvas");
+            renderImageToResult(loadedImage, tier, mode, "Free Canvas");
           }
         } catch (e) {
           if (statusNote) statusNote.textContent = "Upscale Error: " + e.message;
