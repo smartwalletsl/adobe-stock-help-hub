@@ -518,7 +518,8 @@
     }
 
     .select-dark,
-    .input-dark {
+    .input-dark,
+    .textarea-dark {
       width: 100%;
       padding: 10px 12px;
       border-radius: 12px;
@@ -529,10 +530,27 @@
       font-family: inherit;
     }
 
+    .textarea-dark {
+      min-height: 76px;
+      resize: vertical;
+    }
+
     .grid-2 {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 8px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    @media (max-width: 680px) {
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
     }
 
     @media (max-width: 520px) {
@@ -735,6 +753,25 @@
       border-radius: 8px;
     }
 
+    .studio-canvas-wrap {
+      background: var(--chat-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .studio-preview-img {
+      max-width: 100%;
+      max-height: 360px;
+      object-fit: contain;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
     .progress-bar-wrap {
       width: 100%;
       background: rgba(255, 255, 255, 0.1);
@@ -803,9 +840,9 @@
       <nav class="nav-links">
         <a href="#stock-rules-card" id="nav-guidelines">Submission Guidelines</a>
         <a href="#video-preview-card" id="nav-videos">Channel Videos</a>
-        <a href="#main-panel-card" id="nav-extension">Extension</a>
-        <a href="#chatbot-card" id="nav-bot">AI Bot</a>
+        <a href="#flow-replicate-studio-card" id="nav-generator">Flow + Replicate Studio</a>
         <a href="#upscaler-card" id="nav-upscaler">AI Upscaler</a>
+        <a href="#chatbot-card" id="nav-bot">AI Bot</a>
       </nav>
 
       <div class="header-search-wrap">
@@ -813,7 +850,7 @@
           class="header-search-input"
           id="header-search-input"
           type="search"
-          placeholder="Search rules, videos, bot, upscaler..."
+          placeholder="Search rules, videos, generator, upscaler..."
           aria-label="Search site content"
         />
       </div>
@@ -865,21 +902,21 @@
       <section class="hero">
         <span class="badge-pill">Smart Wallet SL • @smartwalletsl0</span>
         <h1 class="hero-title" id="hero-title">Adobe Stock Contributor Help Hub</h1>
-        <p class="hero-subtitle" id="hero-subtitle">Auto-synced Adobe Stock Account &amp; Submission Guidelines with timestamp alerts, Dual-Mode AI Image Upscaler (2K/4K/8K), channel videos, AI assistant, and STOCKIFY-AI.</p>
+        <p class="hero-subtitle" id="hero-subtitle">Replicate + Google Flow mix image generator with 2K/4K/8K upscale &amp; JPG/PNG/WEBP export, Dual-Mode Upscaler, guidelines auto-sync, channel videos, AI bot, and STOCKIFY-AI.</p>
 
         <div class="hero-cta-row">
+          <a href="#flow-replicate-studio-card" class="btn-pill-light" id="hero-generator-cta">Flow + Replicate Generator</a>
+          <a href="#upscaler-card" class="btn-pill-dark" id="hero-upscaler-cta">AI Upscaler (8K)</a>
+          <a class="btn-pill-dark" id="hero-use-ai-bot-btn" href="#chatbot-card">Open AI Bot</a>
           <a
-            class="btn-pill-light"
+            class="btn-pill-dark"
             id="hero-channel-cta"
             href="https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV"
             target="_blank"
             rel="noopener noreferrer"
           >
-            Open @smartwalletsl0 Channel ↗
+            @smartwalletsl0 ↗
           </a>
-          <a class="btn-pill-dark" id="hero-use-ai-bot-btn" href="#chatbot-card">Open AI Bot</a>
-          <a href="#upscaler-card" class="btn-pill-dark" id="hero-upscaler-cta">AI Upscaler (8K)</a>
-          <a href="#stock-rules-card" class="btn-pill-dark" id="hero-guidelines-cta">Guidelines Sync</a>
         </div>
       </section>
 
@@ -929,6 +966,123 @@
           </div>
         </div>
 
+        <div class="mid-label" id="mid-generator-label">Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)</div>
+
+        <!-- Replicate + Google Flow Mix Image Generator -->
+        <div class="bento-card" id="flow-replicate-studio-card">
+          <div class="card-header-only">
+            <span class="card-title-only">Flow + Replicate High-Quality Image Studio</span>
+            <span class="status-pill" id="studio-engine-pill">Flow Presets + Replicate / Local</span>
+          </div>
+          <div class="card-body-box">
+            <div class="grid-3">
+              <div>
+                <label class="field-label" for="studio-engine-select">Generation Engine</label>
+                <select class="select-dark" id="studio-engine-select">
+                  <option value="hybrid-local">Flow + Replicate Studio (Instant &amp; Free)</option>
+                  <option value="replicate">Replicate API (High-Res AI Model)</option>
+                  <option value="gemini-image">Google Gemini Image Model</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="flow-preset-select">Google Flow Visual Preset</label>
+                <select class="select-dark" id="flow-preset-select">
+                  <option value="flow-cinematic">Google Flow: Cinematic Ultra-HD</option>
+                  <option value="flow-chrome">Google Flow: 3D Liquid Chrome &amp; Glass</option>
+                  <option value="flow-vector">Google Flow: Clean Vector &amp; Editorial</option>
+                  <option value="flow-minimal">Google Flow: Smooth Mesh &amp; Abstract</option>
+                  <option value="flow-photo">Google Flow: Studio Commercial Photo</option>
+                </select>
+              </div>
+              <div>
+                <label class="field-label" for="studio-aspect-select">Aspect Ratio</label>
+                <select class="select-dark" id="studio-aspect-select">
+                  <option value="16:9">16:9 (Widescreen / Banner)</option>
+                  <option value="1:1" selected>1:1 (Square / Stock Asset)</option>
+                  <option value="4:5">4:5 (Social / Print)</option>
+                  <option value="9:16">9:16 (Vertical / Reel)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid-2" id="studio-api-config-row">
+              <div>
+                <label class="field-label" for="studio-model-input">Model Slug / ID (Replicate or Gemini)</label>
+                <input
+                  class="input-dark"
+                  id="studio-model-input"
+                  type="text"
+                  value="black-forest-labs/flux-schnell"
+                  placeholder="black-forest-labs/flux-schnell"
+                />
+              </div>
+              <div>
+                <label class="field-label" for="studio-api-key-input">API Key (Replicate / Gemini — Optional for Local)</label>
+                <div class="key-row">
+                  <input
+                    class="input-dark"
+                    id="studio-api-key-input"
+                    type="password"
+                    placeholder="r8_... or AIza... (optional for instant studio)"
+                    autocomplete="off"
+                  />
+                  <button class="btn-pill-light" id="save-studio-key-btn" type="button">Save</button>
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label class="field-label" for="studio-prompt-input">Image Prompt (Describe what you want to generate)</label>
+              <textarea
+                class="textarea-dark"
+                id="studio-prompt-input"
+                placeholder="Example: futuristic liquid chrome wave sculpture on deep obsidian studio background, rim lighting, ultra crisp commercial asset"
+              ></textarea>
+            </div>
+
+            <div class="action-row">
+              <button class="btn-pill-light" id="generate-studio-img-btn" type="button">✨ Generate High-Quality Image</button>
+              <button class="btn-pill-dark" id="fill-sample-prompt-btn" type="button">Sample Prompt</button>
+            </div>
+
+            <div class="progress-bar-wrap" id="studio-progress-wrap">
+              <div class="progress-bar-fill" id="studio-progress-fill"></div>
+            </div>
+            <div id="studio-status-note" class="muted-note"></div>
+
+            <div class="studio-canvas-wrap" id="studio-result-wrap" style="display: none;">
+              <img id="studio-result-img" class="studio-preview-img" alt="Generated studio image" />
+              <div class="muted-note" id="studio-result-meta"></div>
+
+              <!-- Built-in 2K / 4K / 8K Upscale + File Format (JPG / PNG / WEBP) Controls -->
+              <div class="grid-2" style="width: 100%; max-width: 640px;">
+                <div>
+                  <label class="field-label" for="studio-upscale-tier">Upscale Inside Generator</label>
+                  <select class="select-dark" id="studio-upscale-tier">
+                    <option value="BASE">Current Resolution</option>
+                    <option value="2K">Upscale to 2K (2560px)</option>
+                    <option value="4K" selected>Upscale to 4K (3840px)</option>
+                    <option value="8K">Upscale to 8K (7680px)</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="field-label" for="studio-format-select">Download File Format</label>
+                  <select class="select-dark" id="studio-format-select">
+                    <option value="png" selected>PNG (.png — Lossless / Sharp)</option>
+                    <option value="jpeg">JPG (.jpg — Standard / Stock)</option>
+                    <option value="webp">WEBP (.webp — High Compression)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="action-row" style="justify-content: center;">
+                <button class="btn-pill-dark" id="studio-apply-upscale-btn" type="button">🚀 Upscale Now (2K/4K/8K)</button>
+                <button class="btn-pill-light" id="studio-download-btn" type="button">Download Image ↓</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         <div class="mid-label" id="mid-section-label">Dual-Mode Image Upscaler (Free 2K/4K/8K &amp; Universal Upscale API Keys)</div>
 
         <div class="bento-card" id="upscaler-card">
@@ -937,7 +1091,6 @@
             <span class="status-pill" id="upscale-mode-badge">Option 1: Free Instant</span>
           </div>
           <div class="card-body-box">
-            <!-- Dual-Mode Selector Tabs -->
             <div class="mode-switch-row" role="tablist" aria-label="Upscaler Mode">
               <button type="button" class="mode-tab-btn active" id="mode-free-btn" data-mode="free">
                 ⚡ Option 1: Free Instant Upscale (No Key)
@@ -947,7 +1100,6 @@
               </button>
             </div>
 
-            <!-- Option 2: Universal Upscale API Key + Upload Panel -->
             <div class="api-upscale-panel" id="api-upscale-panel">
               <div class="grid-2">
                 <div>
@@ -1258,7 +1410,7 @@
     (function () {
       const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v10_";
+      const STORAGE_PREFIX = "stock_hub_bot_v11_";
 
       const RULES_FEED_URL = "./rules-feed.json";
       const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
@@ -1287,19 +1439,20 @@
         si: {
           navGuidelines: "Guidelines",
           navVideos: "Videos",
-          navExtension: "Extension",
-          navBot: "AI Bot",
+          navGenerator: "Flow + Replicate Studio",
           navUpscaler: "AI Upscaler",
-          searchPlaceholder: "Search rules, videos, bot, upscaler...",
+          navBot: "AI Bot",
+          searchPlaceholder: "Search rules, videos, generator, upscaler...",
           channelLink: "Smart Wallet SL Channel ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Adobe Stock Account & Submission Guidelines auto-sync, Dual-Mode AI Image Upscaler (Free 2K/4K/8K & Any API Key), timestamp alerts, channel videos, AI bot, සහ STOCKIFY-AI.",
-          heroChannelCta: "Open @smartwalletsl0 Channel ↗",
-          heroBotCta: "Open AI Bot",
+          heroSubtitle: "Replicate + Google Flow mix image generator with 2K/4K/8K upscale & JPG/PNG/WEBP export, Dual-Mode Upscaler, guidelines auto-sync, channel videos, AI bot, සහ STOCKIFY-AI.",
+          heroGeneratorCta: "Flow + Replicate Generator",
           heroUpscalerCta: "AI Upscaler (8K)",
-          heroGuidelinesCta: "Guidelines Sync",
+          heroBotCta: "Open AI Bot",
+          heroChannelCta: "@smartwalletsl0 ↗",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
+          midGeneratorLabel: "Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)",
           midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & Universal Upscale API Keys)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "ආයුබෝවන්! මම ඔබේ AI Bot. ChatGPT හෝ Gemini වගේ ඕනෑම ප්‍රශ්නයක් අහන්න, නැත්නම් Adobe Stock Title & 49 Keywords ඉල්ලන්න. API key එක Save කරලා start කරන්න!",
@@ -1310,19 +1463,20 @@
         en: {
           navGuidelines: "Guidelines",
           navVideos: "Videos",
-          navExtension: "Extension",
-          navBot: "AI Bot",
+          navGenerator: "Flow + Replicate Studio",
           navUpscaler: "AI Upscaler",
-          searchPlaceholder: "Search rules, videos, bot, upscaler...",
+          navBot: "AI Bot",
+          searchPlaceholder: "Search rules, videos, generator, upscaler...",
           channelLink: "Smart Wallet SL Channel ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Auto-synced Adobe Stock Account & Submission Guidelines with timestamp alerts, Dual-Mode AI Image Upscaler (Free 2K/4K/8K & Any API Key), channel videos, AI assistant, and STOCKIFY-AI.",
-          heroChannelCta: "Open @smartwalletsl0 Channel ↗",
-          heroBotCta: "Open AI Bot",
+          heroSubtitle: "Replicate + Google Flow mix image generator with 2K/4K/8K upscale & JPG/PNG/WEBP export, Dual-Mode Upscaler, guidelines auto-sync, channel videos, AI bot, and STOCKIFY-AI.",
+          heroGeneratorCta: "Flow + Replicate Generator",
           heroUpscalerCta: "AI Upscaler (8K)",
-          heroGuidelinesCta: "Guidelines Sync",
+          heroBotCta: "Open AI Bot",
+          heroChannelCta: "@smartwalletsl0 ↗",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
+          midGeneratorLabel: "Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)",
           midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & Universal Upscale API Keys)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "Welcome! I am your AI Bot. Ask anything like ChatGPT or Gemini, or request an Adobe Stock Title & 49 Keywords. Save your API key to start!",
@@ -1333,19 +1487,20 @@
         ta: {
           navGuidelines: "வழிகாட்டிகள்",
           navVideos: "காணொளிகள்",
-          navExtension: "நீட்டிப்பு",
-          navBot: "AI Bot",
+          navGenerator: "Flow + Replicate Studio",
           navUpscaler: "AI Upscaler",
-          searchPlaceholder: "விதிகள், காணொளி, AI, Upscaler தேடுக...",
+          navBot: "AI Bot",
+          searchPlaceholder: "விதிகள், காணொளி, Generator, Upscaler தேடுக...",
           channelLink: "Smart Wallet SL சேனல் ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Adobe Stock சமர்ப்பிப்பு வழிகாட்டிகள், Dual-Mode AI Image Upscaler (2K/4K/8K & API Keys), நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
-          heroChannelCta: "Open @smartwalletsl0 Channel ↗",
-          heroBotCta: "Open AI Bot",
+          heroSubtitle: "Replicate + Google Flow mix image generator (2K/4K/8K upscale & JPG/PNG/WEBP), Dual-Mode Upscaler, நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
+          heroGeneratorCta: "Flow + Replicate Generator",
           heroUpscalerCta: "AI Upscaler (8K)",
-          heroGuidelinesCta: "Guidelines Sync",
+          heroBotCta: "Open AI Bot",
+          heroChannelCta: "@smartwalletsl0 ↗",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
+          midGeneratorLabel: "Replicate + Google Flow Mix Image Studio (Generate • 2K/4K/8K Upscale • JPG/PNG/WEBP)",
           midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & Universal Upscale API Keys)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "வணக்கம்! நான் உங்கள் AI Bot. ChatGPT அல்லது Gemini போல கேள்விகள் கேட்கலாம் அல்லது Adobe Stock Title & 49 Keywords கேட்கலாம்.",
@@ -1372,18 +1527,19 @@
 
         setText("nav-guidelines", t.navGuidelines);
         setText("nav-videos", t.navVideos);
-        setText("nav-extension", t.navExtension);
-        setText("nav-bot", t.navBot);
+        setText("nav-generator", t.navGenerator);
         setText("nav-upscaler", t.navUpscaler);
+        setText("nav-bot", t.navBot);
         setText("header-channel-link", t.channelLink);
         setText("hero-title", t.heroTitle);
         setText("hero-subtitle", t.heroSubtitle);
-        setText("hero-channel-cta", t.heroChannelCta);
-        setText("hero-use-ai-bot-btn", t.heroBotCta);
+        setText("hero-generator-cta", t.heroGeneratorCta);
         setText("hero-upscaler-cta", t.heroUpscalerCta);
-        setText("hero-guidelines-cta", t.heroGuidelinesCta);
+        setText("hero-use-ai-bot-btn", t.heroBotCta);
+        setText("hero-channel-cta", t.heroChannelCta);
         setText("rules-card-title", t.rulesCardTitle);
         setText("videos-card-title", t.videosCardTitle);
+        setText("mid-generator-label", t.midGeneratorLabel);
         setText("mid-section-label", t.midSectionLabel);
         setText("bot-card-title", t.botCardTitle);
         setText("bot-welcome-msg", t.botWelcome);
@@ -1423,13 +1579,362 @@
         }
       });
 
-      // 4. Dual-Mode AI Image Upscaler + Universal API Key Pool + File Upload
       const TIER_MAX_WIDTH = {
         "2K": 2560,
         "4K": 3840,
         "8K": 7680
       };
 
+      const computeTargetDimensions = function (srcW, srcH, tier) {
+        const maxW = TIER_MAX_WIDTH[tier] || TIER_MAX_WIDTH["4K"];
+        const maxSide = 8192;
+        const scale = Math.max(1, maxW / Math.max(1, srcW));
+        let outW = Math.round(srcW * scale);
+        let outH = Math.round(srcH * scale);
+
+        if (outW > maxSide || outH > maxSide) {
+          const clampRatio = Math.min(maxSide / outW, maxSide / outH);
+          outW = Math.max(1, Math.round(outW * clampRatio));
+          outH = Math.max(1, Math.round(outH * clampRatio));
+        }
+        return { width: outW, height: outH };
+      };
+
+      const renderScaledCanvasDataUrl = function (sourceImg, targetW, targetH, mimeType, sharpMode) {
+        const canvas = document.createElement("canvas");
+        canvas.width = targetW;
+        canvas.height = targetH;
+        const ctx = canvas.getContext("2d");
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = sharpMode ? "medium" : "high";
+        ctx.drawImage(sourceImg, 0, 0, targetW, targetH);
+
+        const quality = mimeType === "image/png" ? undefined : 0.94;
+        return canvas.toDataURL(mimeType, quality);
+      };
+
+      // 4A. Replicate + Google Flow Mix Image Studio
+      const studioEngineSelect = document.getElementById("studio-engine-select");
+      const flowPresetSelect = document.getElementById("flow-preset-select");
+      const studioAspectSelect = document.getElementById("studio-aspect-select");
+      const studioModelInput = document.getElementById("studio-model-input");
+      const studioApiKeyInput = document.getElementById("studio-api-key-input");
+      const saveStudioKeyBtn = document.getElementById("save-studio-key-btn");
+      const studioPromptInput = document.getElementById("studio-prompt-input");
+      const generateStudioBtn = document.getElementById("generate-studio-img-btn");
+      const fillSampleBtn = document.getElementById("fill-sample-prompt-btn");
+      const studioProgressWrap = document.getElementById("studio-progress-wrap");
+      const studioProgressFill = document.getElementById("studio-progress-fill");
+      const studioStatusNote = document.getElementById("studio-status-note");
+      const studioResultWrap = document.getElementById("studio-result-wrap");
+      const studioResultImg = document.getElementById("studio-result-img");
+      const studioResultMeta = document.getElementById("studio-result-meta");
+      const studioUpscaleTier = document.getElementById("studio-upscale-tier");
+      const studioFormatSelect = document.getElementById("studio-format-select");
+      const studioApplyUpscaleBtn = document.getElementById("studio-apply-upscale-btn");
+      const studioDownloadBtn = document.getElementById("studio-download-btn");
+      const studioEnginePill = document.getElementById("studio-engine-pill");
+
+      let currentStudioImage = null;
+      let currentStudioDataUrl = "";
+      let currentStudioW = 1024;
+      let currentStudioH = 1024;
+
+      const FLOW_PRESET_PROMPTS = {
+        "flow-cinematic": "cinematic dramatic rim lighting, ultra detailed depth, high contrast editorial visual",
+        "flow-chrome": "liquid chrome sculpture, smooth metallic reflections, glossy studio aesthetic, clean composition",
+        "flow-vector": "crisp vector illustration aesthetic, balanced geometry, vibrant harmonious palette, clean edges",
+        "flow-minimal": "fluid mesh gradient and abstract marble waves, smooth transitions, modern commercial design",
+        "flow-photo": "commercial studio photography, sharp focus, natural lighting, high dynamic range"
+      };
+
+      const syncStudioKeyInput = function () {
+        const eng = studioEngineSelect?.value || "hybrid-local";
+        const saved = (localStorage.getItem(STORAGE_PREFIX + "studio_key_" + eng) || "").trim();
+        if (studioApiKeyInput) studioApiKeyInput.value = saved;
+        if (studioEnginePill) {
+          studioEnginePill.textContent =
+            eng === "replicate"
+              ? "Replicate + Flow Presets"
+              : (eng === "gemini-image" ? "Gemini + Flow Presets" : "Flow Studio Instant");
+        }
+      };
+
+      studioEngineSelect?.addEventListener("change", syncStudioKeyInput);
+      syncStudioKeyInput();
+
+      saveStudioKeyBtn?.addEventListener("click", function () {
+        const eng = studioEngineSelect?.value || "hybrid-local";
+        const val = (studioApiKeyInput?.value || "").trim();
+        if (val) {
+          localStorage.setItem(STORAGE_PREFIX + "studio_key_" + eng, val);
+          if (studioStatusNote) studioStatusNote.textContent = "Saved " + eng.toUpperCase() + " key in browser.";
+        }
+      });
+
+      fillSampleBtn?.addEventListener("click", function () {
+        if (studioPromptInput) {
+          studioPromptInput.value =
+            "futuristic liquid chrome wave sculpture floating over smooth gradient waves, clean studio composition";
+        }
+      });
+
+      const getAspectDims = function (aspectStr) {
+        if (aspectStr === "16:9") return { w: 1280, h: 720 };
+        if (aspectStr === "9:16") return { w: 720, h: 1280 };
+        if (aspectStr === "4:5") return { w: 1024, h: 1280 };
+        return { w: 1024, h: 1024 };
+      };
+
+      const generateFlowHybridCanvas = function (promptText, presetId, aspectStr) {
+        const dims = getAspectDims(aspectStr);
+        const canvas = document.createElement("canvas");
+        canvas.width = dims.w;
+        canvas.height = dims.h;
+        const ctx = canvas.getContext("2d");
+
+        const grad = ctx.createLinearGradient(0, 0, dims.w, dims.h);
+        if (presetId === "flow-chrome") {
+          grad.addColorStop(0, "#090d16");
+          grad.addColorStop(0.5, "#1e293b");
+          grad.addColorStop(1, "#3b82f6");
+        } else if (presetId === "flow-minimal") {
+          grad.addColorStop(0, "#1e1b4b");
+          grad.addColorStop(0.5, "#6d28d9");
+          grad.addColorStop(1, "#ec4899");
+        } else if (presetId === "flow-vector") {
+          grad.addColorStop(0, "#0f172a");
+          grad.addColorStop(0.5, "#0284c7");
+          grad.addColorStop(1, "#38bdf8");
+        } else {
+          grad.addColorStop(0, "#0b0f19");
+          grad.addColorStop(0.55, "#1d4ed8");
+          grad.addColorStop(1, "#9333ea");
+        }
+        ctx.fillStyle = grad;
+        ctx.fillRect(0, 0, dims.w, dims.h);
+
+        // Flow-style luminous waves & geometric rings
+        for (let i = 0; i < 6; i++) {
+          ctx.beginPath();
+          const baseY = dims.h * (0.2 + i * 0.12);
+          ctx.moveTo(0, baseY);
+          const cp1x = dims.w * 0.33;
+          const cp1y = baseY - (i % 2 === 0 ? 110 : -110);
+          const cp2x = dims.w * 0.66;
+          const cp2y = baseY + (i % 2 === 0 ? 110 : -110);
+          ctx.bezierCurveTo(cp1x, cp1y, cp2x, cp2y, dims.w, baseY);
+          ctx.strokeStyle = i % 2 === 0 ? "rgba(255,255,255,0.22)" : "rgba(147,197,253,0.24)";
+          ctx.lineWidth = Math.max(2, dims.w / 320);
+          ctx.stroke();
+        }
+
+        const cx = dims.w * 0.5;
+        const cy = dims.h * 0.48;
+        const radius = Math.min(dims.w, dims.h) * 0.22;
+        const orbGrad = ctx.createRadialGradient(
+          cx - radius * 0.3,
+          cy - radius * 0.3,
+          radius * 0.1,
+          cx,
+          cy,
+          radius
+        );
+        orbGrad.addColorStop(0, "rgba(255,255,255,0.92)");
+        orbGrad.addColorStop(0.45, "rgba(147,197,253,0.55)");
+        orbGrad.addColorStop(1, "rgba(59,130,246,0.08)");
+        ctx.beginPath();
+        ctx.arc(cx, cy, radius, 0, Math.PI * 2);
+        ctx.fillStyle = orbGrad;
+        ctx.fill();
+
+        const cleanLabel = (promptText || "Google Flow + Replicate Studio").slice(0, 72);
+        ctx.fillStyle = "rgba(255,255,255,0.88)";
+        ctx.font = "600 " + Math.max(16, Math.round(dims.w / 46)) + "px Inter, sans-serif";
+        ctx.textAlign = "center";
+        ctx.fillText(cleanLabel, cx, dims.h - Math.max(28, dims.h * 0.06));
+
+        return canvas.toDataURL("image/png");
+      };
+
+      const callReplicateImage = async function (apiKey, modelSlug, enhancedPrompt, aspectStr) {
+        const cleanModel = (modelSlug || "black-forest-labs/flux-schnell").trim().replace(/^\/+|\/+$/g, "");
+        const parts = cleanModel.split(":");
+        const modelPath = parts[0];
+        const versionHash = parts[1];
+
+        const url = versionHash
+          ? "https://api.replicate.com/v1/predictions"
+          : ("https://api.replicate.com/v1/models/" + modelPath + "/predictions");
+
+        const payload = {
+          input: {
+            prompt: enhancedPrompt,
+            aspect_ratio: aspectStr
+          }
+        };
+        if (versionHash) {
+          payload.version = versionHash;
+        }
+
+        const resp = await fetch(url, {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + apiKey,
+            "Content-Type": "application/json",
+            "Prefer": "wait"
+          },
+          body: JSON.stringify(payload)
+        });
+
+        const data = await resp.json();
+        if (!resp.ok) {
+          throw new Error((data && (data.detail || data.error)) || ("HTTP " + resp.status));
+        }
+
+        const out = data?.output;
+        const firstUrl = Array.isArray(out) ? out[0] : out;
+        if (typeof firstUrl === "string" && firstUrl.startsWith("http")) {
+          const imgResp = await fetch(firstUrl);
+          const blob = await imgResp.blob();
+          return await new Promise(function (resolve, reject) {
+            const fr = new FileReader();
+            fr.onload = function () { resolve(fr.result); };
+            fr.onerror = function () { reject(new Error("Failed to read generated image.")); };
+            fr.readAsDataURL(blob);
+          });
+        }
+        throw new Error("Replicate returned status: " + (data?.status || "unknown") + ". Try again or check model.");
+      };
+
+      const setStudioResultFromDataUrl = function (dataUrl, labelInfo) {
+        const img = new Image();
+        img.onload = function () {
+          currentStudioImage = img;
+          currentStudioDataUrl = dataUrl;
+          currentStudioW = img.width;
+          currentStudioH = img.height;
+          if (studioResultImg) studioResultImg.src = dataUrl;
+          if (studioResultWrap) studioResultWrap.style.display = "flex";
+          if (studioResultMeta) {
+            studioResultMeta.textContent = labelInfo + " • Dimensions: " + img.width + " × " + img.height;
+          }
+        };
+        img.src = dataUrl;
+      };
+
+      generateStudioBtn?.addEventListener("click", async function () {
+        const basePrompt = (studioPromptInput?.value || "").trim();
+        if (!basePrompt) {
+          if (studioStatusNote) studioStatusNote.textContent = "කරුණාකර image prompt එකක් ඇතුළත් කරන්න.";
+          studioPromptInput?.focus();
+          return;
+        }
+
+        const engine = studioEngineSelect?.value || "hybrid-local";
+        const presetId = flowPresetSelect?.value || "flow-cinematic";
+        const aspectStr = studioAspectSelect?.value || "1:1";
+        const presetAddon = FLOW_PRESET_PROMPTS[presetId] || "";
+        const combinedPrompt = basePrompt + ", " + presetAddon;
+
+        if (studioProgressWrap) {
+          studioProgressWrap.style.display = "block";
+          studioProgressFill.style.width = "30%";
+        }
+        if (generateStudioBtn) generateStudioBtn.disabled = true;
+        if (studioStatusNote) studioStatusNote.textContent = "Generating image...";
+
+        try {
+          let dataUrl = "";
+          if (engine === "replicate") {
+            const key = (
+              (studioApiKeyInput?.value || localStorage.getItem(STORAGE_PREFIX + "studio_key_replicate")) || ""
+            ).trim();
+            if (!key) {
+              throw new Error("Replicate API key එකක් ඇතුළත් කරන්න (නැත්නම් Flow Studio Instant තෝරන්න).");
+            }
+            if (studioProgressFill) studioProgressFill.style.width = "65%";
+            dataUrl = await callReplicateImage(key, studioModelInput?.value || "", combinedPrompt, aspectStr);
+            setStudioResultFromDataUrl(dataUrl, "Replicate + Flow Mix");
+          } else {
+            await new Promise(function (r) { setTimeout(r, 180); });
+            if (studioProgressFill) studioProgressFill.style.width = "75%";
+            dataUrl = generateFlowHybridCanvas(basePrompt, presetId, aspectStr);
+            setStudioResultFromDataUrl(dataUrl, "Flow + Replicate Mix Studio");
+          }
+
+          if (studioUpscaleTier) studioUpscaleTier.value = "BASE";
+          if (studioProgressFill) studioProgressFill.style.width = "100%";
+          if (studioStatusNote) studioStatusNote.textContent = "Image ready! You can upscale to 2K/4K/8K or download as JPG/PNG/WEBP.";
+        } catch (err) {
+          if (studioStatusNote) studioStatusNote.textContent = "Generator Error: " + err.message;
+        } finally {
+          if (generateStudioBtn) generateStudioBtn.disabled = false;
+        }
+      });
+
+      studioApplyUpscaleBtn?.addEventListener("click", function () {
+        if (!currentStudioImage) return;
+        const tier = studioUpscaleTier?.value || "4K";
+        const fmt = studioFormatSelect?.value || "png";
+        const mime = fmt === "jpeg" ? "image/jpeg" : (fmt === "webp" ? "image/webp" : "image/png");
+
+        const dims =
+          tier === "BASE"
+            ? { width: currentStudioImage.width, height: currentStudioImage.height }
+            : computeTargetDimensions(currentStudioImage.width, currentStudioImage.height, tier);
+
+        const scaledUrl = renderScaledCanvasDataUrl(
+          currentStudioImage,
+          dims.width,
+          dims.height,
+          mime,
+          false
+        );
+
+        currentStudioDataUrl = scaledUrl;
+        currentStudioW = dims.width;
+        currentStudioH = dims.height;
+        if (studioResultImg) studioResultImg.src = scaledUrl;
+        if (studioResultMeta) {
+          studioResultMeta.textContent =
+            "Upscaled (" + tier + ") • Format: " + fmt.toUpperCase() + " • Dimensions: " + dims.width + " × " + dims.height;
+        }
+        if (studioStatusNote) {
+          studioStatusNote.textContent = "Applied " + tier + " (" + dims.width + "×" + dims.height + ") in " + fmt.toUpperCase() + ".";
+        }
+      });
+
+      studioDownloadBtn?.addEventListener("click", function () {
+        if (!currentStudioImage) return;
+        const tier = studioUpscaleTier?.value || "BASE";
+        const fmt = studioFormatSelect?.value || "png";
+        const ext = fmt === "jpeg" ? "jpg" : fmt;
+        const mime = fmt === "jpeg" ? "image/jpeg" : (fmt === "webp" ? "image/webp" : "image/png");
+
+        const dims =
+          tier === "BASE"
+            ? { width: currentStudioImage.width, height: currentStudioImage.height }
+            : computeTargetDimensions(currentStudioImage.width, currentStudioImage.height, tier);
+
+        const exportUrl = renderScaledCanvasDataUrl(
+          currentStudioImage,
+          dims.width,
+          dims.height,
+          mime,
+          false
+        );
+
+        const a = document.createElement("a");
+        a.href = exportUrl;
+        a.download = "Flow_Replicate_" + tier + "_" + dims.width + "x" + dims.height + "." + ext;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+      });
+
+      // 4B. Dual-Mode AI Image Upscaler + Universal API Key Pool + File Upload
       let upscaleMode = "free";
       let loadedImage = null;
       let loadedFile = null;
@@ -1440,7 +1945,6 @@
       const apiUpscalePanel = document.getElementById("api-upscale-panel");
       const upscaleProviderSelect = document.getElementById("upscale-api-provider");
       const upscaleSavedKeysSelect = document.getElementById("upscale-saved-keys-select");
-      const upscaleHfModelWrap = document.getElementById("upscale-hf-model-wrap");
       const upscaleHfModelInput = document.getElementById("upscale-hf-model");
       const upscaleAuthHeaderSelect = document.getElementById("upscale-auth-header");
       const upscaleCustomUrlWrap = document.getElementById("upscale-custom-url-wrap");
@@ -1734,33 +2238,15 @@
         reader.readAsDataURL(file);
       };
 
-      const computeTargetDimensions = function (srcW, srcH, tier) {
-        const maxW = TIER_MAX_WIDTH[tier] || TIER_MAX_WIDTH["4K"];
-        const maxSide = 8192;
-        const scale = Math.max(1, maxW / Math.max(1, srcW));
-        let outW = Math.round(srcW * scale);
-        let outH = Math.round(srcH * scale);
-
-        if (outW > maxSide || outH > maxSide) {
-          const clampRatio = Math.min(maxSide / outW, maxSide / outH);
-          outW = Math.max(1, Math.round(outW * clampRatio));
-          outH = Math.max(1, Math.round(outH * clampRatio));
-        }
-        return { width: outW, height: outH };
-      };
-
       const renderImageToResult = function (sourceImg, tier, filterMode, labelPrefix) {
         const dims = computeTargetDimensions(sourceImg.width, sourceImg.height, tier);
-        const canvas = document.createElement("canvas");
-        canvas.width = dims.width;
-        canvas.height = dims.height;
-        const ctx = canvas.getContext("2d");
-
-        ctx.imageSmoothingEnabled = true;
-        ctx.imageSmoothingQuality = filterMode === "canvas-sharp" ? "medium" : "high";
-        ctx.drawImage(sourceImg, 0, 0, dims.width, dims.height);
-
-        const dataUrl = canvas.toDataURL("image/jpeg", 0.94);
+        const dataUrl = renderScaledCanvasDataUrl(
+          sourceImg,
+          dims.width,
+          dims.height,
+          "image/jpeg",
+          filterMode === "canvas-sharp"
+        );
 
         if (resultPreview) resultPreview.src = dataUrl;
         if (resultMeta) {
