@@ -45,7 +45,7 @@
     html[data-theme="light"] {
       --bg: #f4f6fa;
       --surface: rgba(255, 255, 255, 0.94);
-      --surface-2: rgba(238, 242, 48, 0.98);
+      --surface-2: rgba(238, 242, 248, 0.98);
       --popover-bg: #ffffff;
       --toast-bg: #ffffff;
       --chat-bg: #f8fafc;
@@ -637,6 +637,55 @@
       flex-wrap: wrap;
     }
 
+    /* Dual-Mode Upscaler Styles */
+    .mode-switch-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--chat-bg);
+      padding: 5px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 560px) {
+      .mode-switch-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .mode-tab-btn {
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      text-align: center;
+      transition: 0.18s ease;
+    }
+
+    .mode-tab-btn.active {
+      background: var(--accent);
+      color: var(--accent-text);
+    }
+
+    .api-upscale-panel {
+      background: var(--item-bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .api-upscale-panel.show {
+      display: flex;
+    }
+
     .upscale-dropzone {
       border: 2px dashed var(--border);
       border-radius: 14px;
@@ -817,7 +866,7 @@
       <section class="hero">
         <span class="badge-pill">Smart Wallet SL • @smartwalletsl0</span>
         <h1 class="hero-title" id="hero-title">Adobe Stock Contributor Help Hub</h1>
-        <p class="hero-subtitle" id="hero-subtitle">Auto-synced Adobe Stock Account &amp; Submission Guidelines with timestamp alerts, AI Image Upscaler (2K/4K/8K), channel videos, AI assistant, and STOCKIFY-AI.</p>
+        <p class="hero-subtitle" id="hero-subtitle">Auto-synced Adobe Stock Account &amp; Submission Guidelines with timestamp alerts, Dual-Mode AI Image Upscaler (2K/4K/8K), channel videos, AI assistant, and STOCKIFY-AI.</p>
 
         <div class="hero-cta-row">
           <a
@@ -881,17 +930,77 @@
           </div>
         </div>
 
-        <div class="mid-label" id="mid-section-label">AI Super Resolution Upscaler (2K / 4K / 8K)</div>
+        <div class="mid-label" id="mid-section-label">Dual-Mode Image Upscaler (Free 2K/4K/8K &amp; AI API Key)</div>
 
         <div class="bento-card" id="upscaler-card">
           <div class="card-header-only">
-            <span class="card-title-only">Smart AI Image Upscaler (2K • 4K • 8K UHD)</span>
-            <span class="status-pill">High-Res Super Resolution</span>
+            <span class="card-title-only">Smart Image Upscaler (2K • 4K • 8K UHD)</span>
+            <span class="status-pill" id="upscale-mode-badge">Option 1: Free Instant</span>
           </div>
           <div class="card-body-box">
+            <!-- Dual-Mode Selector Tabs -->
+            <div class="mode-switch-row" role="tablist" aria-label="Upscaler Mode">
+              <button type="button" class="mode-tab-btn active" id="mode-free-btn" data-mode="free">
+                ⚡ Option 1: Free Instant Upscale (No Key)
+              </button>
+              <button type="button" class="mode-tab-btn" id="mode-api-btn" data-mode="api">
+                🔑 Option 2: AI Super-Resolution (Use API Key)
+              </button>
+            </div>
+
+            <!-- Option 2: API Key Panel (Shown when API Mode selected) -->
+            <div class="api-upscale-panel" id="api-upscale-panel">
+              <div class="grid-2">
+                <div>
+                  <label class="field-label" for="upscale-api-provider">AI Upscale Provider</label>
+                  <select class="select-dark" id="upscale-api-provider">
+                    <option value="huggingface">Hugging Face AI (Free Token • Swin2SR / SDx4)</option>
+                    <option value="clipdrop">ClipDrop / Stability AI Upscaler</option>
+                    <option value="custom">Custom Upscale Endpoint URL</option>
+                  </select>
+                </div>
+                <div id="upscale-hf-model-wrap">
+                  <label class="field-label" for="upscale-hf-model">AI Upscale Model</label>
+                  <input
+                    class="input-dark"
+                    id="upscale-hf-model"
+                    type="text"
+                    value="caidas/swin2SR-classical-sr-x4-64"
+                    placeholder="caidas/swin2SR-classical-sr-x4-64"
+                  />
+                </div>
+              </div>
+
+              <div id="upscale-custom-url-wrap" style="display: none;">
+                <label class="field-label" for="upscale-custom-endpoint">Custom Upscale API Endpoint</label>
+                <input
+                  class="input-dark"
+                  id="upscale-custom-endpoint"
+                  type="text"
+                  placeholder="https://your-upscale-api.example.com/upscale"
+                />
+              </div>
+
+              <div>
+                <label class="field-label" for="upscale-api-key-input">Your Upscaler API Key (Saved in Browser)</label>
+                <div class="key-row">
+                  <input
+                    class="input-dark"
+                    id="upscale-api-key-input"
+                    type="password"
+                    placeholder="Paste Hugging Face (hf_...) or Provider API Key..."
+                    autocomplete="off"
+                  />
+                  <button class="btn-pill-light" id="save-upscale-key-btn" type="button">Save Key</button>
+                  <button class="btn-pill-dark" id="clear-upscale-key-btn" type="button">Clear</button>
+                </div>
+                <span class="muted-note" id="upscale-key-note"></span>
+              </div>
+            </div>
+
             <div class="grid-2">
               <div>
-                <label class="field-label" for="upscale-target-select">Target Tier</label>
+                <label class="field-label" for="upscale-target-select">Target Resolution Tier</label>
                 <select class="select-dark" id="upscale-target-select">
                   <option value="2K">2K UHD (Up to 2560px Width)</option>
                   <option value="4K" selected>4K UHD (Up to 3840px Width)</option>
@@ -899,10 +1008,10 @@
                 </select>
               </div>
               <div>
-                <label class="field-label" for="upscale-engine-select">Upscaling Mode</label>
+                <label class="field-label" for="upscale-engine-select">Refinement Filter</label>
                 <select class="select-dark" id="upscale-engine-select">
-                  <option value="canvas-hq">High-Smoothing Canvas (Instant &amp; Free)</option>
-                  <option value="canvas-sharp">Crisp Edge Canvas (Instant &amp; Free)</option>
+                  <option value="canvas-hq">High-Smoothing Bicubic (Clean &amp; Smooth)</option>
+                  <option value="canvas-sharp">Crisp Edge Enhancement (Sharper Lines)</option>
                 </select>
               </div>
             </div>
@@ -1125,7 +1234,7 @@
     (function () {
       const CHANNEL_URL = "https://youtube.com/@smartwalletsl0?si=wmJQ_mrepimyPWjV";
       const DRIVE_EXT_URL = "https://drive.google.com/file/d/1M1kdFSqMycQHjHUIfLIAaHIDnrTHYyXp/view?usp=sharing";
-      const STORAGE_PREFIX = "stock_hub_bot_v8_";
+      const STORAGE_PREFIX = "stock_hub_bot_v9_";
 
       const RULES_FEED_URL = "./rules-feed.json";
       const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
@@ -1160,14 +1269,14 @@
           searchPlaceholder: "Search rules, videos, bot, upscaler...",
           channelLink: "Smart Wallet SL Channel ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Adobe Stock Account & Submission Guidelines auto-sync, AI Image Upscaler (2K/4K/8K), timestamp alerts, channel videos, AI bot, සහ STOCKIFY-AI.",
+          heroSubtitle: "Adobe Stock Account & Submission Guidelines auto-sync, Dual-Mode AI Image Upscaler (Free 2K/4K/8K & API Key), timestamp alerts, channel videos, AI bot, සහ STOCKIFY-AI.",
           heroChannelCta: "Open @smartwalletsl0 Channel ↗",
           heroBotCta: "Open AI Bot",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroGuidelinesCta: "Guidelines Sync",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
-          midSectionLabel: "Extension, Phone App & AI Bot",
+          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & AI API Key)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "ආයුබෝවන්! මම ඔබේ AI Bot. ChatGPT හෝ Gemini වගේ ඕනෑම ප්‍රශ්නයක් අහන්න, නැත්නම් Adobe Stock Title & 49 Keywords ඉල්ලන්න. API key එක Save කරලා start කරන්න!",
           chatPlaceholder: "ඕනෑම ප්‍රශ්නයක් අහන්න හෝ Title & 49 keywords ඉල්ලන්න...",
@@ -1183,14 +1292,14 @@
           searchPlaceholder: "Search rules, videos, bot, upscaler...",
           channelLink: "Smart Wallet SL Channel ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Auto-synced Adobe Stock Account & Submission Guidelines with timestamp alerts, AI Image Upscaler (2K/4K/8K), channel videos, AI assistant, and STOCKIFY-AI.",
+          heroSubtitle: "Auto-synced Adobe Stock Account & Submission Guidelines with timestamp alerts, Dual-Mode AI Image Upscaler (Free 2K/4K/8K & API Key), channel videos, AI assistant, and STOCKIFY-AI.",
           heroChannelCta: "Open @smartwalletsl0 Channel ↗",
           heroBotCta: "Open AI Bot",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroGuidelinesCta: "Guidelines Sync",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
-          midSectionLabel: "Extension, Phone App & AI Bot",
+          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & AI API Key)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "Welcome! I am your AI Bot. Ask anything like ChatGPT or Gemini, or request an Adobe Stock Title & 49 Keywords. Save your API key to start!",
           chatPlaceholder: "Ask anything or request Title & 49 keywords...",
@@ -1206,14 +1315,14 @@
           searchPlaceholder: "விதிகள், காணொளி, AI, Upscaler தேடுக...",
           channelLink: "Smart Wallet SL சேனல் ↗",
           heroTitle: "Adobe Stock Contributor Help Hub",
-          heroSubtitle: "Adobe Stock சமர்ப்பிப்பு வழிகாட்டிகள், AI Image Upscaler (2K/4K/8K), நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
+          heroSubtitle: "Adobe Stock சமர்ப்பிப்பு வழிகாட்டிகள், Dual-Mode AI Image Upscaler (2K/4K/8K), நேர அறிவிப்புகள், சேனல் காணொளிகள், AI Bot மற்றும் STOCKIFY-AI.",
           heroChannelCta: "Open @smartwalletsl0 Channel ↗",
           heroBotCta: "Open AI Bot",
           heroUpscalerCta: "AI Upscaler (8K)",
           heroGuidelinesCta: "Guidelines Sync",
           rulesCardTitle: "Account & Submission Guidelines (Auto-Sync)",
           videosCardTitle: "Adobe Stock Channel Videos",
-          midSectionLabel: "Extension, Phone App & AI Bot",
+          midSectionLabel: "Dual-Mode Image Upscaler (Free 2K/4K/8K & AI API Key)",
           botCardTitle: "AI Assistant Bot (ChatGPT / Gemini Style)",
           botWelcome: "வணக்கம்! நான் உங்கள் AI Bot. ChatGPT அல்லது Gemini போல கேள்விகள் கேட்கலாம் அல்லது Adobe Stock Title & 49 Keywords கேட்கலாம்.",
           chatPlaceholder: "கேள்வி கேளுங்கள் அல்லது Title & 49 keywords கேளுங்கள்...",
@@ -1290,12 +1399,28 @@
         }
       });
 
-      // 4. AI Image Upscaler (2K, 4K, 8K) Logic
+      // 4. Dual-Mode AI Image Upscaler (Option 1: Free Instant | Option 2: API Key)
       const TIER_MAX_WIDTH = {
         "2K": 2560,
         "4K": 3840,
         "8K": 7680
       };
+
+      let upscaleMode = "free";
+      let loadedImage = null;
+      let loadedFile = null;
+
+      const modeFreeBtn = document.getElementById("mode-free-btn");
+      const modeApiBtn = document.getElementById("mode-api-btn");
+      const modeBadge = document.getElementById("upscale-mode-badge");
+      const apiUpscalePanel = document.getElementById("api-upscale-panel");
+      const upscaleProviderSelect = document.getElementById("upscale-api-provider");
+      const upscaleHfModelWrap = document.getElementById("upscale-hf-model-wrap");
+      const upscaleHfModelInput = document.getElementById("upscale-hf-model");
+      const upscaleCustomUrlWrap = document.getElementById("upscale-custom-url-wrap");
+      const upscaleCustomEndpointInput = document.getElementById("upscale-custom-endpoint");
+      const upscaleApiKeyInput = document.getElementById("upscale-api-key-input");
+      const upscaleKeyNote = document.getElementById("upscale-key-note");
 
       const dropzone = document.getElementById("upscale-dropzone");
       const fileInput = document.getElementById("upscale-file-input");
@@ -1311,10 +1436,74 @@
       const resultMeta = document.getElementById("upscale-result-meta");
       const actionsArea = document.getElementById("upscale-actions");
 
-      let loadedImage = null;
+      const getUpscaleKey = function (prov) {
+        return (localStorage.getItem(STORAGE_PREFIX + "upscale_key_" + prov) || "").trim();
+      };
+
+      const syncUpscaleProviderUI = function () {
+        const prov = upscaleProviderSelect?.value || "huggingface";
+        if (upscaleHfModelWrap) {
+          upscaleHfModelWrap.style.display = prov === "huggingface" ? "block" : "none";
+        }
+        if (upscaleCustomUrlWrap) {
+          upscaleCustomUrlWrap.style.display = prov === "custom" ? "block" : "none";
+        }
+        const saved = getUpscaleKey(prov);
+        if (upscaleApiKeyInput) upscaleApiKeyInput.value = saved;
+        if (upscaleKeyNote) {
+          upscaleKeyNote.textContent = saved
+            ? ("Saved " + prov.toUpperCase() + " key ready for AI Super-Resolution.")
+            : ("Enter your " + prov.toUpperCase() + " API key and click Save Key.");
+        }
+      };
+
+      const setUpscaleMode = function (mode) {
+        upscaleMode = mode === "api" ? "api" : "free";
+        modeFreeBtn?.classList.toggle("active", upscaleMode === "free");
+        modeApiBtn?.classList.toggle("active", upscaleMode === "api");
+        apiUpscalePanel?.classList.toggle("show", upscaleMode === "api");
+        if (modeBadge) {
+          modeBadge.textContent =
+            upscaleMode === "free"
+              ? "Option 1: Free Instant"
+              : "Option 2: AI API Key";
+        }
+        if (startBtn) {
+          startBtn.textContent =
+            upscaleMode === "free"
+              ? "Enhance & Upscale Now (Free)"
+              : "Upscale with AI API Key";
+        }
+        syncUpscaleProviderUI();
+      };
+
+      modeFreeBtn?.addEventListener("click", function () { setUpscaleMode("free"); });
+      modeApiBtn?.addEventListener("click", function () { setUpscaleMode("api"); });
+      upscaleProviderSelect?.addEventListener("change", syncUpscaleProviderUI);
+
+      document.getElementById("save-upscale-key-btn")?.addEventListener("click", function () {
+        const prov = upscaleProviderSelect?.value || "huggingface";
+        const val = (upscaleApiKeyInput?.value || "").trim();
+        if (val) {
+          localStorage.setItem(STORAGE_PREFIX + "upscale_key_" + prov, val);
+        } else {
+          localStorage.removeItem(STORAGE_PREFIX + "upscale_key_" + prov);
+        }
+        syncUpscaleProviderUI();
+      });
+
+      document.getElementById("clear-upscale-key-btn")?.addEventListener("click", function () {
+        const prov = upscaleProviderSelect?.value || "huggingface";
+        localStorage.removeItem(STORAGE_PREFIX + "upscale_key_" + prov);
+        if (upscaleApiKeyInput) upscaleApiKeyInput.value = "";
+        syncUpscaleProviderUI();
+      });
+
+      setUpscaleMode("free");
 
       const resetUpscaler = function () {
         loadedImage = null;
+        loadedFile = null;
         if (previewContainer) previewContainer.style.display = "none";
         if (actionsArea) actionsArea.style.display = "none";
         if (statusNote) statusNote.textContent = "";
@@ -1353,6 +1542,7 @@
 
       const handleUpscaleFile = function (file) {
         resetUpscaler();
+        loadedFile = file;
         const reader = new FileReader();
         reader.onload = function (e) {
           const img = new Image();
@@ -1393,7 +1583,109 @@
         return { width: outW, height: outH };
       };
 
-      startBtn?.addEventListener("click", function () {
+      const scaleImageElementToTier = function (sourceImg, tier, filterMode, labelPrefix) {
+        const dims = computeTargetDimensions(sourceImg.width, sourceImg.height, tier);
+        const canvas = document.createElement("canvas");
+        canvas.width = dims.width;
+        canvas.height = dims.height;
+        const ctx = canvas.getContext("2d");
+
+        ctx.imageSmoothingEnabled = true;
+        ctx.imageSmoothingQuality = filterMode === "canvas-sharp" ? "medium" : "high";
+        ctx.drawImage(sourceImg, 0, 0, dims.width, dims.height);
+
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.94);
+
+        if (resultPreview) resultPreview.src = dataUrl;
+        if (resultMeta) {
+          resultMeta.textContent =
+            labelPrefix + " (" + tier + "): " + dims.width + " × " + dims.height;
+        }
+
+        if (downloadBtn) {
+          downloadBtn.href = dataUrl;
+          downloadBtn.download = "Smart_Wallet_Upscaled_" + tier + "_" + Date.now() + ".jpg";
+          downloadBtn.style.display = "inline-flex";
+        }
+        if (startBtn) {
+          startBtn.disabled = false;
+          startBtn.style.display = "none";
+        }
+        if (progressFill) progressFill.style.width = "100%";
+        if (statusNote) statusNote.textContent = labelPrefix + " (" + tier + ") complete! Click Download below.";
+      };
+
+      const runApiUpscale = async function (tier, filterMode) {
+        const prov = upscaleProviderSelect?.value || "huggingface";
+        const key = ((upscaleApiKeyInput?.value || getUpscaleKey(prov)) || "").trim();
+
+        if (!key) {
+          throw new Error("කරුණාකර මුලින්ම " + prov.toUpperCase() + " API key එක ඇතුළත් කර Save Key click කරන්න.");
+        }
+        if (!loadedFile) {
+          throw new Error("කරුණාකර image file එකක් upload කරන්න.");
+        }
+
+        let endpoint = "";
+        const headers = {
+          "Authorization": "Bearer " + key
+        };
+        let bodyPayload = loadedFile;
+
+        if (prov === "huggingface") {
+          const modelId = (upscaleHfModelInput?.value || "caidas/swin2SR-classical-sr-x4-64").trim();
+          endpoint = "https://router.huggingface.co/hf-inference/models/" + encodeURI(modelId);
+          headers["Content-Type"] = loadedFile.type || "image/jpeg";
+        } else if (prov === "clipdrop") {
+          const dims = computeTargetDimensions(loadedImage.width, loadedImage.height, tier);
+          endpoint = "https://clipdrop-api.co/image-upscaling/v1/upscale";
+          delete headers["Authorization"];
+          headers["x-api-key"] = key;
+          const fd = new FormData();
+          fd.append("image_file", loadedFile);
+          fd.append("target_width", String(Math.min(4096, dims.width)));
+          fd.append("target_height", String(Math.min(4096, dims.height)));
+          bodyPayload = fd;
+        } else {
+          endpoint = (upscaleCustomEndpointInput?.value || "").trim();
+          if (!endpoint) throw new Error("Custom Upscale Endpoint URL එක ඇතුළත් කරන්න.");
+          headers["Content-Type"] = loadedFile.type || "image/jpeg";
+        }
+
+        const resp = await fetch(endpoint, {
+          method: "POST",
+          headers: headers,
+          body: bodyPayload
+        });
+
+        if (!resp.ok) {
+          let errMsg = "HTTP " + resp.status;
+          try {
+            const errJson = await resp.json();
+            if (errJson && errJson.error) errMsg = errJson.error;
+          } catch (e) {}
+          throw new Error(errMsg);
+        }
+
+        const outBlob = await resp.blob();
+        const blobUrl = URL.createObjectURL(outBlob);
+
+        await new Promise(function (resolve, reject) {
+          const aiImg = new Image();
+          aiImg.onload = function () {
+            scaleImageElementToTier(aiImg, tier, filterMode, "AI Super-Res");
+            URL.revokeObjectURL(blobUrl);
+            resolve();
+          };
+          aiImg.onerror = function () {
+            URL.revokeObjectURL(blobUrl);
+            reject(new Error("AI server returned an unreadable image."));
+          };
+          aiImg.src = blobUrl;
+        });
+      };
+
+      startBtn?.addEventListener("click", async function () {
         if (!loadedImage) return;
 
         const tier = document.getElementById("upscale-target-select")?.value || "4K";
@@ -1401,55 +1693,26 @@
 
         if (progressWrap) {
           progressWrap.style.display = "block";
-          progressFill.style.width = "25%";
+          progressFill.style.width = "30%";
         }
-        if (statusNote) statusNote.textContent = "Upscaling to " + tier + "... Please wait.";
         if (startBtn) startBtn.disabled = true;
 
-        setTimeout(function () {
-          if (progressFill) progressFill.style.width = "65%";
-          setTimeout(function () {
-            finishUpscaling(tier, mode);
-          }, 200);
-        }, 150);
-      });
-
-      const finishUpscaling = function (tier, mode) {
         try {
-          const dims = computeTargetDimensions(loadedImage.width, loadedImage.height, tier);
-          const canvas = document.createElement("canvas");
-          canvas.width = dims.width;
-          canvas.height = dims.height;
-          const ctx = canvas.getContext("2d");
-
-          ctx.imageSmoothingEnabled = true;
-          ctx.imageSmoothingQuality = mode === "canvas-sharp" ? "medium" : "high";
-          ctx.drawImage(loadedImage, 0, 0, dims.width, dims.height);
-
-          const dataUrl = canvas.toDataURL("image/jpeg", 0.94);
-
-          if (resultPreview) resultPreview.src = dataUrl;
-          if (resultMeta) {
-            resultMeta.textContent =
-              "Output (" + tier + "): " + dims.width + " × " + dims.height + " (" + (mode === "canvas-sharp" ? "Crisp Edge" : "High-Smoothing") + ")";
+          if (upscaleMode === "api") {
+            if (statusNote) statusNote.textContent = "Running AI Neural Super-Resolution via your API key...";
+            if (progressFill) progressFill.style.width = "60%";
+            await runApiUpscale(tier, mode);
+          } else {
+            if (statusNote) statusNote.textContent = "Upscaling to " + tier + " (Free Instant)...";
+            await new Promise(function (r) { setTimeout(r, 150); });
+            if (progressFill) progressFill.style.width = "70%";
+            scaleImageElementToTier(loadedImage, tier, mode, "Free Canvas");
           }
-
-          if (downloadBtn) {
-            downloadBtn.href = dataUrl;
-            downloadBtn.download = "Smart_Wallet_Upscaled_" + tier + "_" + Date.now() + ".jpg";
-            downloadBtn.style.display = "inline-flex";
-          }
-          if (startBtn) {
-            startBtn.disabled = false;
-            startBtn.style.display = "none";
-          }
-          if (progressFill) progressFill.style.width = "100%";
-          if (statusNote) statusNote.textContent = tier + " upscaling complete! Click Download below.";
         } catch (e) {
-          if (statusNote) statusNote.textContent = "Upscaling failed (image may exceed browser memory): " + e.message;
+          if (statusNote) statusNote.textContent = "Upscale Error: " + e.message;
           if (startBtn) startBtn.disabled = false;
         }
-      };
+      });
 
       // 5. Rules Auto-Sync + Notification Bell + Timestamps
       const formatNowDateTime = function (dateObj) {
